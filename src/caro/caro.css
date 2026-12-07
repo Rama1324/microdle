@@ -118,13 +118,29 @@ body[data-game='caro'] {
 }
 /* Logos de marcas: enteros, sobre fondo blanco, con el texto abajo */
 .side.is-logo {
+  /* Fondo siempre blanco (en ambos temas): texto oscuro, sin velo ni degradado */
+  --on-photo: #17191b;
+  --on-photo-2: #4f5357;
   background-color: #fff;
-  background-size: auto 26%;
+  background-size: auto 30%;
   background-repeat: no-repeat;
-  background-position: center 7%;
+  background-position: center 10%;
+  color: var(--on-photo);
 }
 .side.is-logo::before {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0) 66%);
+  display: none;
+}
+.side.is-logo .side-body {
+  text-shadow: none;
+}
+.side.is-logo .price {
+  color: #a65a2f; /* naranjo Caro oscuro: 4,9:1 sobre blanco */
+}
+.side.is-logo .price.hidden-price {
+  color: var(--on-photo);
+}
+.side.is-logo:not(:disabled):active {
+  filter: brightness(0.96);
 }
 
 /* Marco: foco y resultado */
@@ -442,8 +458,8 @@ body[data-game='caro'] {
   }
   .side.is-logo {
     align-items: flex-end;
-    background-size: min(60%, 320px) auto;
-    background-position: center 26%;
+    background-size: min(55%, 300px) auto;
+    background-position: center 22%;
   }
   .name {
     font-size: var(--fs-6);
