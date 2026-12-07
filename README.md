@@ -6,6 +6,7 @@ Juegos diarios chilenos en **[laonce.cl](https://laonce.cl)**. Sitio 100 % está
 |---|---|---|
 | **Microdle**: adivina la micro por su trazado | `/micro/` | Publicado |
 | **¿Qué sale más caro?**: higher/lower con precios reales de Chile | `/caro/` | Publicado |
+| **Cachai**: la palabra chilena del día, en 6 intentos | `/cachai/` | Publicado |
 
 `microdle.cl` redirige a `laonce.cl/micro/` (ver `vercel.json`).
 
@@ -103,6 +104,22 @@ Los ítems viven en `data/caro.json`:
 - El validador falla si un ítem apunta a una foto sin archivo o sin crédito. Los créditos se muestran al pie de `/caro/`.
 
 **Íconos por categoría:** son emoji provisorios, definidos en un solo mapa (`src/caro/icons.ts`) para reemplazarlos después por SVG propios.
+
+## Cachai: cómo agregar palabras
+
+Las palabras viven en `data/palabras.json`, una por línea:
+
+```json
+{"palabra":"bacán","categoria":"Adjetivos","significado":"Muy bueno, excelente.","ejemplo":"El concierto estuvo bacán."}
+```
+
+- `palabra`: con sus tildes, entre 4 y 8 letras, sin espacios (la ñ cuenta como una letra).
+- `ejemplo`: tiene que contener la palabra escrita igual. Es la pista: se muestra con la palabra tapada.
+- `"dificil": true` para palabras poco conocidas: esas solo salen los **domingos**. De lunes a sábado salen las demás.
+- Corre `npm run cachai`: valida el catálogo, publica `public/cachai/palabras.json` y extiende el schedule. Commitea los dos archivos y `public/cachai/schedule.json`.
+- No borres una palabra que ya salió en un día congelado: `prebuild` lo detecta.
+
+Para validar los intentos se usa el diccionario [an-array-of-spanish-words](https://github.com/words/an-array-of-spanish-words) (MIT) más el catálogo. `scripts/build-cachai.ts` lo separa por largo en `public/cachai/dict/` en cada build (no se commitea) y el juego descarga solo el largo que necesita.
 
 ## Despliegue (Vercel)
 

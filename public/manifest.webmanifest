@@ -1,7 +1,7 @@
 {
   "name": "La Once",
   "short_name": "La Once",
-  "description": "Juegos diarios chilenos: adivina la micro, compara precios y más.",
+  "description": "Juegos diarios chilenos: adivina la micro, compara precios y la palabra chilena del día.",
   "lang": "es-CL",
   "start_url": "/",
   "scope": "/",
@@ -42,6 +42,11 @@
       "name": "¿Qué sale más caro?",
       "url": "/caro/",
       "description": "Más caro o más barato: precios de cosas en Chile"
+    },
+    {
+      "name": "Cachai",
+      "url": "/cachai/",
+      "description": "La palabra chilena del día"
     }
   ]
 }

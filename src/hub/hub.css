@@ -151,3 +151,38 @@
   font-weight: var(--w-strong);
   color: var(--caro-ink);
 }
+
+/* Cachai: fichas de letras */
+.card-cachai {
+  --accent-ink: var(--cachai-ink);
+}
+.word-tiles {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 26px);
+  gap: 4px;
+  align-content: center;
+  justify-content: center;
+  min-width: 104px;
+  padding: var(--s-3);
+  background: var(--bg);
+  border-right: var(--rule) solid var(--ink);
+}
+.word-tiles span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-1);
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-2);
+  color: var(--on-feedback);
+  background: var(--miss);
+}
+.word-tiles .t-ok {
+  background: var(--ok);
+}
+.word-tiles .t-near {
+  background: var(--near);
+}

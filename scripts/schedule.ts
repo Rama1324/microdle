@@ -18,6 +18,7 @@ import type { RoutesFile } from '../src/micro/types';
 import { CARO_EPOCH, CARO_SALT, generateCaroDay, pricedPool } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
+import { CACHAI_EPOCH, CACHAI_SALT, generateCachaiDay, wordId, type Palabra } from '../src/cachai/game';
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -85,6 +86,29 @@ function scheduleCaro() {
   );
 }
 
+/** Cachai: cada día es una palabra del catálogo (sin repetir hasta agotarlo). */
+function scheduleCachai() {
+  const dataPath = resolve('public/cachai/palabras.json');
+  const outPath = resolve('public/cachai/schedule.json');
+  const data = readJSON<{ palabras: Palabra[] }>(dataPath);
+  if (!data) throw new Error(`No existe ${dataPath}. Corre "npm run cachai" primero.`);
+  const prev = readJSON<ScheduleFile>(outPath);
+  const today = Number(arg('today') ?? dayIndex(CACHAI_EPOCH));
+  const ids = data.palabras.map(wordId);
+  const res = extendSchedule({
+    prev,
+    game: 'cachai',
+    epoch: CACHAI_EPOCH,
+    salt: CACHAI_SALT,
+    today,
+    generate: generateCachaiDay(data.palabras),
+    generatedOn: santiagoISO(),
+  });
+  write(outPath, res.file);
+  console.log(`cachai: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${res.kept} copiados sin cambios · ${ids.length} palabras`);
+}
+
 const game = arg('game') ?? 'all';
 if (game === 'micro' || game === 'all') scheduleMicro();
 if (game === 'caro' || game === 'all') scheduleCaro();
+if (game === 'cachai' || game === 'all') scheduleCachai();

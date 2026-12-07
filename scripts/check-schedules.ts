@@ -13,6 +13,7 @@ import type { RoutesFile } from '../src/micro/types';
 import { CARO_EPOCH, CARO_SALT, decodeRef } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
+import { CACHAI_EPOCH, CACHAI_SALT, wordId, type Palabra } from '../src/cachai/game';
 
 const MIN_DAYS = 14;
 const WARN_DAYS = 60;
@@ -63,6 +64,26 @@ function checkCaro() {
   if (!failed) console.log(`✓ caro: schedule OK (${left} días por delante, congelado hasta el día ${s.frozenThrough})`);
 }
 
+function checkCachai() {
+  const sPath = 'public/cachai/schedule.json';
+  const dPath = 'public/cachai/palabras.json';
+  if (!existsSync(sPath)) return fail(`Falta ${sPath}. Corre "npm run cachai".`);
+  const s: ScheduleFile = JSON.parse(readFileSync(sPath, 'utf8'));
+  const data: { palabras: Palabra[] } = JSON.parse(readFileSync(dPath, 'utf8'));
+  const ids = new Set(data.palabras.map(wordId));
+  const today = dayIndex(CACHAI_EPOCH);
+  const left = s.days.length - 1 - today;
+  if (left < MIN_DAYS) fail(`cachai: el schedule solo cubre ${left} días desde hoy (mínimo ${MIN_DAYS}). Corre "npm run cachai".`);
+  else if (left < WARN_DAYS) console.warn(`⚠ cachai: quedan ${left} días de schedule. Corre "npm run cachai" pronto.`);
+  for (let d = 0; d <= Math.min(s.frozenThrough, s.days.length - 1); d++) {
+    for (const id of entryForDay(s, d, CACHAI_SALT) ?? []) {
+      if (!ids.has(id)) fail(`cachai: el día ${d} usa "${id}", que ya no está en data/palabras.json (no la borres mientras esté en un día congelado)`);
+    }
+  }
+  if (!failed) console.log(`✓ cachai: schedule OK (${left} días por delante, congelado hasta el día ${s.frozenThrough})`);
+}
+
 checkMicro();
 checkCaro();
+checkCachai();
 if (failed) process.exit(1);

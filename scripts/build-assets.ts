@@ -148,9 +148,9 @@ function caroOgSvg(): string {
     <text font-family="${FONT}" font-size="36" fill="${INK}" y="306">con su fuente. 10 al día.</text>
     <g transform="translate(0 370)">
       <rect width="280" height="96" rx="8" fill="${CARO}" stroke="${INK}" stroke-width="6"/>
-      <text x="140" y="62" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="900" fill="${INK}">MÁS CARO ↑</text>
+      <text x="140" y="62" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="900" fill="${INK}">ESTE ←</text>
       <rect x="300" width="320" height="96" rx="8" fill="${SURFACE}" stroke="${INK}" stroke-width="6"/>
-      <text x="460" y="62" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="900" fill="${INK}">MÁS BARATO ↓</text>
+      <text x="460" y="62" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="900" fill="${INK}">O ESTE →</text>
     </g>
   </g>
   <g transform="translate(730 60)">
@@ -165,6 +165,32 @@ function caroOgSvg(): string {
     <text x="380" y="460" text-anchor="end" font-family="${MONO}" font-size="88" font-weight="700" fill="${CARO}">7/10</text>
   </g>
   <text x="60" y="610" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/caro</text>
+</svg>`;
+}
+
+function cachaiOgSvg(): string {
+  const OK = '#6AAA64';
+  const NEAR = '#C9B458';
+  const MISS = '#7B7F81';
+  const rows: [string, string][][] = [
+    [['P', MISS], ['O', MISS], ['L', MISS], ['O', MISS], ['L', MISS], ['O', MISS]],
+    [['C', OK], ['H', NEAR], ['A', NEAR], ['N', MISS], ['T', MISS], ['A', NEAR]],
+    [['C', OK], ['A', OK], ['C', OK], ['H', OK], ['A', OK], ['I', OK]],
+  ];
+  const tiles = rows
+    .map((row, r) =>
+      row
+        .map(([ch, c], i) => `<g transform="translate(${i * 84} ${r * 84})"><rect width="74" height="74" rx="6" fill="${c}"/><text x="37" y="52" text-anchor="middle" font-family="${FONT}" font-size="44" font-weight="900" fill="${INK}">${ch}</text></g>`)
+        .join(''),
+    )
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <text x="60" y="190" font-family="${FONT}" font-size="150" font-weight="900" fill="${INK}">Cachai</text>
+  <text x="64" y="262" font-family="${FONT}" font-size="44" fill="${INK}">La palabra chilena del día.</text>
+  <text x="64" y="318" font-family="${FONT}" font-size="34" fill="${INK}">Completo, pololo, cahuín, bacán… 6 intentos.</text>
+  <g transform="translate(636 356)">${tiles}</g>
+  <text x="60" y="610" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/cachai</text>
 </svg>`;
 }
 
@@ -185,6 +211,8 @@ async function main() {
   await sharp(Buffer.from(hubOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'og.png'));
   mkdirSync(resolve(PUB, 'caro'), { recursive: true });
   await sharp(Buffer.from(caroOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'caro/og.png'));
+  mkdirSync(resolve(PUB, 'cachai'), { recursive: true });
+  await sharp(Buffer.from(cachaiOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'cachai/og.png'));
 
   const manifest = {
     name: HUB.name,
@@ -206,6 +234,7 @@ async function main() {
     shortcuts: [
       { name: GAMES.micro.title, url: `${GAMES.micro.path}/`, description: GAMES.micro.tagline },
       { name: GAMES.caro.title, url: `${GAMES.caro.path}/`, description: GAMES.caro.tagline },
+      { name: GAMES.cachai.title, url: `${GAMES.cachai.path}/`, description: GAMES.cachai.tagline },
     ],
   };
   writeFileSync(resolve(PUB, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));

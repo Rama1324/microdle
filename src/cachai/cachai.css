@@ -1,0 +1,324 @@
+/* =====================================================================
+   Cachai · solo usa variables de src/shared/tokens.css
+   ===================================================================== */
+body[data-game='cachai'] {
+  --accent: var(--cachai);
+  --accent-ink: var(--cachai-ink);
+  --gap: 5px;
+}
+body[data-game='cachai'] .brand-dot {
+  background: var(--cachai);
+}
+
+/* ---------- Barra de juego (igual que Caro) ---------- */
+.gamebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 52px;
+  padding: 0 var(--s-4);
+  border-bottom: var(--hair) solid var(--line-soft);
+  max-width: var(--page-max);
+  width: 100%;
+  margin: 0 auto;
+}
+.progress {
+  font-family: var(--font-num);
+  font-size: var(--fs-2);
+  font-weight: var(--w-strong);
+}
+
+.cachai {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-3) var(--s-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ---------- Pista ---------- */
+.clue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-height: var(--hit);
+  flex-wrap: wrap;
+}
+.clue-len {
+  color: var(--ink-2);
+}
+.btn-hint {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-2);
+  border-color: var(--cachai-ink);
+  color: var(--cachai-ink);
+}
+.hint-text {
+  margin: 0;
+  max-width: 44ch;
+  text-align: center;
+  font-size: var(--fs-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  border: var(--hair) dashed var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface);
+}
+.hint-text .label {
+  color: var(--cachai-ink);
+}
+
+/* ---------- Tablero ---------- */
+.board {
+  /* El tamaño de la ficha se ajusta al largo de la palabra, al ancho y al alto de la pantalla */
+  --tile: min(
+    60px,
+    calc((100vw - 2 * var(--s-3) - (var(--len, 5) - 1) * var(--gap)) / var(--len, 5)),
+    calc((100svh - 350px) / 6 - var(--gap))
+  );
+  display: grid;
+  gap: var(--gap);
+  outline: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--len, 5), var(--tile));
+  gap: var(--gap);
+}
+.tile {
+  width: var(--tile);
+  height: var(--tile);
+  min-width: 28px;
+  min-height: 28px;
+  display: grid;
+  place-items: center;
+  border: var(--rule) solid var(--line-soft);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: calc(var(--tile) * 0.52);
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+.tile.filled {
+  border-color: var(--ink);
+  animation: pop var(--t-fast) var(--ease-out);
+}
+.tile.ok,
+.tile.near,
+.tile.miss {
+  border-color: transparent;
+  color: var(--on-feedback);
+}
+.tile.ok {
+  background: var(--ok);
+}
+.tile.near {
+  background: var(--near);
+}
+.tile.miss {
+  background: var(--miss);
+}
+.tile.flip {
+  animation: flip 300ms var(--ease-out) both;
+}
+.row.shake {
+  animation: shake 360ms ease-in-out;
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+@keyframes flip {
+  0% {
+    transform: rotateX(0);
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  49% {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.tile-sm {
+  --tile: 32px;
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: var(--s-2);
+}
+.legend {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+/* ---------- Teclado ---------- */
+.kb {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--s-2);
+  touch-action: manipulation;
+}
+.kb[hidden] {
+  display: none;
+}
+.kb-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 46px;
+  height: 52px;
+  padding: 0;
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-1);
+  background: var(--empty);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.key:active {
+  filter: brightness(0.9);
+}
+.kw-short {
+  display: none;
+  font-size: var(--fs-4);
+}
+.key-wide {
+  flex: 1.6 1 0;
+  max-width: 72px;
+  font-size: var(--fs-1);
+  letter-spacing: 0.02em;
+}
+.key.ok,
+.key.near,
+.key.miss {
+  border-color: transparent;
+  color: var(--on-feedback);
+}
+.key.ok {
+  background: var(--ok);
+}
+.key.near {
+  background: var(--near);
+}
+.key.miss {
+  background: var(--miss);
+}
+
+/* ---------- Resultado ---------- */
+.reveal {
+  width: 100%;
+  margin-top: var(--s-2);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: var(--rule) solid var(--ink);
+  border-radius: var(--r-2);
+  text-align: center;
+}
+.reveal[hidden] {
+  display: none;
+}
+.reveal p {
+  margin: 0 0 var(--s-2);
+}
+.reveal-head {
+  font-weight: var(--w-strong);
+}
+.reveal-word {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-7);
+  line-height: 1;
+  color: var(--cachai-ink);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.reveal-cat {
+  color: var(--ink-2);
+}
+.reveal-def {
+  font-size: var(--fs-3);
+}
+.reveal-ex {
+  color: var(--ink-2);
+  font-style: italic;
+}
+.reveal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+  justify-content: center;
+  margin: var(--s-3) 0 var(--s-2);
+}
+
+@media (max-width: 359px) {
+  .gamebar {
+    padding: 0 var(--s-3);
+  }
+  .gamebar .seg button {
+    padding-inline: var(--s-2);
+    font-size: var(--fs-1);
+  }
+  .key {
+    height: 46px;
+    font-size: var(--fs-2);
+  }
+  .kw-long {
+    display: none;
+  }
+  .kw-short {
+    display: inline;
+  }
+}
+@media (max-height: 640px) {
+  .key {
+    height: 42px;
+  }
+  .kb {
+    gap: 5px;
+  }
+  .clue {
+    min-height: 32px;
+  }
+}

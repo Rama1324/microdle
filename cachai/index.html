@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cachai — la palabra chilena del día · %SITE_NAME%</title>
+    <meta name="description" content="Adivina la palabra chilena del día en 6 intentos: completo, pololo, cahuín, bacán… Con su significado y un ejemplo al final." />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%SITE_URL%/cachai/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="Cachai — la palabra chilena del día" />
+    <meta property="og:description" content="Adivina el chilenismo del día en 6 intentos." />
+    <meta property="og:url" content="%SITE_URL%/cachai/" />
+    <meta property="og:image" content="%SITE_URL%/cachai/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cachai — la palabra chilena del día" />
+    <meta name="twitter:description" content="Adivina el chilenismo del día en 6 intentos." />
+    <meta name="twitter:image" content="%SITE_URL%/cachai/og.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/chivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/chivo-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- theme-script -->
+  </head>
+  <body data-game="cachai">
+    <a class="skip" href="#board">Saltar al juego</a>
+
+    <header class="top">
+      <div class="top-side">
+        <a class="icon-btn" href="/" id="btn-home" aria-label="Volver a %SITE_NAME%" title="Todos los juegos"></a>
+        <button type="button" class="icon-btn" id="btn-help" aria-label="Cómo jugar" title="Cómo jugar"></button>
+      </div>
+      <h1 class="brand"><span class="brand-dot" aria-hidden="true"></span>Cachai</h1>
+      <div class="top-side right">
+        <button type="button" class="icon-btn" id="btn-stats" aria-label="Estadísticas" title="Estadísticas"></button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Ajustes" title="Ajustes"></button>
+      </div>
+    </header>
+
+    <div id="new-day" class="new-day" role="status" hidden>Ya hay palabra nueva — <a href="?hoy">jugar</a></div>
+
+    <div class="gamebar">
+      <div class="progress" id="progress"></div>
+      <div class="seg" role="tablist" aria-label="Modo de juego">
+        <button type="button" role="tab" id="tab-daily" aria-selected="true" aria-controls="board">Diario</button>
+        <button type="button" role="tab" id="tab-practice" aria-selected="false" aria-controls="board">Práctica</button>
+      </div>
+    </div>
+
+    <main class="cachai" id="game">
+      <div class="clue">
+        <span class="clue-len label" id="clue-len">Cargando…</span>
+        <button type="button" class="btn btn-hint" id="btn-hint" hidden>Ver pista</button>
+      </div>
+      <p class="hint-text" id="hint-text" hidden></p>
+
+      <div class="board" id="board" role="grid" aria-label="Intentos" tabindex="-1"></div>
+
+      <section class="reveal" id="reveal" hidden aria-live="polite"></section>
+
+      <div class="kb" id="kb" aria-label="Teclado"></div>
+    </main>
+
+    <footer class="foot">
+      <p><a href="/">← Más juegos en %SITE_NAME%</a></p>
+      <p>Diccionario para validar intentos: <a href="https://github.com/words/an-array-of-spanish-words" target="_blank" rel="noopener noreferrer">an-array-of-spanish-words</a> (MIT), más el catálogo de chilenismos.</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+    <dialog id="dlg-help" aria-labelledby="help-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="help-title">Cómo jugar</h2>
+        <p>Adivina la <strong>palabra chilena del día</strong> en 6 intentos. Arriba ves cuántas letras tiene.</p>
+        <p>Cada intento tiene que ser una palabra que exista. Después de cada uno, las letras cambian de color:</p>
+        <ul class="legend">
+          <li><span class="tile tile-sm ok">P</span> está en la palabra y en ese lugar.</li>
+          <li><span class="tile tile-sm near">O</span> está en la palabra, pero en otro lugar.</li>
+          <li><span class="tile tile-sm miss">L</span> no está en la palabra.</li>
+        </ul>
+        <p>Las tildes no cuentan (BACÁN se escribe BACAN). La Ñ sí es una letra aparte.</p>
+        <p>Desde el tercer intento puedes ver una <strong>pista</strong>: una frase con la palabra tapada. Si la usas, se nota al compartir.</p>
+        <h3 class="dlg-sub">Práctica</h3>
+        <p>Palabras al azar del catálogo, sin límite. No cuentan para tus estadísticas.</p>
+        <button type="button" class="btn btn-primary btn-block" data-close>Jugar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-stats" aria-labelledby="stats-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="stats-title">Estadísticas</h2>
+        <div id="stats-body"></div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-settings" aria-labelledby="settings-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="settings-title">Ajustes</h2>
+        <fieldset class="setting">
+          <legend>Tema</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="theme" value="auto" /> <span>Automático</span></label>
+            <label><input type="radio" name="theme" value="light" /> <span>Claro</span></label>
+            <label><input type="radio" name="theme" value="dark" /> <span>Oscuro</span></label>
+          </div>
+        </fieldset>
+        <label class="setting setting-row">
+          <span>
+            <strong>Vibración</strong>
+            <small class="muted">Una vibración corta al responder, en celulares que la tienen.</small>
+          </span>
+          <input type="checkbox" id="opt-haptics" class="switch" />
+        </label>
+        <p class="muted small" id="data-version"></p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/cachai/main.ts"></script>
+  </body>
+</html>

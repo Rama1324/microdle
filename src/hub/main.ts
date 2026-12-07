@@ -8,6 +8,7 @@ import { icons } from '../shared/ui/icons';
 import { loadDaily } from '../micro/state';
 import { loadCaroDaily } from '../caro/state';
 import { DAILY_ROUNDS } from '../caro/types';
+import { loadCachaiDaily } from '../cachai/state';
 
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -83,11 +84,33 @@ function caroCard(): string {
     <li class="card card-caro">
       <a class="card-link receipt" href="${g.path}/">
         <span class="receipt-top label"><span>${g.title}</span><span>N° ${String(n).padStart(4, '0')}</span></span>
-        <span class="receipt-row"><span>Más caro</span><span>↑</span></span>
-        <span class="receipt-row"><span>Más barato</span><span>↓</span></span>
+        <span class="receipt-row"><span>Esto</span><span>?</span></span>
+        <span class="receipt-row"><span>¿O esto?</span><span>?</span></span>
         <span class="receipt-total"><span class="card-status label">${status}</span><span class="receipt-amt">$ ???</span></span>
       </a>
     </li>`;
 }
 
-$('hub-cards').innerHTML = microCard() + caroCard();
+function cachaiCard(): string {
+  const g = GAMES.cachai;
+  const day = dayIndex(g.epoch);
+  const n = puzzleNumber(day);
+  const d = safe(() => loadCachaiDaily(day), null);
+  let status = `#${n} · por jugar`;
+  if (d?.status === 'won') status = `✓ #${n} · adivinada en ${d.guesses.length}/6`;
+  else if (d?.status === 'lost') status = `✓ #${n} · jugada`;
+  else if (d?.guesses.length) status = `#${n} · en curso ${d.guesses.length}/6`;
+  return `
+    <li class="card card-cachai">
+      <a class="card-link" href="${g.path}/">
+        <span class="word-tiles" aria-hidden="true"><span class="t-ok">C</span><span class="t-near">A</span><span>C</span><span class="t-ok">H</span><span>A</span><span class="t-ok">I</span></span>
+        <span class="card-body">
+          <span class="card-title">${g.title}</span>
+          <span class="card-tag">${g.tagline}: completo, pololo, cahuín…</span>
+          <span class="card-status label">${status}</span>
+        </span>
+      </a>
+    </li>`;
+}
+
+$('hub-cards').innerHTML = microCard() + caroCard() + cachaiCard();

@@ -34,6 +34,7 @@ export default defineConfig({
         hub: resolve(__dirname, 'index.html'),
         micro: resolve(__dirname, 'micro/index.html'),
         caro: resolve(__dirname, 'caro/index.html'),
+        cachai: resolve(__dirname, 'cachai/index.html'),
       },
     },
   },
