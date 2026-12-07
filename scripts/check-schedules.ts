@@ -13,6 +13,7 @@ import type { RoutesFile } from '../src/micro/types';
 import { CARO_EPOCH, CARO_SALT, decodeRef } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
+import { ANDEN_EPOCH, ANDEN_SALT, type Station } from '../src/anden/game';
 import { CACHAI_EPOCH, CACHAI_SALT, wordId, type Palabra } from '../src/cachai/game';
 
 const MIN_DAYS = 14;
@@ -83,7 +84,27 @@ function checkCachai() {
   if (!failed) console.log(`✓ cachai: schedule OK (${left} días por delante, congelado hasta el día ${s.frozenThrough})`);
 }
 
+function checkAnden() {
+  const sPath = 'public/anden/schedule.json';
+  const dPath = 'public/anden/estaciones.json';
+  if (!existsSync(sPath)) return fail(`Falta ${sPath}. Corre "npm run anden".`);
+  const s: ScheduleFile = JSON.parse(readFileSync(sPath, 'utf8'));
+  const data: { estaciones: Station[] } = JSON.parse(readFileSync(dPath, 'utf8'));
+  const ok = new Set(data.estaciones.filter((e) => e.foto && existsSync(`public/anden/img/${e.id}.webp`)).map((e) => e.id));
+  const today = dayIndex(ANDEN_EPOCH);
+  const left = s.days.length - 1 - today;
+  if (left < MIN_DAYS) fail(`anden: el schedule solo cubre ${left} días desde hoy (mínimo ${MIN_DAYS}). Corre "npm run anden".`);
+  else if (left < WARN_DAYS) console.warn(`⚠ anden: quedan ${left} días de schedule. Corre "npm run anden" pronto.`);
+  for (let d = 0; d <= Math.min(s.frozenThrough, s.days.length - 1); d++) {
+    for (const id of entryForDay(s, d, ANDEN_SALT) ?? []) {
+      if (!ok.has(id)) fail(`anden: el día ${d} usa "${id}", que ya no tiene foto o no existe`);
+    }
+  }
+  if (!failed) console.log(`✓ anden: schedule OK (${left} días por delante, congelado hasta el día ${s.frozenThrough})`);
+}
+
 checkMicro();
 checkCaro();
 checkCachai();
+checkAnden();
 if (failed) process.exit(1);

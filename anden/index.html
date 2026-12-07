@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Andén — ¿en qué estación de Metro estás? · %SITE_NAME%</title>
+    <meta name="description" content="Una foto de una estación del Metro de Santiago, muy de cerca. Cada error la aleja un poco. ¿Qué estación es? 6 intentos, una nueva cada día." />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%SITE_URL%/anden/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="Andén — ¿en qué estación de Metro estás?" />
+    <meta property="og:description" content="Una foto muy de cerca que se va alejando. Adivina la estación del Metro de Santiago." />
+    <meta property="og:url" content="%SITE_URL%/anden/" />
+    <meta property="og:image" content="%SITE_URL%/anden/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Andén — ¿en qué estación de Metro estás?" />
+    <meta name="twitter:description" content="Una foto muy de cerca que se va alejando." />
+    <meta name="twitter:image" content="%SITE_URL%/anden/og.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/chivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/chivo-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- theme-script -->
+  </head>
+  <body data-game="anden">
+    <a class="skip" href="#guess-input">Saltar al campo de respuesta</a>
+
+    <header class="top">
+      <div class="top-side">
+        <a class="icon-btn" href="/" id="btn-home" aria-label="Volver a %SITE_NAME%" title="Todos los juegos"></a>
+        <button type="button" class="icon-btn" id="btn-help" aria-label="Cómo jugar" title="Cómo jugar"></button>
+      </div>
+      <h1 class="brand"><span class="brand-dot" aria-hidden="true"></span>Andén</h1>
+      <div class="top-side right">
+        <button type="button" class="icon-btn" id="btn-stats" aria-label="Estadísticas" title="Estadísticas"></button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Ajustes" title="Ajustes"></button>
+      </div>
+    </header>
+
+    <div id="new-day" class="new-day" role="status" hidden>Ya hay estación nueva — <a href="?hoy">jugar</a></div>
+
+    <div class="gamebar">
+      <div class="progress" id="progress"></div>
+      <div class="seg" role="tablist" aria-label="Modo de juego">
+        <button type="button" role="tab" id="tab-daily" aria-selected="true" aria-controls="game">Diario</button>
+        <button type="button" role="tab" id="tab-practice" aria-selected="false" aria-controls="game">Práctica</button>
+      </div>
+    </div>
+
+    <main class="anden" id="game">
+      <figure class="photo" id="photo">
+        <div class="photo-img" id="photo-img" role="img" aria-label="Foto de una estación de Metro, vista muy de cerca"></div>
+        <figcaption class="photo-tag label" id="photo-tag"></figcaption>
+      </figure>
+
+      <form class="guess" id="guess-form" autocomplete="off">
+        <label class="sr-only" for="guess-input">Nombre de la estación</label>
+        <div class="guess-field">
+          <input id="guess-input" type="text" inputmode="search" enterkeyhint="go" placeholder="Escribe una estación…" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" spellcheck="false" />
+          <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-guess">Probar</button>
+      </form>
+
+      <ol class="tries" id="tries" aria-label="Intentos"></ol>
+
+      <section class="reveal" id="reveal" hidden aria-live="polite"></section>
+    </main>
+
+    <footer class="foot">
+      <p><a href="/">← Más juegos en %SITE_NAME%</a></p>
+      <p>Proyecto independiente, sin afiliación con Metro de Santiago. Estaciones: Wikidata. Fotos: Wikimedia Commons, con su autor y licencia al terminar cada partida.</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+    <dialog id="dlg-help" aria-labelledby="help-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="help-title">Cómo jugar</h2>
+        <p>La foto es de una <strong>estación del Metro de Santiago</strong>, pero parte <strong>muy de cerca</strong>. ¿Qué estación es?</p>
+        <p>Tienes 6 intentos. Con cada error la foto se aleja un poco y te decimos:</p>
+        <ul>
+          <li>a cuántos km queda la estación correcta,</li>
+          <li>hacia dónde (↑ norte, → este…),</li>
+          <li>y si tu respuesta comparte alguna línea con ella.</li>
+        </ul>
+        <h3 class="dlg-sub">Práctica</h3>
+        <p>Estaciones al azar, sin límite. No cuentan para tus estadísticas.</p>
+        <button type="button" class="btn btn-primary btn-block" data-close>Jugar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-stats" aria-labelledby="stats-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="stats-title">Estadísticas</h2>
+        <div id="stats-body"></div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-settings" aria-labelledby="settings-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="settings-title">Ajustes</h2>
+        <fieldset class="setting">
+          <legend>Tema</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="theme" value="auto" /> <span>Automático</span></label>
+            <label><input type="radio" name="theme" value="light" /> <span>Claro</span></label>
+            <label><input type="radio" name="theme" value="dark" /> <span>Oscuro</span></label>
+          </div>
+        </fieldset>
+        <label class="setting setting-row">
+          <span>
+            <strong>Vibración</strong>
+            <small class="muted">Una vibración corta al responder, en celulares que la tienen.</small>
+          </span>
+          <input type="checkbox" id="opt-haptics" class="switch" />
+        </label>
+        <p class="muted small" id="data-version"></p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/anden/main.ts"></script>
+  </body>
+</html>

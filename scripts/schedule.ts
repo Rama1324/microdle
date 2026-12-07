@@ -18,6 +18,7 @@ import type { RoutesFile } from '../src/micro/types';
 import { CARO_EPOCH, CARO_SALT, generateCaroDay, pricedPool } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
+import { ANDEN_EPOCH, ANDEN_SALT, answerPool as andenPool, generateAndenDay, type Station } from '../src/anden/game';
 import { CACHAI_EPOCH, CACHAI_SALT, generateCachaiDay, wordId, type Palabra } from '../src/cachai/game';
 
 function arg(name: string): string | undefined {
@@ -108,7 +109,22 @@ function scheduleCachai() {
   console.log(`cachai: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${res.kept} copiados sin cambios · ${ids.length} palabras`);
 }
 
+/** Andén: cada día es una estación con foto (sin repetir hasta agotarlas). */
+function scheduleAnden() {
+  const dataPath = resolve('public/anden/estaciones.json');
+  const outPath = resolve('public/anden/schedule.json');
+  const data = readJSON<{ estaciones: Station[] }>(dataPath);
+  if (!data) throw new Error(`No existe ${dataPath}. Corre "npm run anden" primero.`);
+  const prev = readJSON<ScheduleFile>(outPath);
+  const today = Number(arg('today') ?? dayIndex(ANDEN_EPOCH));
+  const ids = andenPool(data.estaciones);
+  const res = extendSchedule({ prev, game: 'anden', epoch: ANDEN_EPOCH, salt: ANDEN_SALT, today, generate: generateAndenDay(ids), generatedOn: santiagoISO() });
+  write(outPath, res.file);
+  console.log(`anden: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${res.kept} copiados sin cambios · ${ids.length} estaciones con foto`);
+}
+
 const game = arg('game') ?? 'all';
 if (game === 'micro' || game === 'all') scheduleMicro();
 if (game === 'caro' || game === 'all') scheduleCaro();
 if (game === 'cachai' || game === 'all') scheduleCachai();
+if (game === 'anden' || game === 'all') scheduleAnden();

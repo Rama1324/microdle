@@ -9,6 +9,7 @@ import { loadDaily } from '../micro/state';
 import { loadCaroDaily } from '../caro/state';
 import { DAILY_ROUNDS } from '../caro/types';
 import { loadCachaiDaily } from '../cachai/state';
+import { loadAndenDaily } from '../anden/state';
 
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -113,4 +114,26 @@ function cachaiCard(): string {
     </li>`;
 }
 
-$('hub-cards').innerHTML = microCard() + caroCard() + cachaiCard();
+function andenCard(): string {
+  const g = GAMES.anden;
+  const day = dayIndex(g.epoch);
+  const n = puzzleNumber(day);
+  const d = safe(() => loadAndenDaily(day), null);
+  let status = `#${n} · por jugar`;
+  if (d?.status === 'won') status = `✓ #${n} · adivinada en ${d.guesses.length}/6`;
+  else if (d?.status === 'lost') status = `✓ #${n} · jugada`;
+  else if (d?.guesses.length) status = `#${n} · en curso ${d.guesses.length}/6`;
+  return `
+    <li class="card card-anden">
+      <a class="card-link" href="${g.path}/">
+        <span class="metro-sign" aria-hidden="true"><span class="metro-m">M</span><span class="metro-q">¿?</span></span>
+        <span class="card-body">
+          <span class="card-title">${g.title}</span>
+          <span class="card-tag">${g.tagline} Una foto que se va alejando.</span>
+          <span class="card-status label">${status}</span>
+        </span>
+      </a>
+    </li>`;
+}
+
+$('hub-cards').innerHTML = microCard() + caroCard() + cachaiCard() + andenCard();

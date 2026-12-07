@@ -194,6 +194,28 @@ function cachaiOgSvg(): string {
 </svg>`;
 }
 
+function andenOgSvg(): string {
+  const RED = '#D9534A';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <text x="60" y="190" font-family="${FONT}" font-size="150" font-weight="900" fill="${INK}">Andén</text>
+  <text x="64" y="262" font-family="${FONT}" font-size="40" fill="${INK}">¿En qué estación de Metro estás?</text>
+  <text x="64" y="318" font-family="${FONT}" font-size="30" fill="${INK}">Una foto muy de cerca que se va alejando.</text>
+  <g transform="translate(60 370)">
+    <rect width="520" height="110" rx="8" fill="${SURFACE}" stroke="${INK}" stroke-width="6"/>
+    <text x="24" y="70" font-family="${FONT}" font-size="38" font-weight="900" fill="${INK}">Los Héroes</text>
+    <text x="330" y="70" font-family="${MONO}" font-size="34" font-weight="700" fill="${INK}">2,4 km →</text>
+  </g>
+  <g transform="translate(880 60)">
+    <rect width="260" height="260" rx="12" fill="${RED}" stroke="${INK}" stroke-width="8"/>
+    <circle cx="130" cy="115" r="76" fill="none" stroke="${INK}" stroke-width="11"/>
+    <text x="130" y="152" text-anchor="middle" font-family="${FONT}" font-size="104" font-weight="900" fill="${INK}">M</text>
+    <text x="130" y="236" text-anchor="middle" font-family="${MONO}" font-size="40" font-weight="700" fill="${INK}">¿?</text>
+  </g>
+  <text x="60" y="610" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/anden</text>
+</svg>`;
+}
+
 async function main() {
   const data: RoutesFile = JSON.parse(readFileSync(resolve(PUB, 'micro/routes.json'), 'utf8'));
 
@@ -213,6 +235,8 @@ async function main() {
   await sharp(Buffer.from(caroOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'caro/og.png'));
   mkdirSync(resolve(PUB, 'cachai'), { recursive: true });
   await sharp(Buffer.from(cachaiOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'cachai/og.png'));
+  mkdirSync(resolve(PUB, 'anden'), { recursive: true });
+  await sharp(Buffer.from(andenOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'anden/og.png'));
 
   const manifest = {
     name: HUB.name,
@@ -235,6 +259,7 @@ async function main() {
       { name: GAMES.micro.title, url: `${GAMES.micro.path}/`, description: GAMES.micro.tagline },
       { name: GAMES.caro.title, url: `${GAMES.caro.path}/`, description: GAMES.caro.tagline },
       { name: GAMES.cachai.title, url: `${GAMES.cachai.path}/`, description: GAMES.cachai.tagline },
+      { name: GAMES.anden.title, url: `${GAMES.anden.path}/`, description: GAMES.anden.tagline },
     ],
   };
   writeFileSync(resolve(PUB, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));

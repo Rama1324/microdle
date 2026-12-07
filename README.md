@@ -7,6 +7,7 @@ Juegos diarios chilenos en **[laonce.cl](https://laonce.cl)**. Sitio 100 % está
 | **Microdle**: adivina la micro por su trazado | `/micro/` | Publicado |
 | **¿Qué sale más caro?**: higher/lower con precios reales de Chile | `/caro/` | Publicado |
 | **Cachai**: la palabra chilena del día, en 6 intentos | `/cachai/` | Publicado |
+| **Andén**: adivina la estación de Metro por una foto que se va alejando | `/anden/` | Publicado |
 
 `microdle.cl` redirige a `laonce.cl/micro/` (ver `vercel.json`).
 
@@ -122,6 +123,14 @@ Las palabras viven en `data/palabras.json`, una por línea:
 - No borres una palabra que ya salió en un día congelado: `prebuild` lo detecta.
 
 Para validar los intentos se usa el diccionario [an-array-of-spanish-words](https://github.com/words/an-array-of-spanish-words) (MIT) más el catálogo. `scripts/build-cachai.ts` lo separa por largo en `public/cachai/dict/` en cada build (no se commitea) y el juego descarga solo el largo que necesita.
+
+## Andén: datos de estaciones y fotos
+
+`npm run anden` consulta Wikidata (estaciones de la red Metro de Santiago: nombre, coordenadas, líneas y foto), baja la foto de cada estación desde Wikimedia Commons (solo licencias libres, con su autor) a `public/anden/img/` y extiende el schedule. Commitea `public/anden/estaciones.json`, las fotos nuevas y `public/anden/schedule.json`.
+
+- La foto parte con zoom 6× en un punto que cambia cada día y se aleja con cada error (`ZOOMS` en `src/anden/game.ts`).
+- Cada intento muestra la distancia, la dirección y las líneas que comparte con la respuesta.
+- `prebuild` falla si un día congelado apunta a una estación que ya no tiene foto.
 
 ## Despliegue (Vercel)
 

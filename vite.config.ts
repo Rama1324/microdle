@@ -35,6 +35,7 @@ export default defineConfig({
         micro: resolve(__dirname, 'micro/index.html'),
         caro: resolve(__dirname, 'caro/index.html'),
         cachai: resolve(__dirname, 'cachai/index.html'),
+        anden: resolve(__dirname, 'anden/index.html'),
       },
     },
   },

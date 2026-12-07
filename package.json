@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "fonts": "tsx scripts/copy-fonts.ts",
     "caro": "tsx scripts/validate-caro.ts && tsx scripts/schedule.ts --game caro",
-    "cachai": "tsx scripts/build-cachai.ts && tsx scripts/schedule.ts --game cachai"
+    "cachai": "tsx scripts/build-cachai.ts && tsx scripts/schedule.ts --game cachai",
+    "anden": "tsx scripts/build-anden.ts && tsx scripts/schedule.ts --game anden"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
