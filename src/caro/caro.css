@@ -78,7 +78,7 @@ body[data-game='caro'] {
   grid-template-rows: 1fr 1fr;
   /* Llena la pantalla bajo la cabecera, dejando la franja de la frase */
   height: calc(100svh - var(--header-h) - var(--gamebar-h) - var(--controls-h));
-  min-height: 380px;
+  min-height: 300px;
   outline: none;
   overflow: hidden;
 }
@@ -410,7 +410,7 @@ body[data-game='caro'] {
 }
 
 /* ---------- Escritorio: lado a lado ---------- */
-@media (min-width: 800px) {
+@media (min-width: 800px), (orientation: landscape) and (min-width: 560px) {
   .caro-brand {
     font-size: var(--fs-5);
   }
@@ -466,7 +466,7 @@ body[data-game='caro'] {
 }
 
 /* Pantallas bajas: el texto se achica para que todo quepa */
-@media (max-height: 700px) and (max-width: 799px) {
+@media (max-height: 700px) and (max-width: 799px) and (orientation: portrait) {
   .side {
     padding: var(--s-3);
     padding-right: calc(52px + var(--s-5));
@@ -476,5 +476,59 @@ body[data-game='caro'] {
   }
   .price {
     font-size: var(--fs-6);
+  }
+}
+
+/* Celular en horizontal: lado a lado y compacto para que quepa en ~360px de alto */
+@media (orientation: landscape) and (max-height: 500px) {
+  body[data-game='caro'] {
+    --controls-h: 96px;
+  }
+  .duel {
+    min-height: 150px;
+  }
+  .side {
+    padding: var(--s-3);
+  }
+  .cat {
+    display: none;
+  }
+  .name {
+    font-size: var(--fs-3);
+  }
+  .price {
+    font-size: var(--fs-5);
+  }
+  .vs {
+    width: 44px;
+    height: 44px;
+    font-size: var(--fs-1);
+  }
+  .controls {
+    padding: var(--s-1) var(--s-4);
+    gap: var(--s-1);
+  }
+  .btn-big {
+    min-height: var(--hit);
+  }
+}
+
+/* Celulares muy angostos (320 px): la barra de juego en una sola línea */
+@media (max-width: 374px) {
+  .gamebar {
+    padding: 0 var(--s-3);
+    gap: var(--s-2);
+  }
+  .progress {
+    white-space: nowrap;
+    font-size: var(--fs-1);
+    gap: var(--s-1);
+  }
+  .tick {
+    width: 8px;
+  }
+  .gamebar .seg button {
+    padding-inline: var(--s-2);
+    font-size: var(--fs-1);
   }
 }
