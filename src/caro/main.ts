@@ -51,6 +51,8 @@ let mode: Mode = params.get('modo') === 'infinito' ? 'infinite' : 'daily';
 let busy = false;
 
 let byId = new Map<string, CaroItem>();
+/** Imágenes que son logos (se muestran enteras sobre blanco) */
+let logos = new Set<string>();
 let pool: PricedRef[] = [];
 let chain: PricedRef[] | null = null; // diario: 11 ítems
 let daily: CaroDaily = loadCaroDaily(today);
@@ -75,6 +77,8 @@ hapt.checked = hapticsEnabled();
 hapt.addEventListener('change', () => setHapticsEnabled(hapt.checked));
 
 // ---------- helpers ----------
+/** Ref con su categoría (la del pool), para preferir pares de la misma categoría. */
+const poolRef = (r: PricedRef): PricedRef => pool.find((p) => p.id === r.id) ?? r;
 const item = (r: PricedRef): CaroItem => ({ ...byId.get(r.id)!, precio: r.precio });
 
 /** Par actual (A con precio visible, B oculto). */
@@ -110,6 +114,7 @@ function fillSide(side: 'a' | 'b', it: CaroItem, revealPrice: boolean) {
   const el = $(`side-${side}`);
   const url = imageUrl(it);
   el.style.backgroundImage = url ? `url("${url}")` : '';
+  el.classList.toggle('is-logo', logos.has(it.imagen));
   el.classList.remove('is-ok', 'is-bad');
   $(`verdict-${side}`).hidden = true;
   $(`cat-${side}`).innerHTML = `<span class="ico" aria-hidden="true">${categoryIcon(it.categoria)}</span>${it.categoria}`;
@@ -320,7 +325,7 @@ function showNext(label: string) {
 function advance() {
   busy = false;
   if (mode === 'infinite' && inf && !inf.over) {
-    const nb = nextInfinite(pool, inf.b, inf.used);
+    const nb = nextInfinite(pool, poolRef(inf.b), inf.used, Math.random, inf.score);
     if (!nb) {
       inf.over = true;
     } else {
@@ -346,7 +351,7 @@ function startInfinite() {
   const rng = mulberry32(Math.floor(Math.random() * 2 ** 32));
   const a = pool[Math.floor(rng() * pool.length)];
   const used = new Set([a.id]);
-  const b = nextInfinite(pool, a, used, rng);
+  const b = nextInfinite(pool, a, used, rng, 0);
   if (!b) {
     inf = null;
     return;
@@ -468,6 +473,7 @@ async function init() {
     const data: CaroItemsFile = await itemsRes.json();
     const sched: ScheduleFile | null = schedRes && schedRes.ok ? await schedRes.json() : null;
     byId = new Map(data.items.map((i) => [i.id, i]));
+    logos = new Set(Object.entries(data.creditos ?? {}).filter(([, c]) => c.logo).map(([k]) => k));
     pool = pricedPool(data.items);
     $('data-version').textContent = `${data.items.length} precios verificados. Actualizado el ${fechaCorta(data.generado)}.`;
     renderCredits(data);

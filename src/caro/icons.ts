@@ -9,6 +9,7 @@ const CATEGORY_ICON: Record<string, string> = {
   'Música y eventos': '🎟️',
   Fútbol: '⚽',
   'Comida rápida': '🍔',
+  Panoramas: '🎡',
   Transporte: '🚌',
   Educación: '🎓',
   Vivienda: '🏠',

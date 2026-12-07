@@ -116,6 +116,17 @@ body[data-game='caro'] {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.62) 55%, rgba(0, 0, 0, 0.45) 100%);
   transition: opacity var(--t-base);
 }
+/* Logos de marcas: enteros, sobre fondo blanco, con el texto abajo */
+.side.is-logo {
+  background-color: #fff;
+  background-size: auto 26%;
+  background-repeat: no-repeat;
+  background-position: center 7%;
+}
+.side.is-logo::before {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0) 66%);
+}
+
 /* Marco: foco y resultado */
 .side::after {
   content: '';
@@ -428,6 +439,11 @@ body[data-game='caro'] {
   .side-body {
     align-items: center;
     max-width: 26ch;
+  }
+  .side.is-logo {
+    align-items: flex-end;
+    background-size: min(60%, 320px) auto;
+    background-position: center 26%;
   }
   .name {
     font-size: var(--fs-6);

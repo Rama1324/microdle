@@ -25,7 +25,7 @@ const today = santiagoISO();
 const { errors, warnings, published, excluded } = validateCaro(source, today);
 
 // Fotos de fondo: cada "imagen" debe tener su archivo y su crédito (autor + licencia)
-let allCredits: Record<string, { autor: string; licencia: string; url: string }> = {};
+let allCredits: Record<string, { autor: string; licencia: string; url: string; logo?: boolean }> = {};
 try {
   allCredits = JSON.parse(readFileSync(CREDITS, 'utf8'));
 } catch {
@@ -36,10 +36,12 @@ for (const it of published) {
   if (!it.imagen) continue;
   const c = allCredits[it.imagen];
   if (!c || !existsSync(resolve(`public/caro/img/${it.imagen}.webp`))) {
-    errors.push(`${it.id}: la imagen "${it.imagen}" no tiene archivo en public/caro/img o crédito en data/caro-images.json`);
+    // Sin foto no es error: el ítem se muestra sobre fondo liso
+    warnings.push(`${it.id}: la imagen "${it.imagen}" no tiene archivo o crédito; se publica sin foto`);
+    it.imagen = '';
     continue;
   }
-  creditos[it.imagen] = { autor: c.autor, licencia: c.licencia, url: c.url };
+  creditos[it.imagen] = { autor: c.autor, licencia: c.licencia, url: c.url, ...(c.logo ? { logo: true } : {}) };
 }
 
 for (const w of warnings) console.warn(`⚠ ${w}`);

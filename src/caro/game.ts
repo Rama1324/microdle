@@ -57,6 +57,7 @@ export function buildChain(
   length: number,
   rng: () => number,
   avoid: Set<string> = new Set(),
+  curve: readonly number[] = DAILY_CURVE,
 ): PricedRef[] | null {
   if (pool.length < length) return null;
   const preferred = pool.filter((p) => !avoid.has(p.id));
@@ -66,7 +67,8 @@ export function buildChain(
     const used = new Set([chain[0].id]);
     while (chain.length < length) {
       const last = chain[chain.length - 1];
-      const next = pickDirected(source, last, used, rng);
+      const maxRatio = curve[Math.min(chain.length - 1, curve.length - 1)];
+      const next = pickDirected(source, last, used, rng, maxRatio);
       if (!next) break;
       chain.push(next);
       used.add(next.id);
@@ -77,25 +79,50 @@ export function buildChain(
 }
 
 /**
+ * Dificultad del diario: máxima razón entre precios en cada comparación (1ª a 10ª).
+ * Al principio son cosas de precios muy distintos; al final, precios cercanos
+ * (siempre con al menos 10% de diferencia).
+ */
+export const DAILY_CURVE = [4, 3, 2.5, 2.2, 2, 1.8, 1.6, 1.5, 1.4, 1.3] as const;
+
+/** Dificultad del infinito: se va cerrando a medida que sube la racha. */
+export const infiniteMaxRatio = (streak: number) => Math.max(1.3, 4 - 0.3 * streak);
+
+/** Razón entre dos precios (≥ 1). */
+export const ratio = (a: number, b: number) => Math.max(a, b) / Math.min(a, b);
+
+/**
  * Elige el siguiente ítem decidiendo PRIMERO al azar (50/50) si será más caro o más
  * barato, y recién después cuál. Sin esto, un paseo aleatorio tiende a alternar
  * (tras algo caro casi todo es más barato) y "responder lo contrario de la vez
  * anterior" se vuelve una estrategia ganadora.
+ *
+ * Dificultad: dentro de esa dirección se prefieren precios cercanos (razón ≤ maxRatio);
+ * si no hay, la ventana se abre de a poco. La mitad de las veces se prefiere además
+ * un ítem de la MISMA categoría (comparar supermercado con supermercado es más difícil).
  */
-function pickDirected(pool: PricedRef[], last: PricedRef, used: Set<string>, rng: () => number): PricedRef | null {
+function pickDirected(pool: PricedRef[], last: PricedRef, used: Set<string>, rng: () => number, maxRatio = Infinity): PricedRef | null {
   const ok = pool.filter((p) => !used.has(p.id) && p.id !== last.id && farEnough(p.precio, last.precio));
   if (!ok.length) return null;
   const up = ok.filter((p) => p.precio > last.precio);
   const down = ok.filter((p) => p.precio < last.precio);
   const wantUp = rng() < 0.5;
-  const list = (wantUp ? up : down).length ? (wantUp ? up : down) : wantUp ? down : up;
-  return list[Math.floor(rng() * list.length)];
+  const dir = (wantUp ? up : down).length ? (wantUp ? up : down) : wantUp ? down : up;
+  const sameCat = rng() < 0.5;
+  let near: PricedRef[] = [];
+  for (let limit = maxRatio; limit < 1e7 && !near.length; limit *= 1.5) {
+    near = dir.filter((p) => ratio(p.precio, last.precio) <= limit);
+  }
+  const list = near.length ? near : dir;
+  const cat = sameCat && last.cat ? list.filter((p) => p.cat === last.cat) : [];
+  const from = cat.length ? cat : list;
+  return from[Math.floor(rng() * from.length)];
 }
 
 /** Pool ordenado por id (el schedule es determinístico). */
 export function pricedPool(items: CaroItem[]): PricedRef[] {
   return items
-    .map((i) => ({ id: i.id, precio: i.precio }))
+    .map((i) => ({ id: i.id, precio: i.precio, cat: i.categoria }))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
@@ -117,8 +144,9 @@ export function generateCaroDay(pool: PricedRef[]) {
 }
 
 /** Siguiente ítem del modo infinito: no repetido en la partida (hasta agotar) y ≥10% de diferencia. */
-export function nextInfinite(pool: PricedRef[], current: PricedRef, used: Set<string>, rng = Math.random): PricedRef | null {
-  return pickDirected(pool, current, used, rng) ?? pickDirected(pool, current, new Set(), rng);
+export function nextInfinite(pool: PricedRef[], current: PricedRef, used: Set<string>, rng = Math.random, streak = 0): PricedRef | null {
+  const max = infiniteMaxRatio(streak);
+  return pickDirected(pool, current, used, rng, max) ?? pickDirected(pool, current, new Set(), rng, max);
 }
 
 /** Semilla aleatoria para el infinito (no afecta al diario). */

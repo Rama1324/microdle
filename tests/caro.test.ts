@@ -14,6 +14,7 @@ import {
   isCorrect,
   nextInfinite,
   pricedPool,
+  ratio,
 } from '../src/caro/game';
 import { validateCaro } from '../src/caro/validate';
 import { entryForDay, extendSchedule, type ScheduleFile } from '../src/shared/schedule';
@@ -94,6 +95,23 @@ test('la dirección no es predecible: alternar ↑/↓ no es una estrategia gana
   console.log(`  cambios de dirección: ${(alterna * 100).toFixed(1)}% · subidas: ${(sube * 100).toFixed(1)}%`);
   assert.ok(alterna < 0.62, `alternar acertaría ${(alterna * 100).toFixed(1)}% de las veces`);
   assert.ok(sube > 0.38 && sube < 0.62, `"siempre más caro" acertaría ${(sube * 100).toFixed(1)}%`);
+});
+
+test('dificultad: las últimas comparaciones del día tienen precios más cercanos', () => {
+  const first: number[] = [];
+  const last: number[] = [];
+  let sameCat = 0;
+  let n = 0;
+  for (let seed = 0; seed < 300; seed++) {
+    const c = buildChain(pool, 11, mulberry32(seed))!;
+    first.push(...[1, 2].map((i) => ratio(c[i - 1].precio, c[i].precio)));
+    last.push(...[9, 10].map((i) => ratio(c[i - 1].precio, c[i].precio)));
+    for (let i = 1; i < c.length; i++, n++) if (c[i].cat === c[i - 1].cat) sameCat++;
+  }
+  const med = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+  console.log(`  razón mediana: comparaciones 1-2 = ${med(first).toFixed(2)}× · 9-10 = ${med(last).toFixed(2)}× · misma categoría ${((sameCat / n) * 100).toFixed(0)}%`);
+  assert.ok(med(last) < med(first), 'el final debe ser más parejo que el principio');
+  assert.ok(med(last) <= 1.6, `al final la razón mediana es ${med(last).toFixed(2)}×`);
 });
 
 test('cadena imposible → null (no inventa)', () => {

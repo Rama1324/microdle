@@ -1,140 +1,648 @@
 {
-  "arroz": {
+  "aceite-chef-jumbo": {
+    "archivo": "File:Sunflower oil bottles in Dnipro.jpg",
+    "autor": "Alex Blokha",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunflower_oil_bottles_in_Dnipro.jpg",
+    "spec": "sunflower oil bottle"
+  },
+  "alto-del-carmen-jumbo": {
+    "archivo": "File:Pisco-bottles-Chile.jpg",
+    "autor": "Felipe Menanteau",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Pisco-bottles-Chile.jpg",
+    "spec": "pisco bottle Chile"
+  },
+  "apple-music": {
+    "archivo": "File:Apple Music Logo (2026).svg",
+    "autor": "Apple",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_Music_Logo_(2026).svg",
+    "logo": true,
+    "spec": "logo:Apple Music logo"
+  },
+  "apple-one": {
+    "archivo": "File:Apple logo with text (Black).png",
+    "autor": "Apple Inc.",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_logo_with_text_(Black).png",
+    "logo": true,
+    "spec": "logo:Apple logo black"
+  },
+  "apple-tv": {
+    "archivo": "File:Apple TV Plus Logo.svg",
+    "autor": "Original logo by Apple Inc.",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_TV_Plus_Logo.svg",
+    "logo": true,
+    "spec": "logo:Apple TV plus logo"
+  },
+  "arancel-medicina-uchile": {
+    "archivo": "File:Hospital Clínico de la Universidad de Chile, Independencia, Santiago 20230817 06.jpg",
+    "autor": "Carlos Figueroa Rojas",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hospital_Cl%C3%ADnico_de_la_Universidad_de_Chile,_Independencia,_Santiago_20230817_06.jpg",
+    "spec": "Hospital Clínico Universidad de Chile"
+  },
+  "arriendo-pieza": {
+    "archivo": "File:Bedroom Make Over- Keep it simple - New Orleans.jpg",
+    "autor": "Tami Hills",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bedroom_Make_Over-_Keep_it_simple_-_New_Orleans.jpg",
+    "spec": "File:Bedroom Make Over- Keep it simple - New Orleans.jpg"
+  },
+  "arroz-tucapel": {
     "archivo": "File:Plain white rice-min-min.jpg",
     "autor": "Sum overseas",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Plain_white_rice-min-min.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Plain_white_rice-min-min.jpg",
+    "spec": "white rice grains"
   },
-  "bebida": {
-    "archivo": "File:Drink \"Favorite Cola\".jpg",
-    "autor": "Будущее Прекрасно",
-    "licencia": "CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Drink_%22Favorite_Cola%22.jpg"
+  "atun-jumbo": {
+    "archivo": "File:Canned and packaged tuna on supermarket shelves.jpg",
+    "autor": "Daniel Case",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Canned_and_packaged_tuna_on_supermarket_shelves.jpg",
+    "spec": "canned tuna"
   },
-  "bip": {
-    "archivo": "File:Maquinas de carga tarjeta bip Franklin.jpg",
-    "autor": "Sfs90",
+  "azucar-iansa-jumbo": {
+    "archivo": "File:Sugar on a blue plate (close up).jpg",
+    "autor": "User:Lcarsdata",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sugar_on_a_blue_plate_(close_up).jpg",
+    "spec": "granulated sugar"
+  },
+  "babysec-jumbo": {
+    "archivo": "File:Couche culotte Couche-culotte Jetable Diaper Nappy Disposable Windel Einweg Pañal Desechables bébé baby bebé 03.jpg",
+    "autor": "Ip19216811",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Maquinas_de_carga_tarjeta_bip_Franklin.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Couche_culotte_Couche-culotte_Jetable_Diaper_Nappy_Disposable_Windel_Einweg_Pa%C3%B1al_Desechables_b%C3%A9b%C3%A9_baby_beb%C3%A9_03.jpg",
+    "spec": "Couche culotte Jetable Diaper Nappy Disposable Windel"
   },
-  "cerveza": {
+  "bilz-3l-jumbo": {
+    "archivo": "File:Botella Bilz 2023.jpg",
+    "autor": "Anuchikibrikiivdamke",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Botella_Bilz_2023.jpg",
+    "spec": "Bilz Chile bebida"
+  },
+  "buin-zoo": {
+    "archivo": "File:Leon Marino. Parque Zoológico Buin Zoo.jpg",
+    "autor": "Rjcastillo",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Leon_Marino._Parque_Zool%C3%B3gico_Buin_Zoo.jpg",
+    "spec": "Buin Zoo Chile"
+  },
+  "cachantun-jumbo": {
+    "archivo": "File:Mattoni sklo.jpg",
+    "autor": "Jirka.h23",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mattoni_sklo.jpg",
+    "spec": "sparkling mineral water glass"
+  },
+  "carne-molida-jumbo": {
+    "archivo": "File:Hackfleisch-1.jpg",
+    "autor": "No machine-readable author provided. Rainer Zenz assumed (based on copyright cla",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hackfleisch-1.jpg",
+    "spec": "minced meat raw"
+  },
+  "casillero-jumbo": {
+    "archivo": "File:Casillero del Diablo wine.jpg",
+    "autor": "No machine-readable author provided. Jorgebarrios assumed (based on copyright cl",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Casillero_del_Diablo_wine.jpg",
+    "spec": "Casillero del Diablo wine"
+  },
+  "coca-3l-jumbo": {
+    "archivo": "File:15-09-26-RalfR-WLC-0098 - Coca-Cola glass bottle (Germany).jpg",
+    "autor": "Ralf Roletschek",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_(Germany).jpg",
+    "spec": "File:15-09-26-RalfR-WLC-0098 - Coca-Cola glass bottle (Germany).jpg"
+  },
+  "coca-3l-santa-isabel": {
+    "archivo": "File:Coca-Cola logo.svg",
+    "autor": "The Coca-Cola Company",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+    "logo": true,
+    "spec": "logo:File:Coca-Cola logo.svg"
+  },
+  "confort-jumbo": {
+    "archivo": "File:Stacked rolls of toilet paper, Tunnicliff's Tavern.jpg",
+    "autor": "Ser Amantio di Nicolao",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stacked_rolls_of_toilet_paper,_Tunnicliff%27s_Tavern.jpg",
+    "spec": "toilet paper rolls"
+  },
+  "cristal-sixpack": {
     "archivo": "File:Beer cans.jpg",
     "autor": "Shuntaro Kawasaki",
     "licencia": "CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Beer_cans.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Beer_cans.jpg",
+    "spec": "beer cans"
   },
-  "consola": {
-    "archivo": "File:Person with PS5 Controller 5.jpg",
-    "autor": "InclusiveGameLab",
-    "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Person_with_PS5_Controller_5.jpg"
+  "disney-plus": {
+    "archivo": "File:Disney+ logo.svg",
+    "autor": "Disney Enterprises, Inc.",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Disney%2B_logo.svg",
+    "logo": true,
+    "spec": "logo:File:Disney+ logo.svg"
   },
-  "energetica": {
-    "archivo": "File:Energy Drink Display.jpg",
-    "autor": "Coolgurl5555",
-    "licencia": "CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Energy_Drink_Display.jpg"
+  "doggis-hotdog": {
+    "archivo": "File:Completo italiano.jpg",
+    "autor": "Paul Lowry",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Completo_italiano.jpg",
+    "spec": "completo italiano Chile"
+  },
+  "ea-fc-ps5": {
+    "archivo": "File:EA Sports FC logo.svg",
+    "autor": "Electronic Arts",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:EA_Sports_FC_logo.svg",
+    "logo": true,
+    "spec": "logo:EA Sports FC logo"
+  },
+  "escudo-12-jumbo": {
+    "archivo": "File:Lager beer in glass.jpg",
+    "autor": "Bjarki Sigursveinsson",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Lager_beer_in_glass.jpg",
+    "spec": "lager beer glass"
   },
   "fantasilandia": {
     "archivo": "File:Fantasilandia 2016.jpg",
     "autor": "Jorge Barrios Riquelme",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Fantasilandia_2016.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Fantasilandia_2016.jpg",
+    "spec": "Fantasilandia Santiago"
   },
-  "fideos": {
+  "fideos-carozzi": {
     "archivo": "File:Spaghetti measure macro.jpg",
     "autor": "Bodhi Peace",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_measure_macro.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_measure_macro.jpg",
+    "spec": "dry spaghetti"
   },
-  "gimnasio": {
+  "game-pass-ultimate": {
+    "archivo": "File:Xbox Game Pass new logo - colored version.svg",
+    "autor": "Microsoft",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Xbox_Game_Pass_new_logo_-_colored_version.svg",
+    "logo": true,
+    "spec": "logo:Xbox Game Pass logo"
+  },
+  "gimnasio-smartfit": {
     "archivo": "File:Colorful pile of dumbbells at the gym 2.jpg",
     "autor": "Ser Amantio di Nicolao",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Colorful_pile_of_dumbbells_at_the_gym_2.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Colorful_pile_of_dumbbells_at_the_gym_2.jpg",
+    "spec": "gym dumbbells"
   },
-  "hallulla": {
+  "hallulla-jumbo": {
+    "archivo": "File:Panes chilenos.JPG",
+    "autor": "man77",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Panes_chilenos.JPG",
+    "spec": "hallulla pan"
+  },
+  "hallulla-santa-isabel": {
     "archivo": "File:Hallulla Chileno.jpg",
     "autor": "Jberkel",
     "licencia": "CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Hallulla_Chileno.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Hallulla_Chileno.jpg",
+    "spec": "hallulla pan#1"
   },
-  "huevos": {
+  "head-shoulders-jumbo": {
+    "archivo": "File:Dove shampoo bottle in black background.jpg",
+    "autor": "Ranjima np",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dove_shampoo_bottle_in_black_background.jpg",
+    "spec": "shampoo bottle"
+  },
+  "helado-savory-jumbo": {
+    "archivo": "File:Neapolitan.jpg",
+    "autor": "No machine-readable author provided. Pschemp assumed (based on copyright claims)",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Neapolitan.jpg",
+    "spec": "neapolitan ice cream"
+  },
+  "huevos-12-jumbo": {
     "archivo": "File:Egg cartons with chicken eggs 03.jpg",
     "autor": "Krzysztof Golik",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_03.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_03.jpg",
+    "spec": "eggs in carton"
   },
-  "leche": {
+  "huevos-12-santa-isabel": {
+    "archivo": "File:Eggs in basket 2020 G1.jpg",
+    "autor": "George Chernilevsky",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eggs_in_basket_2020_G1.jpg",
+    "spec": "brown chicken eggs"
+  },
+  "ipad": {
+    "archivo": "File:About iPad (10th generation).jpg",
+    "autor": "メイド理世",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:About_iPad_(10th_generation).jpg",
+    "spec": "iPad 10th generation"
+  },
+  "ipad-air": {
+    "archivo": "File:IPad Air 4th generation - 4.jpg",
+    "autor": "KKPCW",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:IPad_Air_4th_generation_-_4.jpg",
+    "spec": "iPad Air 2020"
+  },
+  "ipad-mini": {
+    "archivo": "File:IPad Mini 6 in hand.jpg",
+    "autor": "Theknine2",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:IPad_Mini_6_in_hand.jpg",
+    "spec": "iPad mini 6"
+  },
+  "jamon-pierna-jumbo": {
+    "archivo": "File:Sliced cooked ham.jpg",
+    "autor": "Anna.Massini",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sliced_cooked_ham.jpg",
+    "spec": "sliced ham"
+  },
+  "jbl-flip": {
+    "archivo": "File:JBL Flip 3 bluetooth speaker (DSCF2653).jpg",
+    "autor": "Trougnouf",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:JBL_Flip_3_bluetooth_speaker_(DSCF2653).jpg",
+    "spec": "JBL Flip speaker"
+  },
+  "johnnie-red-jumbo": {
+    "archivo": "File:Johnnie Walker Splash.JPG",
+    "autor": "Feel free to use my photos, but please mention me as the author and if you want ",
+    "licencia": "CC BY-SA 3.0 at",
+    "url": "https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Splash.JPG",
+    "spec": "Johnnie Walker Red Label"
+  },
+  "ketchup-jumbo": {
+    "archivo": "File:Ketchup bottle over some grass.jpg",
+    "autor": "Aykhan Zayedzadeh",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ketchup_bottle_over_some_grass.jpg",
+    "spec": "ketchup bottle"
+  },
+  "lays-jumbo": {
+    "archivo": "File:Potato-Chips.jpg",
+    "autor": "Evan-Amos for those who dont know, this guy wrote this",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+    "spec": "potato chips"
+  },
+  "leche-colun-jumbo": {
     "archivo": "File:Vaso con leche, Madrid, España, 2021 01.jpg",
     "autor": "Benjamín Núñez González",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Vaso_con_leche,_Madrid,_Espa%C3%B1a,_2021_01.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Vaso_con_leche,_Madrid,_Espa%C3%B1a,_2021_01.jpg",
+    "spec": "File:Vaso con leche, Madrid, España, 2021 01.jpg"
   },
-  "marraqueta": {
+  "leche-colun-santa-isabel": {
+    "archivo": "File:Milk bottle and two doughnuts.jpg",
+    "autor": "www.Pixel.la Free Stock Photos",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Milk_bottle_and_two_doughnuts.jpg",
+    "spec": "milk bottles"
+  },
+  "leche-condensada-jumbo": {
+    "archivo": "File:Cans of Condensed Milk on the store shelf.jpg",
+    "autor": "JustKronos",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cans_of_Condensed_Milk_on_the_store_shelf.jpg",
+    "spec": "condensed milk"
+  },
+  "manjar-nestle-jumbo": {
+    "archivo": "File:DulceDeLeche.jpg",
+    "autor": "audinou from Paris, France",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:DulceDeLeche.jpg",
+    "spec": "dulce de leche"
+  },
+  "mantequilla-colun-jumbo": {
+    "archivo": "File:Block of butter in butter dish.jpg",
+    "autor": "Qwertyxp2000",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Block_of_butter_in_butter_dish.jpg",
+    "spec": "butter block"
+  },
+  "marraqueta-jumbo": {
     "archivo": "File:Pan Batido en Viña del Mar.jpg",
     "autor": "OtterAM",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Pan_Batido_en_Vi%C3%B1a_del_Mar.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Pan_Batido_en_Vi%C3%B1a_del_Mar.jpg",
+    "spec": "marraqueta pan batido Chile"
   },
-  "metro": {
-    "archivo": "File:Tren NS-2016 entrando a estación de Metro de Santiago.jpg",
-    "autor": "Sadlola",
-    "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Tren_NS-2016_entrando_a_estaci%C3%B3n_de_Metro_de_Santiago.jpg"
+  "marraqueta-santa-isabel": {
+    "archivo": "File:Marraqueta paceña.jpg",
+    "autor": "Meibit",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Marraqueta_pace%C3%B1a.jpg",
+    "spec": "marraqueta"
   },
-  "micro": {
-    "archivo": "File:Bus de RED 100% eléctrico por la Alameda.jpg",
-    "autor": "Igallards7",
-    "licencia": "CC BY 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Bus_de_RED_100%25_el%C3%A9ctrico_por_la_Alameda.jpg"
-  },
-  "musica": {
-    "archivo": "File:Close-up of the headphones on the table next to a turntable in a blurry background.jpg",
-    "autor": "Shixart1985",
-    "licencia": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_the_headphones_on_the_table_next_to_a_turntable_in_a_blurry_background.jpg"
-  },
-  "palta": {
-    "archivo": "File:Avocado Hass - single and halved.jpg",
-    "autor": "Ivar Leidus",
-    "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg"
-  },
-  "parlante": {
-    "archivo": "File:QFX R-40 Portable Bluetooth Speaker.jpg",
-    "autor": "TaurusEmerald",
-    "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:QFX_R-40_Portable_Bluetooth_Speaker.jpg"
-  },
-  "pieza": {
-    "archivo": "File:Bedroom Make Over- Keep it simple - New Orleans.jpg",
-    "autor": "Tami Hills",
-    "licencia": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Bedroom_Make_Over-_Keep_it_simple_-_New_Orleans.jpg"
-  },
-  "pisco": {
-    "archivo": "File:Pisco sour 20100613b.JPG",
-    "autor": "Dtarazona",
-    "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Pisco_sour_20100613b.JPG"
-  },
-  "streaming": {
-    "archivo": "File:Woman sitting on a couch watching television while covered with a blanket.jpg",
-    "autor": "Shixart1985",
-    "licencia": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Woman_sitting_on_a_couch_watching_television_while_covered_with_a_blanket.jpg"
-  },
-  "teatro": {
-    "archivo": "File:Teatro Municipal, Santiago 20230521 01.jpg",
-    "autor": "Carlos Figueroa Rojas",
-    "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal,_Santiago_20230521_01.jpg"
-  },
-  "uchile": {
+  "matricula-uchile": {
     "archivo": "File:Casa Central de la Universidad de Chile I.jpg",
     "autor": "Rjcastillo",
     "licencia": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Casa_Central_de_la_Universidad_de_Chile_I.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Casa_Central_de_la_Universidad_de_Chile_I.jpg",
+    "spec": "Casa Central Universidad de Chile"
+  },
+  "max-basico": {
+    "archivo": "File:Max logo.svg",
+    "autor": "Warner Bros. Discovery",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Max_logo.svg",
+    "logo": true,
+    "spec": "logo:File:Max logo.svg"
+  },
+  "mayonesa-hellmanns-jumbo": {
+    "archivo": "File:Mayonnaise (1).jpg",
+    "autor": "jules",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg",
+    "spec": "mayonnaise"
+  },
+  "metro-bajo": {
+    "archivo": "File:Tren NS-74 del Metro de Santiago, entre estaciones Los Héroes y Toesca.jpg",
+    "autor": "ShootingStarMax",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tren_NS-74_del_Metro_de_Santiago,_entre_estaciones_Los_H%C3%A9roes_y_Toesca.jpg",
+    "spec": "Metro de Santiago tren NS-74"
+  },
+  "metro-punta": {
+    "archivo": "File:Tren NS-2016 entrando a estación de Metro de Santiago.jpg",
+    "autor": "Sadlola",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tren_NS-2016_entrando_a_estaci%C3%B3n_de_Metro_de_Santiago.jpg",
+    "spec": "File:Tren NS-2016 entrando a estación de Metro de Santiago.jpg"
+  },
+  "micro-adulto": {
+    "archivo": "File:Bus de RED 100% eléctrico por la Alameda.jpg",
+    "autor": "Igallards7",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bus_de_RED_100%25_el%C3%A9ctrico_por_la_Alameda.jpg",
+    "spec": "Bus Red Movilidad Santiago"
+  },
+  "milo-jumbo": {
+    "archivo": "File:Australian milo.jpg",
+    "autor": "Monkeyblue 03:04, 19 May 2007 (UTC)",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Australian_milo.jpg",
+    "spec": "Milo chocolate drink"
+  },
+  "monster-jumbo": {
+    "archivo": "File:Monster Energy drinks 09.jpg",
+    "autor": "Oto Zapletal",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Monster_Energy_drinks_09.jpg",
+    "spec": "Monster Energy can"
+  },
+  "nescafe-tradicion-jumbo": {
+    "archivo": "File:Nescafé logo 2014.svg",
+    "autor": "Nestlé",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Nescaf%C3%A9_logo_2014.svg",
+    "logo": true,
+    "spec": "logo:Nescafé logo"
+  },
+  "netflix-estandar": {
+    "archivo": "File:Netflix 2015 logo.svg",
+    "autor": "TM/®Netflix Inc.",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Netflix_2015_logo.svg",
+    "logo": true,
+    "spec": "logo:Netflix 2015 logo"
+  },
+  "netflix-premium": {
+    "archivo": "File:Netflix icon.svg",
+    "autor": "CMetalCore",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Netflix_icon.svg",
+    "logo": true,
+    "spec": "logo:Netflix icon"
+  },
+  "nintendo-switch-2": {
+    "archivo": "File:Nintendo Switch 2 in Docking Console.jpg",
+    "autor": "Crisco 1492",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg",
+    "spec": "Nintendo Switch 2 console"
+  },
+  "nutella-jumbo": {
+    "archivo": "File:Nutella ak.jpg",
+    "autor": "-donald-",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nutella_ak.jpg",
+    "spec": "Nutella jar"
+  },
+  "omo-jumbo": {
+    "archivo": "File:Laundry detergent pods.jpg",
+    "autor": "ajcespedes",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Laundry_detergent_pods.jpg",
+    "spec": "washing powder"
+  },
+  "palta-hass-jumbo": {
+    "archivo": "File:Avocado Hass - single and halved.jpg",
+    "autor": "Ivar Leidus",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+    "spec": "Hass avocado"
+  },
+  "palta-hass-santa-isabel": {
+    "archivo": "File:Liat Portal for Foodie Disorder - Avocado Halves.jpg",
+    "autor": "HaJunkiyada",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Avocado_Halves.jpg",
+    "spec": "avocado halves#1"
+  },
+  "pan-molde-ideal-jumbo": {
+    "archivo": "File:Fresh made bread 05.jpg",
+    "autor": "FranHogan",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fresh_made_bread_05.jpg",
+    "spec": "sliced bread loaf"
+  },
+  "paramount-plus": {
+    "archivo": "File:Paramount Pictures Corporation logo.svg",
+    "autor": "™/®Skydance Corporation",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_Corporation_logo.svg",
+    "logo": true,
+    "spec": "logo:Paramount+ logo"
+  },
+  "pasaje-estudiante": {
+    "archivo": "File:Chile 06 2013 Transantiago 6782.JPG",
+    "autor": "Mariordo (Mario Roberto Durán Ortiz)",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chile_06_2013_Transantiago_6782.JPG",
+    "spec": "bus Transantiago Santiago Chile"
+  },
+  "pisco-mistral": {
+    "archivo": "File:Pisco sour 20100613b.JPG",
+    "autor": "Dtarazona",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pisco_sour_20100613b.JPG",
+    "spec": "pisco sour"
+  },
+  "platano-jumbo": {
+    "archivo": "File:Bunch of bananas on sale.jpg",
+    "autor": "Wilfredo Rodríguez (Wilfredor)",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bunch_of_bananas_on_sale.jpg",
+    "spec": "bananas bunch"
+  },
+  "pollo-entero-jumbo": {
+    "archivo": "File:Whole raw chicken - Japan Dec 22 2019.jpeg",
+    "autor": "Nesnad",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg",
+    "spec": "whole raw chicken"
+  },
+  "prime-video": {
+    "archivo": "File:Prime Video logo (2024).svg",
+    "autor": "Amazon.com, Inc.",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Prime_Video_logo_(2024).svg",
+    "logo": true,
+    "spec": "logo:Amazon Prime Video logo"
+  },
+  "ps5-digital": {
+    "archivo": "File:PlayStation 5 logo and wordmark.svg",
+    "autor": "Sony Interactive Entertainment",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:PlayStation_5_logo_and_wordmark.svg",
+    "logo": true,
+    "spec": "logo:File:PlayStation 5 logo and wordmark.svg"
+  },
+  "red-bull": {
+    "archivo": "File:Red Bull energy drinks.jpg",
+    "autor": "Oto Zapletal",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_energy_drinks.jpg",
+    "spec": "Red Bull energy drink can"
+  },
+  "rexona-jumbo": {
+    "archivo": "File:2023 Dezodoranty.jpg",
+    "autor": "Jacek Halicki",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2023_Dezodoranty.jpg",
+    "spec": "deodorant"
+  },
+  "sky-costanera": {
+    "archivo": "File:Santiago Cable Car.jpg",
+    "autor": "Robert Motecinos Holda",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Santiago_Cable_Car.jpg",
+    "spec": "Gran Torre Santiago Costanera Center"
+  },
+  "spotify-duo": {
+    "archivo": "File:Spotify icon.svg",
+    "autor": "Font Awesome, Spotify",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Spotify_icon.svg",
+    "logo": true,
+    "spec": "logo:File:Spotify icon.svg"
+  },
+  "spotify-individual": {
+    "archivo": "File:Black Spotify logo with text.svg",
+    "autor": "Unknown authorUnknown author",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_Spotify_logo_with_text.svg",
+    "logo": true,
+    "spec": "logo:Spotify logo with text"
+  },
+  "super8-jumbo": {
+    "archivo": "File:Chocolate Crispy Wafer (10939378225).jpg",
+    "autor": "Peter Bond from Cincinnati, USA",
+    "licencia": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chocolate_Crispy_Wafer_(10939378225).jpg",
+    "spec": "chocolate wafer bar"
+  },
+  "tarjeta-bip": {
+    "archivo": "File:Maquinas de carga tarjeta bip Franklin.jpg",
+    "autor": "Sfs90",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Maquinas_de_carga_tarjeta_bip_Franklin.jpg",
+    "spec": "Tarjeta bip"
+  },
+  "tarjeta-merval": {
+    "archivo": "File:Estación Hospital, Viña del Mar 20230828 02.jpg",
+    "autor": "Carlos Figueroa Rojas",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Hospital,_Vi%C3%B1a_del_Mar_20230828_02.jpg",
+    "spec": "tren Merval Viña del Mar"
+  },
+  "tarjeta-tren-rancagua": {
+    "archivo": "File:J24 845 WÜ Calle Ramona Parra.jpg",
+    "autor": "Falk2",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:J24_845_W%C3%9C_Calle_Ramona_Parra.jpg",
+    "spec": "Metrotren Rancagua EFE"
+  },
+  "te-supremo-jumbo": {
+    "archivo": "File:Teebeutel Polylactid 2009.jpg",
+    "autor": "Elke Wetzig (elya)",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Teebeutel_Polylactid_2009.jpg",
+    "spec": "tea bags"
+  },
+  "teatro-municipal": {
+    "archivo": "File:Teatro Municipal, Santiago 20230521 01.jpg",
+    "autor": "Carlos Figueroa Rojas",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal,_Santiago_20230521_01.jpg",
+    "spec": "File:Teatro Municipal, Santiago 20230521 01.jpg"
+  },
+  "tomate-jumbo": {
+    "archivo": "File:Tomatoes at a market in Maracaibo.jpg",
+    "autor": "Wilfredo Rodríguez (Wilfredor)",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomatoes_at_a_market_in_Maracaibo.jpg",
+    "spec": "tomatoes market"
+  },
+  "triton-jumbo": {
+    "archivo": "File:Oreo-Two-Cookies.jpg",
+    "autor": "Evan-Amos",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Oreo-Two-Cookies.jpg",
+    "spec": "sandwich cookies"
+  },
+  "valdivieso-jumbo": {
+    "archivo": "File:Glasses of sparkling wine in Katajanokka in October 2025.jpg",
+    "autor": "JIP",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Glasses_of_sparkling_wine_in_Katajanokka_in_October_2025.jpg",
+    "spec": "sparkling wine glasses"
+  },
+  "vino-gato-jumbo": {
+    "archivo": "File:Wine being poured into a glass.jpg",
+    "autor": "Fabio Ingrosso",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Wine_being_poured_into_a_glass.jpg",
+    "spec": "red wine glass"
+  },
+  "xbox-series-s": {
+    "archivo": "File:Xbox Series S with controller.jpg",
+    "autor": "AsmodeanUnderscore",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Xbox_Series_S_with_controller.jpg",
+    "spec": "Xbox Series S console"
+  },
+  "yogurt-soprole-jumbo": {
+    "archivo": "File:Cup of Frozen Yogurt (15840156083).jpg",
+    "autor": "Willis Lam",
+    "licencia": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cup_of_Frozen_Yogurt_(15840156083).jpg",
+    "spec": "yogurt cup"
   }
 }

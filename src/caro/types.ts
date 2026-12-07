@@ -18,6 +18,8 @@ export interface ImageCredit {
   licencia: string;
   /** Página del archivo en Wikimedia Commons */
   url: string;
+  /** Es un logo: se muestra entero sobre fondo blanco, no como foto de fondo */
+  logo?: boolean;
 }
 
 export interface CaroItemsFile {
@@ -40,6 +42,8 @@ export type Guess = 'higher' | 'lower';
 export interface PricedRef {
   id: string;
   precio: number;
+  /** Categoría (solo al generar: se prefieren pares de la misma categoría) */
+  cat?: string;
 }
 
 /** Comparaciones del diario. */

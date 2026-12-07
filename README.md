@@ -99,9 +99,11 @@ Los ítems viven en `data/caro.json`:
 - Cada día del schedule guarda su precio congelado ("id@precio"): actualizar un precio cambia los días futuros, nunca los publicados.
 - No des de baja (`verificado: false`) un ítem que aparece en un día congelado: `prebuild` lo detecta y falla.
 
-**Fotos de fondo:** cada ítem tiene `"imagen": "<concepto>"` (por ejemplo `"palta"`). Las fotos son de Wikimedia Commons, solo con licencias libres (CC0, dominio público, CC BY, CC BY-SA). Están en `public/caro/img/<concepto>.webp` y su autor y licencia en `data/caro-images.json`.
-- Para agregar o cambiar una foto, edita `CONCEPTS` en `scripts/fetch-caro-images.ts` (con una búsqueda o un `File:` exacto de Commons) y corre `npx tsx scripts/fetch-caro-images.ts`. Revisa la foto: la búsqueda a veces trae algo que no corresponde.
-- El validador falla si un ítem apunta a una foto sin archivo o sin crédito. Los créditos se muestran al pie de `/caro/`.
+**Imágenes:** cada ítem tiene la suya (`"imagen": "<id del ítem>"`); dos ítems nunca comparten imagen. Para las marcas (Netflix, Spotify, Coca-Cola…) se usa su logo, que se muestra entero sobre fondo blanco. Todo viene de Wikimedia Commons, solo con licencias libres o dominio público. Las imágenes están en `public/caro/img/<id>.webp` y su autor y licencia en `data/caro-images.json`.
+- Para agregar o cambiar una, edita `IMAGES` en `scripts/fetch-caro-images.ts` (una búsqueda, `logo:` para un logo, `#n` para saltar resultados, o un `File:` exacto de Commons) y corre `npx tsx scripts/fetch-caro-images.ts --only <id>`. Revisa la imagen: la búsqueda a veces trae algo que no corresponde.
+- Si un ítem no tiene imagen, el validador avisa y se publica sobre fondo liso. Los créditos se muestran al pie de `/caro/`.
+
+**Dificultad:** las primeras comparaciones del diario son de precios muy distintos (hasta 4×) y las últimas, de precios cercanos (hasta 1,3×). La mitad de las veces se prefiere un ítem de la misma categoría. En el infinito la ventana se cierra a medida que sube la racha.
 
 **Íconos por categoría:** son emoji provisorios, definidos en un solo mapa (`src/caro/icons.ts`) para reemplazarlos después por SVG propios.
 
