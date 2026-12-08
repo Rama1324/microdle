@@ -62,6 +62,7 @@
       <section class="scene" id="scene" aria-label="El recorrido de la micro hacia Torres del Paine">
         <div class="world" id="world" aria-hidden="true">
           <div class="map" id="map"></div>
+          <div class="clouds" id="clouds"></div>
           <div class="bus" id="bus"></div>
         </div>
         <div class="route-mini" id="route-mini" aria-hidden="true"><span class="rm-dot" id="rm-dot"></span></div>
@@ -69,9 +70,9 @@
         <p class="bubble" id="bubble" role="status" hidden></p>
       </section>
 
-      <!-- Barra de respuesta (queda visible con el teclado abierto) -->
-      <section class="panel" id="panel">
-        <div class="panel-row">
+      <!-- Tarjeta flotante con la pregunta (arriba, encima del mapa: visible con el teclado abierto) -->
+      <section class="hud" id="panel">
+        <div class="hud-row">
           <span class="chip chip-time num" id="time" aria-label="Tiempo restante">25 s</span>
           <p class="question" id="question">Cargando la carta…</p>
         </div>

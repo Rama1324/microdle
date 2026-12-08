@@ -27,6 +27,25 @@ body[data-game='completo'] .brand-dot {
   height: var(--statusbar-h);
   padding: 0 var(--s-4);
   border-bottom: var(--rule) solid var(--ink);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 5;
+}
+body[data-game='completo'] .top {
+  position: relative;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body[data-game='completo'] {
+  background: #1d4f7a;
+}
+body[data-game='completo'] .foot {
+  position: relative;
+  z-index: 4;
   background: var(--bg);
 }
 .statusbar .back {
@@ -65,18 +84,45 @@ body[data-game='completo'] .brand-dot {
 
 /* ---------- Juego: mapa arriba, barra de respuesta abajo ---------- */
 .play {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  z-index: 4;
   height: calc(100dvh - var(--header-h) - var(--statusbar-h));
-  min-height: 420px;
+  min-height: 380px;
+  pointer-events: none; /* deja pasar los toques al mapa salvo en la tarjeta */
+}
+.play > * {
+  pointer-events: auto;
 }
 .scene {
-  position: relative;
-  flex: 1;
-  min-height: 200px;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
   isolation: isolate;
-  background: #2d6c9c; /* el océano, por si el mapa no alcanza a cubrir */
+  /* a los lados del mapa (pantallas anchas): océano a la izquierda, cordillera a la derecha */
+  background: linear-gradient(90deg, #1d4f7a 0 50%, #6e6a86 50% 100%);
+}
+.clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.clouds svg {
+  display: block;
+  overflow: visible;
+}
+.clouds .cloud {
+  animation: drift 60s linear infinite alternate;
+  transform-box: fill-box;
+}
+@keyframes drift {
+  from {
+    translate: -40px 0;
+  }
+  to {
+    translate: 60px 0;
+  }
 }
 
 /* El mundo es el mapa completo (600 × ~4.500); JS lo escala al ancho y lo
@@ -101,10 +147,10 @@ body[data-game='completo'] .brand-dot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 60px;
-  height: 120px;
+  width: 64px;
+  height: 150px;
   transition: transform 1800ms cubic-bezier(0.33, 0, 0.2, 1);
-  filter: drop-shadow(4px 6px 0 rgba(20, 30, 40, 0.45));
+  filter: drop-shadow(6px 8px 4px rgba(10, 20, 30, 0.45));
   z-index: 2;
 }
 .bus-svg {
@@ -188,9 +234,9 @@ body[data-game='completo'] .brand-dot {
 
 /* Mini recorrido (Santiago → Paine) en el borde derecho */
 .route-mini {
-  position: absolute;
-  top: 14px;
-  bottom: 14px;
+  position: fixed;
+  top: 46svh;
+  bottom: 70px;
   right: 10px;
   width: 8px;
   border-radius: 4px;
@@ -231,9 +277,9 @@ body[data-game='completo'] .brand-dot {
 
 /* Próxima parada (abajo de la escena, como letrero de carretera) */
 .next-stop {
-  position: absolute;
+  position: fixed;
   left: 12px;
-  bottom: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom));
   max-width: calc(100% - 50px);
   margin: 0;
   padding: 6px 10px;
@@ -273,8 +319,8 @@ body[data-game='completo'] .brand-dot {
 
 /* ---------- Globo con el resultado ---------- */
 .bubble {
-  position: absolute;
-  top: var(--s-3);
+  position: fixed;
+  top: 50svh;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -287,7 +333,7 @@ body[data-game='completo'] .brand-dot {
   font-size: var(--fs-3);
   white-space: nowrap;
   box-shadow: 4px 4px 0 #1d1c13;
-  z-index: 2;
+  z-index: 6;
 }
 .bubble[hidden] {
   display: none;
@@ -302,20 +348,28 @@ body[data-game='completo'] .brand-dot {
   }
 }
 
-/* ---------- Barra de respuesta ---------- */
-.panel {
-  flex: none;
-  padding: var(--s-3) var(--s-4) max(var(--s-3), env(safe-area-inset-bottom));
-  border-top: var(--rule) solid var(--ink);
-  background: var(--bg);
+/* ---------- Tarjeta flotante con la pregunta ---------- */
+.hud {
+  position: relative;
+  margin: var(--s-3) auto 0;
+  width: calc(100% - 2 * var(--s-3));
+  max-width: 560px;
+  padding: var(--s-3) var(--s-3) var(--s-3);
+  border: var(--rule) solid var(--ink);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 5px 6px 0 rgba(23, 25, 27, 0.85);
   display: flex;
   flex-direction: column;
   gap: var(--s-2);
+  z-index: 6;
 }
-.panel[hidden] {
+.hud[hidden] {
   display: none;
 }
-.panel-row {
+.hud-row {
   display: flex;
   align-items: center;
   gap: var(--s-3);
@@ -326,7 +380,7 @@ body[data-game='completo'] .brand-dot {
   min-width: 58px;
   justify-content: center;
 }
-.panel.is-hurry .chip-time {
+.hud.is-hurry .chip-time {
   background: var(--tomato);
   color: var(--on-tomato);
 }
@@ -374,12 +428,12 @@ body[data-game='completo'] .brand-dot {
   outline-offset: 1px;
 }
 .answer-form .btn,
-.panel .btn-block {
+.hud .btn-block {
   min-height: 48px;
   box-shadow: 4px 4px 0 var(--ink);
 }
 .answer-form .btn:active,
-.panel .btn-block:active {
+.hud .btn-block:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--ink);
 }
@@ -403,7 +457,7 @@ body[data-game='completo'] .brand-dot {
 .msg:empty {
   display: none;
 }
-.panel .btn-block {
+.hud .btn-block {
   margin-top: 0;
 }
 
@@ -444,10 +498,18 @@ body[data-game='completo'] .brand-dot {
 
 /* ---------- Final: boleta + otros juegos ---------- */
 .final {
+  position: relative;
+  z-index: 4;
   width: 100%;
   max-width: var(--page-max);
-  margin: var(--s-4) auto 0;
-  padding: 0 var(--s-4);
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-4) var(--s-5);
+}
+.final .hub-title-sm {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
 }
 .final[hidden] {
   display: none;
@@ -543,12 +605,12 @@ body[data-game='completo'] .brand-dot {
 
 /* Al terminar, el mapa queda arriba (con la micro donde se bajó) y debajo el boleto */
 body.is-done .play {
-  height: auto;
+  height: 50svh;
   min-height: 0;
 }
-body.is-done .scene {
-  height: 56svh;
-  flex: none;
+body.is-done .next-stop,
+body.is-done .route-mini {
+  display: none;
 }
 .boleto-route {
   display: flex;

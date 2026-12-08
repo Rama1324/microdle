@@ -20,7 +20,7 @@ import {
   type Question,
 } from './game';
 import { BUCKET_LABELS, bucketFor, COMPLETO_STATS, loadCompletoDaily, loadSeenHelp, saveCompletoDaily, saveSeenHelp, type CompletoDaily } from './state';
-import { busSvg, roadX, WORLD_W, worldH, worldSvg, yFor } from './art';
+import { busSvg, cloudsSvg, roadX, WORLD_W, worldH, worldSvg, yFor } from './art';
 import { entryForDay, type ScheduleFile } from '../shared/schedule';
 import { dateForDay, dayIndex, formatCountdown, msUntilNextDay, puzzleNumber } from '../shared/time';
 import { hashString, mulberry32 } from '../shared/rng';
@@ -71,12 +71,14 @@ function place(km: number, animate: boolean) {
   const scene = $('scene');
   const world = $('world');
   const bus = $('bus');
-  const s = Math.min(1.25, scene.clientWidth / WORLD_W);
+  const s = Math.min(1.6, scene.clientWidth / WORLD_W);
   const y = yFor(km);
-  const camY = Math.max(0, y * s - scene.clientHeight * 0.4);
+  // La micro va bajo la tarjeta de la pregunta; al terminar, arriba del boleto
+  const anchor = daily.status === 'done' ? 0.3 : 0.64;
+  const camY = Math.max(0, y * s - scene.clientHeight * anchor);
   for (const el of [world, bus]) el.classList.toggle('no-anim', !animate || reducedMotion());
   world.style.transform = `translate(-50%, ${-camY}px) scale(${s})`;
-  bus.style.transform = `translate(${roadX(y) - 30}px, ${y - 60}px)`;
+  bus.style.transform = `translate(${roadX(y) - 32}px, ${y - 75}px)`;
   // mini recorrido a la derecha
   $('rm-dot').style.top = `${(Math.min(km, GOAL_KM) / GOAL_KM) * 100}%`;
   const next = paradas.find((p) => p.km > km);
@@ -190,7 +192,10 @@ function render() {
         : `<strong class="tier t${last.t}">${TIER_LABEL[last.t]} +${fmtKm(TIER_KM[last.t])} km</strong> ${esc(last.ans)}`;
     $('btn-next').textContent = daily.played.length >= ROUNDS ? 'Ver el boleto →' : 'Siguiente pregunta →';
   } else if (v !== 'ask') $('msg').textContent = '';
-  if (v === 'done') renderBoleto();
+  if (v === 'done') {
+    renderBoleto();
+    place(shownKm, false);
+  }
 }
 
 function renderBoleto() {
@@ -389,6 +394,7 @@ async function init() {
   const map = $('map');
   map.innerHTML = worldSvg(paradas, GOAL_KM);
   map.style.height = `${worldH(GOAL_KM)}px`;
+  $('clouds').innerHTML = cloudsSvg(GOAL_KM);
   // Si recargó a mitad de una pregunta y ya se le acabó el tiempo, cuenta como agotado
   if (view() === 'ask' && remaining() <= 0) timeOut();
   shownKm = totalKm(daily.played);
