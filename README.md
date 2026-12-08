@@ -132,6 +132,7 @@ Para validar los intentos se usa el diccionario [an-array-of-spanish-words](http
 - La foto parte con zoom 6× en un punto que cambia cada día y se aleja con cada error (`ZOOMS` en `src/anden/game.ts`).
 - Cada intento muestra la distancia, la dirección y las líneas que comparte con la respuesta.
 - `prebuild` falla si un día congelado apunta a una estación que ya no tiene foto.
+- **Letreros tapados:** las fotos no muestran el nombre de la estación. `scripts/censor-anden.ts` lo busca con OCR (`--detect`), genera hojas de revisión con grilla (`--sheets`) y aplica los recuadros guardados en `data/anden-censura.json` (automáticos + manuales, en % de la foto). Después de bajar fotos nuevas con `npm run anden`, corre `npx tsx scripts/censor-anden.ts --detect`, revisa las hojas, agrega recuadros a mano y aplica con `npx tsx scripts/censor-anden.ts`.
 
 ## Completo XL: preguntas y rareza
 
