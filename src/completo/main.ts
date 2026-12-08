@@ -177,6 +177,17 @@ function render() {
   const n = v === 'result' || v === 'done' ? daily.played.length : daily.played.length + 1;
   const q = v === 'result' ? questions.find((x) => x.id === last!.q) : currentQ();
   $('order-n').textContent = `Pregunta ${Math.min(n, ROUNDS)}/${ROUNDS}`;
+  // Encabezado de la tarjeta: número de pregunta, casillas con la rareza de cada respuesta y km
+  const km = totalKm(daily.played);
+  const cells = Array.from({ length: ROUNDS }, (_, i) => {
+    const p = daily.played[i];
+    const cls = p ? ('timeout' in p ? 'c-timeout' : `c-t${p.t}`) : i === daily.played.length && v !== 'done' ? 'c-now' : '';
+    return `<span class="cell ${cls}"></span>`;
+  }).join('');
+  $('hud-top').innerHTML = `
+    <span class="label hud-n">Pregunta ${Math.min(n, ROUNDS)} de ${ROUNDS}</span>
+    <span class="cells">${cells}</span>
+    <span class="hud-km"><strong class="num">${fmtKm(km)} km</strong> recorridos · faltan ${fmtKm(Math.max(0, GOAL_KM - km))}</span>`;
   $('question').textContent = v === 'done' ? '¡Fin del viaje!' : (q?.texto ?? '');
   $('answer-form').hidden = v !== 'ask';
   $('btn-start').hidden = v !== 'start';
@@ -302,6 +313,7 @@ function next() {
   }
   daily = { ...daily, startedAt: Date.now() };
   save();
+  $('msg').textContent = '';
   render();
   input.value = '';
   input.focus();
