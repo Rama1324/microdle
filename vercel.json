@@ -37,12 +37,7 @@
       "permanent": true
     },
     {
-      "source": "/completo-xl/:path*",
-      "destination": "/paine/",
-      "permanent": true
-    },
-    {
-      "source": "/completo-xl",
+      "source": "/completo-xl(.*)",
       "destination": "/paine/",
       "permanent": true
     }
