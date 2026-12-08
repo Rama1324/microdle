@@ -8,6 +8,7 @@ Juegos diarios chilenos en **[laonce.cl](https://laonce.cl)**. Sitio 100 % está
 | **¿Qué sale más caro?**: higher/lower con precios reales de Chile | `/caro/` | Publicado |
 | **Cachai**: la palabra chilena del día, en 6 intentos | `/cachai/` | Publicado |
 | **Andén**: adivina la estación de Metro por una foto que se va alejando | `/anden/` | Publicado |
+| **Completo XL**: 7 preguntas abiertas; mientras más rara la respuesta, más crece el completo | `/completo-xl/` | Publicado |
 
 `microdle.cl` redirige a `laonce.cl/micro/` (ver `vercel.json`).
 
@@ -131,6 +132,16 @@ Para validar los intentos se usa el diccionario [an-array-of-spanish-words](http
 - La foto parte con zoom 6× en un punto que cambia cada día y se aleja con cada error (`ZOOMS` en `src/anden/game.ts`).
 - Cada intento muestra la distancia, la dirección y las líneas que comparte con la respuesta.
 - `prebuild` falla si un día congelado apunta a una estación que ya no tiene foto.
+
+## Completo XL: preguntas y rareza
+
+`npm run completo` arma `public/completo-xl/preguntas.json` y extiende el schedule:
+
+- **Respuestas válidas:** Wikidata. Cada pregunta (`DEFS` en `scripts/build-completo.ts`) es una consulta: estaciones de cada línea de Metro, comunas de la RM, regiones, capitales regionales, presidentes, volcanes, parques nacionales, comidas, clubes y universidades. Se aceptan los nombres alternativos de Wikidata, el nombre sin prefijo ("Osorno" por "Volcán Osorno") y errores de tipeo chicos.
+- **Qué tan común es una respuesta:** el sitio no tiene servidor ni datos de otros jugadores, así que se usan las visitas de su artículo en es.wikipedia en los últimos 60 días. Dentro de cada pregunta, el 10% más visitado es "muy común" (+4 cm), el siguiente 20% "común" (+8), el siguiente 30% "poco común" (+12) y el resto "rarísima" (+16). Las visitas quedan en `data/completo-visitas.json`.
+- Cada día tiene 7 preguntas, como máximo una por grupo (nunca dos líneas de Metro el mismo día). 25 segundos por pregunta; el reloj sigue corriendo aunque se recargue la página.
+
+Para agregar una pregunta, suma un objeto a `DEFS` con su consulta SPARQL y corre `npm run completo`.
 
 ## Despliegue (Vercel)
 

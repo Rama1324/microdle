@@ -18,6 +18,7 @@ import type { RoutesFile } from '../src/micro/types';
 import { CARO_EPOCH, CARO_SALT, generateCaroDay, pricedPool } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
+import { COMPLETO_EPOCH, COMPLETO_SALT, generateCompletoDay, type Question } from '../src/completo/game';
 import { ANDEN_EPOCH, ANDEN_SALT, answerPool as andenPool, generateAndenDay, type Station } from '../src/anden/game';
 import { CACHAI_EPOCH, CACHAI_SALT, generateCachaiDay, wordId, type Palabra } from '../src/cachai/game';
 
@@ -123,8 +124,22 @@ function scheduleAnden() {
   console.log(`anden: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${res.kept} copiados sin cambios · ${ids.length} estaciones con foto`);
 }
 
+/** Completo XL: 7 preguntas por día (una por grupo). */
+function scheduleCompleto() {
+  const dataPath = resolve('public/completo-xl/preguntas.json');
+  const outPath = resolve('public/completo-xl/schedule.json');
+  const data = readJSON<{ preguntas: Question[] }>(dataPath);
+  if (!data) throw new Error(`No existe ${dataPath}. Corre "npm run completo" primero.`);
+  const prev = readJSON<ScheduleFile>(outPath);
+  const today = Number(arg('today') ?? dayIndex(COMPLETO_EPOCH));
+  const res = extendSchedule({ prev, game: 'completo', epoch: COMPLETO_EPOCH, salt: COMPLETO_SALT, today, generate: generateCompletoDay(data.preguntas), generatedOn: santiagoISO() });
+  write(outPath, res.file);
+  console.log(`completo: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${res.kept} copiados sin cambios · ${data.preguntas.length} preguntas`);
+}
+
 const game = arg('game') ?? 'all';
 if (game === 'micro' || game === 'all') scheduleMicro();
 if (game === 'caro' || game === 'all') scheduleCaro();
 if (game === 'cachai' || game === 'all') scheduleCachai();
 if (game === 'anden' || game === 'all') scheduleAnden();
+if (game === 'completo' || game === 'all') scheduleCompleto();

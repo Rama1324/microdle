@@ -1,7 +1,7 @@
 {
   "name": "La Once",
   "short_name": "La Once",
-  "description": "Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día y qué sale más caro.",
+  "description": "Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y arma tu Completo XL.",
   "lang": "es-CL",
   "start_url": "/",
   "scope": "/",
@@ -52,6 +52,11 @@
       "name": "Andén",
       "url": "/anden/",
       "description": "¿En qué estación de Metro estás?"
+    },
+    {
+      "name": "Completo XL",
+      "url": "/completo-xl/",
+      "description": "Mientras más rara tu respuesta, más crece tu completo"
     }
   ]
 }

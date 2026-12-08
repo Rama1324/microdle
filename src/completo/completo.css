@@ -1,0 +1,836 @@
+/* =====================================================================
+   Completo XL · Santiago al atardecer, el tío de la fuente de soda y un
+   completo que crece hacia la cordillera. Los colores de la ilustración no
+   cambian con el tema; las acciones usan --tomato y el verde --palta es solo
+   del ingrediente.
+   ===================================================================== */
+body[data-game='completo'] {
+  --accent: var(--tomato);
+  --accent-ink: var(--tomato-ink);
+  --statusbar-h: 52px;
+}
+body[data-game='completo'] .brand-dot {
+  background: var(--tomato);
+}
+
+.btn-tomato {
+  background: var(--tomato);
+  color: var(--on-tomato);
+  border-color: var(--ink);
+}
+
+/* ---------- Barra de estado: volver + pedido + altura ---------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  height: var(--statusbar-h);
+  padding: 0 var(--s-4);
+  border-bottom: var(--rule) solid var(--ink);
+  background: var(--bg);
+}
+.statusbar .back {
+  color: var(--ink);
+  font-weight: var(--w-strong);
+  font-size: var(--fs-2);
+  min-height: var(--hit);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.chips {
+  display: inline-flex;
+  gap: var(--s-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: var(--rule) solid var(--ink);
+  border-radius: var(--r-1);
+  font-weight: var(--w-strong);
+  font-size: var(--fs-2);
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.chip-order {
+  background: #ffddaf;
+  color: #281800;
+}
+.chip-height {
+  background: #9fd2c6;
+  color: #00201b;
+}
+
+/* ---------- Juego: escena arriba, barra de respuesta abajo ---------- */
+.play {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--header-h) - var(--statusbar-h));
+  min-height: 420px;
+}
+.scene {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#7fb6dc 0%, #a9d0e8 40%, #ffd9a6 78%, #ffc27e 100%);
+}
+.scene.is-goal .sky {
+  background: linear-gradient(#5f8fca 0%, #a9c9ee 40%, #ffd0a0 80%, #ffb470 100%);
+}
+
+/* El mundo mide 1800 × 1400 unidades; JS lo escala (la cámara se aleja) */
+.world {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1800px;
+  height: 1400px;
+  margin-left: -880px; /* FOCUS_X en main.ts */
+  transition: transform 900ms var(--ease-out);
+}
+.world.no-anim,
+.completo-v.no-anim {
+  transition: none;
+}
+.layer {
+  position: absolute;
+  left: 0;
+  width: 1800px;
+}
+.layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.andes {
+  bottom: 70px;
+  height: 910px;
+}
+.cerro {
+  bottom: 70px;
+  left: 300px;
+  width: 420px;
+  height: 400px;
+}
+.city {
+  bottom: 70px;
+  height: 440px;
+  display: flex;
+}
+.city svg {
+  width: 900px;
+  flex: none;
+}
+.clouds {
+  bottom: 540px;
+  height: 500px;
+}
+.clouds .condor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glide 6s ease-in-out infinite;
+}
+@keyframes glide {
+  50% {
+    transform: translate(40px, -12px) rotate(-3deg);
+  }
+}
+.goal-line {
+  position: absolute;
+  left: 380px;
+  width: 1040px;
+  border-top: 4px dashed #ffffff;
+}
+.goal-line span {
+  position: absolute;
+  left: 110px;
+  top: -40px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #1d1c13;
+  color: #fff;
+  font-family: var(--font-num);
+  font-weight: var(--w-strong);
+  font-size: 22px;
+}
+.counter-top {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1800px;
+  height: 70px;
+  background:
+    radial-gradient(circle at 20% 30%, #8cc4b7 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+    #9fd2c6;
+  border-top: 9px solid #d9dee2;
+  box-shadow: inset 0 3px 0 #ffffff80;
+}
+
+/* ---------- El completo vertical ---------- */
+.completo-v {
+  position: absolute;
+  left: 922px;
+  bottom: 80px;
+  width: 64px;
+  height: 110px;
+  transition: height 900ms var(--ease-out);
+  filter: drop-shadow(5px 5px 0 rgba(29, 28, 19, 0.55));
+}
+.completo-v > span {
+  position: absolute;
+  display: block;
+}
+.completo-v .pan {
+  inset: 0;
+  border-radius: 32px 32px 14px 14px;
+  background: linear-gradient(90deg, #b8783a, #e9b874 30%, #e3ad66 70%, #b8783a);
+  border: 3px solid #6e4520;
+}
+.completo-v .vienesa {
+  top: -10px;
+  bottom: 6px;
+  left: 22px;
+  width: 20px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #9c3b25, #c4583a 50%, #9c3b25);
+  border: 2px solid #5e2012;
+}
+.completo-v .palta {
+  top: 8px;
+  bottom: 10px;
+  left: 12px;
+  width: 40px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 0 50%, var(--palta) 7px, transparent 7.5px) -2px 0 / 12px 14px repeat-y,
+    radial-gradient(circle at 100% 50%, var(--palta) 7px, transparent 7.5px) 30px 0 / 12px 14px repeat-y,
+    linear-gradient(90deg, #6f9c35, #93bf55 50%, #6f9c35);
+}
+.completo-v .tomate {
+  top: 12px;
+  bottom: 14px;
+  left: 14px;
+  width: 36px;
+  background:
+    linear-gradient(#e5483b 0 8px, transparent 8px) 0 0 / 9px 22px repeat-y,
+    linear-gradient(#cf3a2e 0 8px, transparent 8px) 22px 11px / 9px 22px repeat-y;
+}
+.completo-v .mayo {
+  top: 14px;
+  bottom: 16px;
+  left: 22px;
+  width: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M10 0 Q20 4 10 8 T10 16' fill='none' stroke='%23fffaf0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 20px 16px repeat-y;
+}
+.plato {
+  position: absolute;
+  left: 884px;
+  bottom: 64px;
+  width: 140px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 35%, #ffffff, #dfe4e8 60%, #aeb5bb);
+  border: 3px solid #6f7a82;
+}
+.ruler-v {
+  position: absolute;
+  left: 994px;
+  bottom: 190px; /* = barra + completo recién servido: la regla parte en 0 m */
+}
+.rv-tick {
+  position: absolute;
+  left: 0;
+  width: 14px;
+  border-top: 3px solid rgba(29, 28, 19, 0.6);
+  font-family: var(--font-num);
+  font-weight: var(--w-strong);
+  font-size: 20px;
+  color: rgba(29, 28, 19, 0.75);
+  white-space: nowrap;
+  line-height: 0;
+}
+.rv-tick.big {
+  width: 26px;
+}
+.rv-tick {
+  padding-left: 22px;
+  font-size: 18px;
+}
+
+/* ---------- El tío ---------- */
+.tio {
+  position: absolute;
+  left: 700px;
+  bottom: 14px;
+  width: 230px;
+  height: 293px;
+}
+.tio-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tio g {
+  transform-box: fill-box;
+}
+.tio .t-all {
+  transform-origin: 40% 100%;
+}
+.tio .t-body {
+  transform-origin: 50% 100%;
+}
+.tio .t-head {
+  transform-origin: 50% 90%;
+}
+.tio .t-arm-front {
+  transform-origin: 10% 5%;
+}
+.tio .t-arm-back {
+  transform-origin: 80% 5%;
+}
+.tio .t-lids {
+  transform-origin: 50% 0%;
+  transform: scaleY(0);
+}
+.tio .t-mouth-o,
+.tio .t-crumbs,
+.tio .t-sweat {
+  opacity: 0;
+}
+.tio .t-cheeks {
+  transform-origin: center;
+}
+
+/* Quieto: respira, pestañea y mira de reojo el completo */
+.tio.idle .t-body {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+.tio.idle .t-head {
+  animation: nod 3.2s ease-in-out infinite;
+}
+.tio .t-lids {
+  animation: blink 4.6s infinite;
+}
+.tio.idle .t-pupil {
+  animation: look 7s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.015, 1.03);
+  }
+}
+@keyframes nod {
+  50% {
+    transform: translateY(1.5px) rotate(-1deg);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+@keyframes look {
+  0%,
+  40%,
+  100% {
+    transform: translateX(0);
+  }
+  50%,
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Mordisco: se inclina, levanta el brazo, abre la boca y mastica; saltan migas */
+.tio.bite .t-all {
+  animation: lean 1.5s var(--ease-out) both;
+}
+.tio.bite .t-arm-front {
+  animation: grab 1.5s var(--ease-out) both;
+}
+.tio.bite .t-mouth-o {
+  animation: chomp-o 1.5s steps(1) both;
+}
+.tio.bite .t-mouth-c {
+  animation: chomp-c 1.5s steps(1) both;
+}
+.tio.bite .t-cheeks {
+  animation: puff 1.5s ease-in-out both;
+}
+.tio.bite .t-crumbs {
+  animation: crumbs 1.5s ease-out both;
+}
+.tio.bite .t-brows {
+  animation: brows-up 1.5s ease-in-out both;
+}
+@keyframes lean {
+  0% {
+    transform: none;
+  }
+  25%,
+  60% {
+    transform: translateX(46px) rotate(11deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes grab {
+  0% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: rotate(-78deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes chomp-o {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chomp-c {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0;
+  }
+  74%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes puff {
+  30%,
+  70% {
+    transform: scale(1.25);
+  }
+}
+@keyframes crumbs {
+  0%,
+  30% {
+    opacity: 0;
+    transform: none;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(26px, 46px);
+  }
+}
+@keyframes brows-up {
+  30%,
+  70% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Se acabó el tiempo: cabeza gacha, hombros abajo, gotita de sudor */
+.tio.sad .t-head {
+  animation: sad-head 900ms var(--ease-out) both;
+}
+.tio.sad .t-body {
+  animation: slump 900ms var(--ease-out) both;
+}
+.tio.sad .t-sweat {
+  animation: sweat 1.6s ease-in infinite;
+}
+.tio.sad .t-brows {
+  transform: rotate(6deg);
+  transform-origin: center;
+}
+@keyframes sad-head {
+  to {
+    transform: rotate(10deg) translateY(6px);
+  }
+}
+@keyframes slump {
+  to {
+    transform: scale(1.02, 0.97);
+  }
+}
+@keyframes sweat {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Final: celebra con los brazos arriba */
+.tio.party .t-all {
+  animation: hop 700ms ease-in-out infinite;
+}
+.tio.party .t-arm-front {
+  transform: rotate(-150deg);
+}
+.tio.party .t-arm-back {
+  transform: rotate(140deg);
+}
+.tio.party .t-mouth-o {
+  opacity: 1;
+}
+.tio.party .t-mouth-c {
+  opacity: 0;
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Movimiento reducido: sin animaciones del personaje */
+@media (prefers-reduced-motion: reduce) {
+  .tio *,
+  .clouds .condor {
+    animation: none !important;
+  }
+}
+
+/* ---------- Globo con el resultado ---------- */
+.bubble {
+  position: absolute;
+  top: var(--s-3);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border: var(--rule) solid #1d1c13;
+  border-radius: 12px;
+  background: #fff9eb;
+  color: #1d1c13;
+  font-weight: var(--w-strong);
+  font-size: var(--fs-3);
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 #1d1c13;
+  z-index: 2;
+}
+.bubble[hidden] {
+  display: none;
+}
+.bubble.pop {
+  animation: pop-in 320ms var(--ease-out);
+}
+@keyframes pop-in {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- Barra de respuesta ---------- */
+.panel {
+  flex: none;
+  padding: var(--s-3) var(--s-4) max(var(--s-3), env(safe-area-inset-bottom));
+  border-top: var(--rule) solid var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.chip-time {
+  background: #ffddaf;
+  color: #281800;
+  min-width: 58px;
+  justify-content: center;
+}
+.panel.is-hurry .chip-time {
+  background: var(--tomato);
+  color: var(--on-tomato);
+}
+.question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-3);
+  line-height: var(--lh-tight);
+}
+.timebar {
+  height: 5px;
+  background: var(--empty);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.timebar span {
+  display: block;
+  height: 100%;
+  background: var(--tomato);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+.answer-form {
+  display: flex;
+  gap: var(--s-2);
+}
+.answer-form[hidden] {
+  display: none;
+}
+.answer-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  border: var(--rule) solid var(--ink);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-3);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.answer-form input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+.answer-form .btn,
+.panel .btn-block {
+  min-height: 48px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.answer-form .btn:active,
+.panel .btn-block:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.answer-form.shake {
+  animation: shake 360ms ease-in-out;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.msg {
+  margin: 0;
+  font-size: var(--fs-2);
+}
+.msg:empty {
+  display: none;
+}
+.panel .btn-block {
+  margin-top: 0;
+}
+
+/* Rareza */
+.tier {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-family: var(--font-num);
+  font-weight: var(--w-strong);
+}
+.tier.t0 {
+  background: #d9cbb3;
+  color: #2a2620;
+}
+.tier.t1 {
+  background: #c9b458;
+  color: #101213;
+}
+.tier.t2 {
+  background: #e98a3c;
+  color: #101213;
+}
+.tier.t3 {
+  background: #b23a2e;
+  color: #fff;
+}
+.tier.t4 {
+  background: #1d1c13;
+  color: #ffddaf;
+}
+.tiers {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+
+/* ---------- Final: boleta + otros juegos ---------- */
+.final {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: var(--s-4) auto 0;
+  padding: 0 var(--s-4);
+}
+.final[hidden] {
+  display: none;
+}
+.boleta {
+  max-width: 520px;
+  margin: 0 auto var(--s-5);
+  padding: var(--s-4);
+  background: #fbf6e6;
+  color: #2a2620;
+  border: var(--rule) solid #1d1c13;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 #1d1c13;
+  font-family: var(--font-num);
+  font-size: var(--fs-2);
+}
+.boleta-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: var(--s-2);
+  border-bottom: 2px dashed #cfc5a8;
+}
+.boleta-lines {
+  list-style: none;
+  margin: var(--s-2) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+.boleta-lines li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'q m' 'a m';
+  column-gap: var(--s-3);
+}
+.b-q {
+  grid-area: q;
+  color: #6b6252;
+  font-size: var(--fs-1);
+  text-transform: uppercase;
+}
+.b-a {
+  grid-area: a;
+  font-weight: var(--w-strong);
+}
+.b-m {
+  grid-area: m;
+  align-self: center;
+  font-weight: var(--w-strong);
+}
+.boleta-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: 0;
+  padding-top: var(--s-2);
+  border-top: 2px dashed #cfc5a8;
+  font-size: var(--fs-3);
+  font-weight: var(--w-strong);
+}
+.boleta-total strong {
+  font-size: var(--fs-6);
+  color: var(--tomato-ink-fixed);
+}
+.boleta-note {
+  margin: var(--s-1) 0 0;
+  font-family: var(--font-text);
+}
+.boleta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+.boleta-actions .btn {
+  flex: 1 1 160px;
+}
+.boleta-next {
+  margin: var(--s-3) 0 0;
+  text-align: center;
+  font-size: var(--fs-1);
+}
+.boleta-next .countdown {
+  font-size: inherit;
+}
+.hub-title-sm {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-4);
+}
+
+/* Al terminar, la escena queda arriba como portada del resultado */
+body.is-done .play {
+  height: auto;
+  min-height: 0;
+}
+body.is-done .scene {
+  height: 62svh;
+  flex: none;
+}
+
+@media (max-width: 380px) {
+  .statusbar .back {
+    font-size: var(--fs-1);
+  }
+  .chip {
+    padding: 2px 7px;
+    font-size: var(--fs-1);
+  }
+}

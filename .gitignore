@@ -9,3 +9,7 @@ data/gtfs
 
 # Cachai: diccionario generado en cada build (scripts/build-cachai.ts)
 public/cachai/dict
+
+# Copias locales (originales de fotos, hojas de revisión)
+.cache
+*.traineddata

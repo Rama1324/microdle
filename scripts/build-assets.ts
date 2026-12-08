@@ -216,6 +216,31 @@ function andenOgSvg(): string {
 </svg>`;
 }
 
+function completoOgSvg(): string {
+  const tom = Array.from({ length: 22 }, (_, i) => `<rect x="${30 + i * 40}" y="${(i % 2) * 8 + 4}" width="14" height="12" rx="2" fill="#e5483b"/>`).join('');
+  const pal = Array.from({ length: 21 }, (_, i) => `<rect x="${48 + i * 40}" y="${12 - (i % 2) * 6}" width="20" height="14" rx="5" fill="#7aa83f"/>`).join('');
+  const ticks = Array.from({ length: 11 }, (_, i) => `<line x1="${20 + i * 80}" y1="0" x2="${20 + i * 80}" y2="22" stroke="#8c7a52" stroke-width="3"/><text x="${20 + i * 80}" y="44" text-anchor="middle" font-family="${MONO}" font-size="20" font-weight="700" fill="#6d5d3c">${i * 10}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#9fd2c6"/>
+  <rect width="1200" height="60" fill="#efe5cb"/>
+  ${Array.from({ length: 21 }, (_, i) => `<line x1="${i * 60}" y1="0" x2="${i * 60}" y2="60" stroke="#d8cba8" stroke-width="3"/>`).join('')}
+  <text x="60" y="190" font-family="${FONT}" font-size="128" font-weight="900" fill="${INK}">Completo XL</text>
+  <text x="64" y="252" font-family="${FONT}" font-size="33" fill="${INK}">Mientras más rara tu respuesta, más crece tu completo.</text>
+  <g transform="translate(40 300)">
+    <ellipse cx="500" cy="140" rx="520" ry="150" fill="#c4cbd1" stroke="#6f7a82" stroke-width="6"/>
+    <rect x="60" y="50" width="880" height="190" rx="8" fill="#f3e8c6"/>
+    <g transform="translate(80 60)">${ticks}</g>
+    <g transform="translate(80 140)">
+      <rect x="0" y="0" width="1120" height="60" rx="30" fill="#d79a52" stroke="#7d4f24" stroke-width="4"/>
+      <rect x="-8" y="22" width="1136" height="18" rx="9" fill="#a8432a"/>
+      <g transform="translate(0 12)">${pal}${tom}</g>
+      <polyline points="${Array.from({ length: 56 }, (_, i) => `${20 + i * 19},${i % 2 ? 16 : 30}`).join(' ')}" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <text x="60" y="610" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/completo-xl</text>
+</svg>`;
+}
+
 async function main() {
   const data: RoutesFile = JSON.parse(readFileSync(resolve(PUB, 'micro/routes.json'), 'utf8'));
 
@@ -237,6 +262,8 @@ async function main() {
   await sharp(Buffer.from(cachaiOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'cachai/og.png'));
   mkdirSync(resolve(PUB, 'anden'), { recursive: true });
   await sharp(Buffer.from(andenOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'anden/og.png'));
+  mkdirSync(resolve(PUB, 'completo-xl'), { recursive: true });
+  await sharp(Buffer.from(completoOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'completo-xl/og.png'));
 
   const manifest = {
     name: HUB.name,
@@ -260,6 +287,7 @@ async function main() {
       { name: GAMES.caro.title, url: `${GAMES.caro.path}/`, description: GAMES.caro.tagline },
       { name: GAMES.cachai.title, url: `${GAMES.cachai.path}/`, description: GAMES.cachai.tagline },
       { name: GAMES.anden.title, url: `${GAMES.anden.path}/`, description: GAMES.anden.tagline },
+      { name: GAMES.completo.title, url: `${GAMES.completo.path}/`, description: GAMES.completo.tagline },
     ],
   };
   writeFileSync(resolve(PUB, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));

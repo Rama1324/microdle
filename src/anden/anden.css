@@ -31,7 +31,7 @@ body[data-game='anden'] .brand-dot {
 .anden {
   flex: 1;
   width: 100%;
-  max-width: 720px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: var(--s-3) var(--s-4) var(--s-4);
   display: flex;
@@ -41,7 +41,7 @@ body[data-game='anden'] .brand-dot {
 
 /* ---------- Foto que se va alejando ---------- */
 .photo {
-  margin: 0;
+  margin: 0 calc(-1 * var(--s-4));
   position: relative;
   border: var(--rule) solid var(--ink);
   border-radius: var(--r-2);
@@ -49,8 +49,10 @@ body[data-game='anden'] .brand-dot {
   background: var(--sign-plate);
 }
 .photo-img {
-  aspect-ratio: 4 / 3;
-  max-height: 52svh;
+  /* La foto ocupa todo el ancho y buena parte del alto de la pantalla
+     (el zoom del juego no cambia: solo se ve más grande) */
+  height: min(62svh, 75vw);
+  min-height: 280px;
   width: 100%;
   overflow: hidden;
   isolation: isolate;
@@ -243,4 +245,28 @@ body[data-game='anden'] .brand-dot {
 }
 .reveal-credit {
   margin-top: var(--s-3) !important;
+}
+
+/* En celular la foto va de borde a borde; en pantallas grandes, con su marco */
+@media (max-width: 599px) {
+  .photo {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+}
+@media (min-width: 600px) {
+  .photo {
+    margin: 0;
+  }
+  .photo-img {
+    height: min(68svh, 62vw);
+  }
+  .guess,
+  .tries,
+  .reveal {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
 }

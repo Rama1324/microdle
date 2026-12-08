@@ -1,0 +1,144 @@
+/**
+ * Completo XL: 7 preguntas abiertas al día; mientras menos común la respuesta,
+ * más crece el completo. Lógica pura (sin DOM).
+ *
+ * "Común" se mide con las visitas en es.wikipedia de cada respuesta (12 meses):
+ * no hay servidor ni datos de otros jugadores, así que es la mejor medida pública
+ * de qué tan conocida es una cosa.
+ */
+import { GAMES } from '../shared/config';
+import type { GenerateContext } from '../shared/schedule';
+import { shareUrl } from '../shared/share';
+
+export const COMPLETO_EPOCH = GAMES.completo.epoch;
+export const COMPLETO_SALT = 'completo-xl';
+export const ROUNDS = 7;
+export const SECONDS = 25;
+/** Alto inicial y meta del día, en metros: el completo crece hacia el cielo */
+export const BASE_M = 0;
+export const GOAL_M = 500;
+
+/** 0 muy común · 1 común · 2 poco común · 3 rarísima · 4 la menos vista de todas */
+export type Tier = 0 | 1 | 2 | 3 | 4;
+export const TIER_M: Record<Tier, number> = { 0: 10, 1: 25, 2: 50, 3: 80, 4: 100 };
+export const TIER_LABEL: Record<Tier, string> = { 0: 'Muy común', 1: 'Común', 2: '¡Poco común!', 3: '¡Rarísima!', 4: '¡Nadie más la dice!' };
+const TIER_EMOJI: Record<Tier, string> = { 0: '🟫', 1: '🟨', 2: '🟧', 3: '🟥', 4: '🌶️' };
+
+export interface Answer {
+  /** Nombre para mostrar */
+  n: string;
+  t: Tier;
+  /** Otras formas aceptadas (ya normalizadas con fold) */
+  a: string[];
+}
+
+export interface Question {
+  id: string;
+  /** Preguntas del mismo grupo no salen el mismo día */
+  grupo: string;
+  texto: string;
+  r: Answer[];
+}
+
+/** Resultado de un pedido: respuesta aceptada o tiempo agotado. */
+export type Played = { q: string; ans: string; t: Tier } | { q: string; timeout: true };
+
+/** Por posición en el ranking de visitas (0 = la más vista; la última es única). */
+export function tierFor(rank: number, n: number): Tier {
+  if (n > 1 && rank === n - 1) return 4;
+  const p = n <= 1 ? 0 : rank / n;
+  if (p < 0.1) return 0;
+  if (p < 0.3) return 1;
+  if (p < 0.6) return 2;
+  return 3;
+}
+
+/** Minúsculas, sin tildes ni signos, espacios simples. */
+export function fold(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/ñ/g, '\u0001')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/\u0001/g, 'ñ')
+    .replace(/[^a-z0-9ñ]+/g, ' ')
+    .trim();
+}
+
+function lev(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      best = Math.min(best, cur[j]);
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/**
+ * Busca la respuesta escrita entre las válidas. Acepta tildes faltantes, el
+ * nombre sin prefijo ("Osorno" por "Volcán Osorno") y errores de tipeo chicos.
+ */
+export function match(q: Question, input: string): Answer | null {
+  const f = fold(input).replace(/^(el|la|los|las)\s+/, '');
+  if (f.length < 2) return null;
+  for (const ans of q.r) {
+    const name = fold(ans.n);
+    if (name === f || name.replace(/^(el|la|los|las)\s+/, '') === f || ans.a.includes(f)) return ans;
+  }
+  if (f.length < 5) return null;
+  const max = f.length >= 9 ? 2 : 1;
+  let best: Answer | null = null;
+  let bestD = max + 1;
+  for (const ans of q.r) {
+    for (const form of [fold(ans.n), ...ans.a]) {
+      const d = lev(f, form, max);
+      if (d < bestD) {
+        bestD = d;
+        best = ans;
+      }
+    }
+  }
+  return bestD <= max ? best : null;
+}
+
+export const mFor = (p: Played) => ('timeout' in p ? 0 : TIER_M[p.t]);
+export const totalM = (played: Played[]) => BASE_M + played.reduce((s, p) => s + mFor(p), 0);
+
+// ---------- schedule ----------
+/**
+ * 7 preguntas distintas por día, como máximo una por grupo (no dos líneas de
+ * Metro el mismo día) y evitando repetir las de ayer cuando se puede.
+ */
+export function generateCompletoDay(questions: Question[]) {
+  return (day: number, ctx: GenerateContext): string[] => {
+    const yesterday = new Set(ctx.history[day - 1] ?? []);
+    const shuffled = [...questions].sort(() => 0).map((q) => ({ q, k: ctx.rng() }));
+    shuffled.sort((a, b) => a.k - b.k);
+    const out: Question[] = [];
+    const groups = new Set<string>();
+    for (const pass of [0, 1, 2]) {
+      for (const { q } of shuffled) {
+        if (out.length >= ROUNDS || out.includes(q)) continue;
+        if (pass < 2 && groups.has(q.grupo)) continue;
+        if (pass < 1 && yesterday.has(q.id)) continue;
+        out.push(q);
+        groups.add(q.grupo);
+      }
+    }
+    return out.map((q) => q.id);
+  };
+}
+
+// ---------- compartir ----------
+export function buildCompletoShare(opts: { number: number; played: Played[] }): string {
+  const m = totalM(opts.played);
+  const row = opts.played.map((p) => ('timeout' in p ? '⬛' : TIER_EMOJI[p.t])).join('');
+  return [`Completo XL #${opts.number} 🌭 ${m} m${m >= GOAL_M ? ' · ¡llegué a la cordillera!' : ''}`, row, shareUrl(GAMES.completo.path)].join('\n');
+}

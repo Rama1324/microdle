@@ -18,7 +18,8 @@
     "fonts": "tsx scripts/copy-fonts.ts",
     "caro": "tsx scripts/validate-caro.ts && tsx scripts/schedule.ts --game caro",
     "cachai": "tsx scripts/build-cachai.ts && tsx scripts/schedule.ts --game cachai",
-    "anden": "tsx scripts/build-anden.ts && tsx scripts/schedule.ts --game anden"
+    "anden": "tsx scripts/build-anden.ts && tsx scripts/schedule.ts --game anden",
+    "completo": "tsx scripts/build-completo.ts && tsx scripts/schedule.ts --game completo"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
@@ -37,6 +38,7 @@
     "@types/node": "^22.10.0",
     "an-array-of-spanish-words": "^2.0.0",
     "sharp": "^0.33.5",
+    "tesseract.js": "^5.1.1",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vite": "^6.0.0"

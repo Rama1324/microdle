@@ -36,6 +36,7 @@ export default defineConfig({
         caro: resolve(__dirname, 'caro/index.html'),
         cachai: resolve(__dirname, 'cachai/index.html'),
         anden: resolve(__dirname, 'anden/index.html'),
+        completo: resolve(__dirname, 'completo-xl/index.html'),
       },
     },
   },

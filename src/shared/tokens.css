@@ -120,6 +120,11 @@
   --caro-ink: #a65a2f; /* acento Caro (texto y bordes) */
   --cachai: #5b8fd1; /* acento Cachai (fondos) */
   --cachai-ink: #2f5f9e; /* acento Cachai (texto y bordes) */
+  --tomato: #e5483b; /* Completo XL: rojo tomate, solo para acciones */
+  --on-tomato: #101213; /* 4,76:1 sobre el tomate */
+  --tomato-ink: #b8372b; /* rojo tomate como texto */
+  --tomato-ink-fixed: #a8362b; /* rojo tomate sobre el papel marfil de la comanda (no cambia con el tema) */
+  --palta: #7aa83f; /* verde palta: reservado al ingrediente */
 
   /* feedback: siempre con símbolo además del color */
   --on-feedback: #101213;
@@ -157,6 +162,7 @@
   --micro-ink: #6aaa64;
   --caro-ink: #e07a3f;
   --cachai-ink: #7aa6e0;
+  --tomato-ink: #f0776c;
   --bad-ink: #db5c53;
   --ok-ink: #7cc275;
 

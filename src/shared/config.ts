@@ -9,7 +9,7 @@ export const HUB = {
   /** Dominio público sin protocolo ni barra final (se usa en metatags y textos para compartir) */
   domain: 'laonce.cl',
   /** Descripción corta para la home y metatags */
-  description: 'Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día y qué sale más caro.',
+  description: 'Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y arma tu Completo XL.',
 } as const;
 
 export const SITE_URL = `https://${HUB.domain}`;
@@ -47,6 +47,14 @@ export const GAMES = {
     title: 'Andén',
     tagline: '¿En qué estación de Metro estás?',
     accent: '#D9534A',
+    epoch: '2026-12-07',
+  },
+  completo: {
+    id: 'completo',
+    path: '/completo-xl',
+    title: 'Completo XL',
+    tagline: 'Mientras más rara tu respuesta, más crece tu completo',
+    accent: '#E5483B',
     epoch: '2026-12-07',
   },
 } as const;

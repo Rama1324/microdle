@@ -13,6 +13,7 @@ import type { RoutesFile } from '../src/micro/types';
 import { CARO_EPOCH, CARO_SALT, decodeRef } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
+import { COMPLETO_EPOCH, COMPLETO_SALT, ROUNDS, type Question } from '../src/completo/game';
 import { ANDEN_EPOCH, ANDEN_SALT, type Station } from '../src/anden/game';
 import { CACHAI_EPOCH, CACHAI_SALT, wordId, type Palabra } from '../src/cachai/game';
 
@@ -107,4 +108,25 @@ checkMicro();
 checkCaro();
 checkCachai();
 checkAnden();
+checkCompleto();
+
+function checkCompleto() {
+  const sPath = 'public/completo-xl/schedule.json';
+  const dPath = 'public/completo-xl/preguntas.json';
+  if (!existsSync(sPath)) return fail(`Falta ${sPath}. Corre "npm run completo".`);
+  const s: ScheduleFile = JSON.parse(readFileSync(sPath, 'utf8'));
+  const data: { preguntas: Question[] } = JSON.parse(readFileSync(dPath, 'utf8'));
+  const ids = new Set(data.preguntas.map((q) => q.id));
+  const today = dayIndex(COMPLETO_EPOCH);
+  const left = s.days.length - 1 - today;
+  if (left < MIN_DAYS) fail(`completo: el schedule solo cubre ${left} días desde hoy (mínimo ${MIN_DAYS}). Corre "npm run completo".`);
+  else if (left < WARN_DAYS) console.warn(`⚠ completo: quedan ${left} días de schedule. Corre "npm run completo" pronto.`);
+  for (let d = 0; d <= Math.min(s.frozenThrough, s.days.length - 1); d++) {
+    const e = entryForDay(s, d, COMPLETO_SALT) ?? [];
+    if (e.length !== ROUNDS) fail(`completo: el día ${d} no tiene ${ROUNDS} preguntas`);
+    for (const id of e) if (!ids.has(id)) fail(`completo: el día ${d} usa la pregunta "${id}", que ya no existe`);
+  }
+  if (!failed) console.log(`✓ completo: schedule OK (${left} días por delante, congelado hasta el día ${s.frozenThrough})`);
+}
+
 if (failed) process.exit(1);
