@@ -75,6 +75,9 @@ function place(km: number, animate: boolean) {
   const y = yFor(km);
   // La micro va bajo la tarjeta de la pregunta; al terminar, arriba del boleto
   const wide = scene.clientWidth >= 800; // en pantallas anchas la pregunta va al costado
+  // Centro del mar en pantalla (entre el borde izquierdo y la costa): ahí va la tarjeta de la pregunta
+  const coastScreen = scene.clientWidth / 2 + (125 - WORLD_W / 2) * s;
+  document.documentElement.style.setProperty('--sea-x', `${Math.max(170, coastScreen / 2)}px`);
   const anchor = daily.status === 'done' ? 0.3 : wide ? 0.45 : 0.64;
   const camY = Math.max(0, y * s - scene.clientHeight * anchor);
   for (const el of [world, bus]) el.classList.toggle('no-anim', !animate || reducedMotion());

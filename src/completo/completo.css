@@ -684,10 +684,12 @@ body.is-locked .scene {
 @media (min-width: 800px) {
   .hud {
     position: fixed;
-    top: calc(var(--header-h) + var(--statusbar-h) + var(--s-4));
-    left: var(--s-5);
+    /* al medio del mar: horizontal (JS calcula --sea-x) y vertical (bajo la cabecera) */
+    top: calc(50dvh + (var(--header-h) + var(--statusbar-h)) / 2);
+    left: var(--sea-x, 200px);
+    transform: translate(-50%, -50%);
     width: 300px;
-    max-width: calc(50vw - 200px);
+    max-width: calc(var(--sea-x, 200px) * 2 - 32px);
     margin: 0;
   }
   .bubble {
