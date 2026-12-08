@@ -1,157 +1,195 @@
 /**
- * Ilustraciones de Completo XL (SVG propio, sin imágenes externas).
- * El tío de la fuente de soda está armado por partes para animarlo con CSS:
- * respira, pestañea, se inclina a morder, mastica, se desanima y celebra.
+ * Ilustraciones de Rumbo al Paine (SVG propio, sin imágenes externas).
+ *
+ * El mundo es un mapa vertical de Chile: océano a la izquierda, cordillera a la
+ * derecha y la Ruta 5 al medio. Ir al sur es bajar. Cada parada queda a la
+ * altura de su km real (latitud, ver public/paine/paradas.json).
  */
+import type { Parada } from './game';
 
-const SKIN = '#f2c49b';
-const SKIN_D = '#dfa57a';
-const HAIR = '#3b2a20';
-const SHIRT = '#d52b1e';
-const SHIRT_D = '#a91f15';
-const PANTS = '#1f3a93';
-const INK = '#2a211b';
+export const WORLD_W = 600;
+export const TOP = 170; // espacio arriba de Santiago
+export const PX_PER_KM = 2;
+export const BOTTOM = 420; // las Torres del Paine, abajo de todo
+export const yFor = (km: number) => TOP + km * PX_PER_KM;
+export const worldH = (goalKm: number) => yFor(goalKm) + BOTTOM;
 
-export function tioSvg(): string {
-  return `<svg viewBox="0 0 220 280" class="tio-svg" role="presentation">
-  <defs>
-    <radialGradient id="belly" cx="0.42" cy="0.38" r="0.7">
-      <stop offset="0" stop-color="#ef4a3c"/><stop offset="0.7" stop-color="${SHIRT}"/><stop offset="1" stop-color="${SHIRT_D}"/>
-    </radialGradient>
-    <radialGradient id="face" cx="0.45" cy="0.35" r="0.75">
-      <stop offset="0" stop-color="#f8d3ad"/><stop offset="0.75" stop-color="${SKIN}"/><stop offset="1" stop-color="${SKIN_D}"/>
-    </radialGradient>
-  </defs>
-  <g class="t-all">
-    <!-- piso de la barra -->
-    <g class="t-stool">
-      <rect x="92" y="236" width="10" height="44" fill="#9aa3aa" stroke="${INK}" stroke-width="2"/>
-      <ellipse cx="97" cy="279" rx="30" ry="4" fill="#6f7a82"/>
-      <ellipse cx="97" cy="232" rx="48" ry="11" fill="#c6362b" stroke="${INK}" stroke-width="3"/>
-    </g>
-    <g class="t-body">
-      <!-- piernas: sentado, rodillas hacia la barra -->
-      <path d="M84 206 q30 -8 70 4 q14 4 12 18 l-4 34 q-1 8 -10 8 h-6 q-8 0 -8 -8 l2 -24 q-30 0 -54 -4 z" fill="${PANTS}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-      <ellipse cx="152" cy="271" rx="18" ry="8" fill="#1c1612"/>
-      <!-- brazo de atrás -->
-      <g class="t-arm-back">
-        <path d="M52 132 q-20 30 -10 64 q4 10 16 6 q-6 -30 10 -58 z" fill="${SHIRT_D}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="50" cy="200" r="11" fill="${SKIN}" stroke="${INK}" stroke-width="2.5"/>
-      </g>
-      <!-- guata (camiseta roja) -->
-      <ellipse class="t-belly" cx="104" cy="166" rx="72" ry="66" fill="url(#belly)" stroke="${INK}" stroke-width="3.5"/>
-      <path d="M58 150 q46 26 94 2" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="80" cy="138" rx="16" ry="22" fill="#ffffff" opacity="0.12"/>
-      <!-- servilleta al cuello -->
-      <path d="M92 104 h40 l-20 44 z" fill="#fffdf6" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M98 112 l14 30 M126 112 l-14 30" stroke="#d9d2c0" stroke-width="1.5"/>
-      <!-- cabeza -->
-      <g class="t-head">
-        <ellipse cx="112" cy="108" rx="30" ry="12" fill="${SKIN_D}" stroke="${INK}" stroke-width="3"/>
-        <circle cx="74" cy="74" r="10" fill="${SKIN}" stroke="${INK}" stroke-width="3"/>
-        <circle cx="112" cy="70" r="42" fill="url(#face)" stroke="${INK}" stroke-width="3.5"/>
-        <!-- pelo: pelado arriba, chasquilla a los lados -->
-        <path d="M72 66 q-4 -30 20 -40 q-14 14 -10 40 z" fill="${HAIR}"/>
-        <path d="M78 52 q6 -20 26 -24" fill="none" stroke="${HAIR}" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="116" cy="38" rx="14" ry="6" fill="#ffffff" opacity="0.5"/>
-        <!-- cejas -->
-        <g class="t-brows">
-          <path d="M98 50 q9 -6 18 -1" fill="none" stroke="${HAIR}" stroke-width="6" stroke-linecap="round"/>
-          <path d="M124 49 q9 -5 17 1" fill="none" stroke="${HAIR}" stroke-width="6" stroke-linecap="round"/>
-        </g>
-        <!-- ojos -->
-        <g class="t-eyes">
-          <ellipse cx="108" cy="62" rx="7" ry="8" fill="#fff" stroke="${INK}" stroke-width="2"/>
-          <ellipse cx="132" cy="62" rx="7" ry="8" fill="#fff" stroke="${INK}" stroke-width="2"/>
-          <circle class="t-pupil" cx="111" cy="63" r="3.6" fill="${INK}"/>
-          <circle class="t-pupil" cx="135" cy="63" r="3.6" fill="${INK}"/>
-          <circle cx="112" cy="61.5" r="1.1" fill="#fff"/>
-          <circle cx="136" cy="61.5" r="1.1" fill="#fff"/>
-        </g>
-        <g class="t-lids">
-          <rect x="100" y="53" width="16" height="18" rx="6" fill="${SKIN}" stroke="${INK}" stroke-width="2"/>
-          <rect x="124" y="53" width="16" height="18" rx="6" fill="${SKIN}" stroke="${INK}" stroke-width="2"/>
-        </g>
-        <!-- mejillas -->
-        <g class="t-cheeks">
-          <circle cx="98" cy="84" r="8" fill="#e8846b" opacity="0.55"/>
-          <circle cx="146" cy="82" r="7" fill="#e8846b" opacity="0.55"/>
-        </g>
-        <!-- nariz y bigote -->
-        <ellipse cx="141" cy="74" rx="8" ry="7" fill="#eaa27c" stroke="${INK}" stroke-width="2.5"/>
-        <!-- boca -->
-        <path class="t-mouth-c" d="M122 95 q11 9 24 -1" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
-        <g class="t-mouth-o">
-          <ellipse cx="135" cy="96" rx="11" ry="9" fill="#5a1d14" stroke="${INK}" stroke-width="2.5"/>
-          <ellipse cx="135" cy="101" rx="6" ry="3.5" fill="#e0675c"/>
-        </g>
-        <path class="t-stache" d="M118 88 q8 -8 18 -4 q10 -4 18 4 q-6 6 -14 2 q-4 4 -8 0 q-8 4 -14 -2 z" fill="${HAIR}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
-        <!-- gota de sudor (cuando se acaba el tiempo) -->
-        <path class="t-sweat" d="M86 40 q-6 10 0 14 q6 -4 0 -14 z" fill="#8fd3ff" stroke="${INK}" stroke-width="1.5"/>
-      </g>
-      <!-- brazo de adelante (el que agarra el completo) -->
-      <g class="t-arm-front">
-        <path d="M150 128 q30 18 28 56 q-2 10 -14 8 q0 -30 -24 -48 z" fill="${SHIRT}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="168" cy="194" r="12" fill="${SKIN}" stroke="${INK}" stroke-width="2.5"/>
-        <path d="M160 190 q8 -4 16 0" fill="none" stroke="${INK}" stroke-width="1.5"/>
-      </g>
-    </g>
-    <!-- migas que saltan al morder -->
-    <g class="t-crumbs">
-      <circle cx="160" cy="98" r="3" fill="#d79a52"/><circle cx="168" cy="104" r="2.5" fill="#e5483b"/>
-      <circle cx="156" cy="108" r="2.5" fill="#7aa83f"/><circle cx="172" cy="94" r="2" fill="#d79a52"/>
-      <circle cx="164" cy="112" r="2" fill="#fffaf0"/>
-    </g>
-  </g>
-</svg>`;
+/** La ruta serpentea un poco: x del camino a una altura y. */
+export const roadX = (y: number) => 300 + 34 * Math.sin(y / 190) + 14 * Math.sin(y / 61);
+
+/** PRNG chico y determinístico para el paisaje (siempre igual). */
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
-/** Cordillera de los Andes nevada al fondo: sus cumbres marcan la meta (500 m). */
-export function andesSvg(): string {
-  return `<svg viewBox="0 0 900 910" preserveAspectRatio="none">
-  <path d="M0 910 L0 520 L70 430 L120 470 L190 300 L250 380 L330 160 L400 260 L470 60 L540 190 L600 0 L680 170 L740 110 L820 280 L900 220 L900 910 Z" fill="#8f8cb8"/>
-  <path d="M0 910 L0 640 L90 560 L170 610 L260 470 L360 560 L460 420 L560 520 L660 380 L770 500 L900 430 L900 910 Z" fill="#7a78a6"/>
-  <path d="M190 300 L215 335 L200 330 L188 350 L172 330 Z M330 160 L360 214 L342 206 L328 230 L310 205 Z M470 60 L505 125 L486 116 L470 146 L450 116 L436 118 Z M600 0 L640 85 L618 76 L600 110 L582 80 L560 88 Z M740 110 L768 158 L750 152 L738 172 L722 150 Z" fill="#fbfbff"/>
-</svg>`;
-}
+const ZONE: Record<string, { land: string; land2: string }> = {
+  centro: { land: '#d9c98f', land2: '#c7b574' }, // valle central seco, viñas
+  sur: { land: '#8fbf6a', land2: '#74a854' }, // campos y bosques
+  lagos: { land: '#5f9f58', land2: '#4c8a47' }, // selva húmeda, lagos y volcanes
+  chiloe: { land: '#6aa35e', land2: '#558c4b' },
+  austral: { land: '#4f8a5a', land2: '#3e7449' }, // fiordos y bosque austral
+  patagonia: { land: '#cbbf8f', land2: '#b6a874' }, // estepa
+};
 
-/** Cerro con la Virgen en la cumbre (silueta). */
-export function cerroSvg(): string {
-  return `<svg viewBox="0 0 420 400" preserveAspectRatio="none">
-  <path d="M0 400 L0 250 Q90 150 170 90 Q200 66 230 80 Q300 130 420 300 L420 400 Z" fill="#7d8f5f"/>
-  <path d="M0 400 L0 300 Q100 230 200 220 Q300 230 420 330 L420 400 Z" fill="#6b7c50"/>
-  <rect x="190" y="58" width="22" height="26" fill="#e9e4d8"/>
-  <path d="M201 12 q8 0 8 9 l5 37 h-26 l5 -37 q0 -9 8 -9 z" fill="#fbf8f0"/>
-  <circle cx="201" cy="10" r="6" fill="#fbf8f0"/>
-</svg>`;
-}
+export function worldSvg(paradas: Parada[], goalKm: number): string {
+  const H = worldH(goalKm);
+  const r = rng(7);
+  const out: string[] = [];
+  // Zonas de tierra entre paradas (degradado suave de una zona a la siguiente)
+  const defs: string[] = [];
+  const stops = paradas.map((p, i) => {
+    const z = ZONE[p.zona] ?? ZONE.centro;
+    return `<stop offset="${(yFor(p.km) / H).toFixed(4)}" stop-color="${z.land}"/>${i === 0 ? `<stop offset="0" stop-color="${z.land}"/>` : ''}`;
+  });
+  defs.push(`<linearGradient id="land" x1="0" y1="0" x2="0" y2="1">${stops.join('')}<stop offset="1" stop-color="${ZONE.patagonia.land}"/></linearGradient>`);
+  defs.push(`<linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d6c9c"/><stop offset="1" stop-color="#4f97c4"/></linearGradient>`);
+  defs.push(`<pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M2 12 q8 -7 16 0 t16 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/></pattern>`);
 
-/** Edificios genéricos de Santiago, con ventanas encendidas al atardecer. */
-export function citySvg(): string {
-  const b: string[] = [];
-  const blocks: [number, number, number, string][] = [
-    [0, 60, 150, '#c9b6a2'], [62, 46, 210, '#b9a894'], [110, 70, 170, '#d4c3b0'], [182, 40, 250, '#a99a8a'],
-    [224, 64, 190, '#c4b19c'], [560, 60, 230, '#b6a592'], [622, 50, 300, '#a6998c'], [774, 56, 260, '#bcaa96'], [832, 68, 180, '#cdbba7'],
-  ];
-  for (const [x, w, h, c] of blocks) {
-    b.push(`<rect x="${x}" y="${440 - h}" width="${w}" height="${h}" fill="${c}"/>`);
-    for (let yy = 440 - h + 14; yy < 430; yy += 22)
-      for (let xx = x + 8; xx < x + w - 8; xx += 14) b.push(`<rect x="${xx}" y="${yy}" width="6" height="9" fill="${(xx + yy) % 3 ? '#ffe3a3' : '#8f8172'}" opacity="0.85"/>`);
+  // Océano Pacífico (todo el fondo) y tierra con costa irregular que se angosta al sur
+  out.push(`<rect width="${WORLD_W}" height="${H}" fill="url(#sea)"/><rect width="${WORLD_W}" height="${H}" fill="url(#waves)"/>`);
+  const coast: string[] = [];
+  for (let y = 0; y <= H; y += 24) {
+    const south = y / H;
+    const base = 120 + south * 40; // la costa se acerca a la ruta hacia el sur
+    const fjord = south > 0.52 ? Math.max(0, Math.sin(y / 23) * 40 * (south - 0.5) * 2.2) : 0; // fiordos australes
+    coast.push(`${(base + 14 * Math.sin(y / 47) + 8 * Math.sin(y / 13) + fjord).toFixed(1)},${y}`);
   }
-  // torre de vidrio alta (genérica) y una torre con antena
-  b.push(`<path d="M676 440 L680 70 L712 40 L744 70 L748 440 Z" fill="#8ea3b8"/><path d="M712 40 L712 440" stroke="#b9c9d8" stroke-width="3"/>`);
-  for (let y = 90; y < 440; y += 26) b.push(`<path d="M682 ${y} L746 ${y}" stroke="#a9bccd" stroke-width="2"/>`);
-  b.push(`<rect x="470" y="180" width="70" height="260" fill="#9f9488"/><rect x="500" y="120" width="10" height="60" fill="#9f9488"/><rect x="503" y="80" width="4" height="40" fill="#6d6259"/>`);
-  return `<svg viewBox="0 0 900 440" preserveAspectRatio="none">${b.join('')}</svg>`;
+  out.push(`<path d="M${coast.join(' L')} L${WORLD_W},${H} L${WORLD_W},0 Z" fill="url(#land)"/>`);
+  out.push(`<path d="M${coast.join(' L')}" fill="none" stroke="#f3e9c6" stroke-width="5" stroke-opacity=".8"/>`);
+
+  // Chiloé: isla al oeste, entre Puerto Montt y Chaitén
+  const pm = paradas.find((p) => p.nombre === 'Puerto Montt');
+  const ch = paradas.find((p) => p.nombre === 'Chaitén');
+  if (pm && ch) {
+    const y0 = yFor(pm.km) + 40;
+    const y1 = yFor(ch.km) + 30;
+    out.push(`<path d="M150 ${y0} q-70 ${(y1 - y0) * 0.3} -40 ${y1 - y0} q60 10 90 -30 q20 ${-(y1 - y0) * 0.6} -50 ${-(y1 - y0) + 30} z" fill="${ZONE.chiloe.land}" stroke="#f3e9c6" stroke-width="4"/>`);
+  }
+
+  // Detalles por zona: viñas, árboles, lagos, volcanes, estepa
+  for (let i = 0; i < paradas.length - 1; i++) {
+    const a = yFor(paradas[i].km);
+    const b = yFor(paradas[i + 1].km);
+    const zona = paradas[i].zona;
+    const z = ZONE[zona] ?? ZONE.centro;
+    const n = Math.round((b - a) / 26);
+    for (let k = 0; k < n; k++) {
+      const y = a + r() * (b - a);
+      const side = r() < 0.5 ? -1 : 1;
+      const x = roadX(y) + side * (40 + r() * 90);
+      if (x < 170 || x > 470) continue;
+      if (zona === 'centro') {
+        out.push(`<g stroke="${z.land2}" stroke-width="3" stroke-linecap="round">${[0, 1, 2, 3].map((j) => `<line x1="${x - 18}" y1="${y + j * 7}" x2="${x + 18}" y2="${y + j * 7}"/>`).join('')}</g>`);
+        for (let j = 0; j < 4; j++) out.push(`<circle cx="${x - 14 + j * 9}" cy="${y + 3 + (j % 2) * 7}" r="2.2" fill="#7d3c5a"/>`);
+      } else if (zona === 'patagonia') {
+        out.push(`<path d="M${x - 8} ${y} q8 -10 16 0" fill="#9e9361"/>`);
+      } else {
+        // árboles (araucarias y coigües estilizados)
+        const t = r() < 0.4;
+        out.push(
+          t
+            ? `<g transform="translate(${x} ${y})"><rect x="-1.5" y="0" width="3" height="10" fill="#5b3b24"/><path d="M-11 2 h22 M-8 -4 h16 M-5 -9 h10" stroke="#2f5d33" stroke-width="5" stroke-linecap="round"/></g>`
+            : `<g transform="translate(${x} ${y})"><circle r="9" fill="${z.land2}" stroke="#2f5d33" stroke-width="2"/><circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity=".18"/></g>`,
+        );
+      }
+      if ((zona === 'lagos' || zona === 'sur') && r() < 0.07) {
+        out.push(`<ellipse cx="${x}" cy="${y + 20}" rx="${26 + r() * 20}" ry="${12 + r() * 8}" fill="#4f97c4" stroke="#f3e9c6" stroke-width="3"/>`);
+      }
+    }
+  }
+
+  // Cordillera de los Andes, siempre a la derecha (con volcanes en la zona de los lagos)
+  for (let y = 40; y < H - 60; y += 46) {
+    const x = 500 + 22 * Math.sin(y / 120) + (r() - 0.5) * 18;
+    const h = 46 + r() * 34;
+    out.push(`<path d="M${x - 46} ${y + h / 2} L${x} ${y - h / 2} L${x + 46} ${y + h / 2} Z" fill="#8c86ad" stroke="#5f5a80" stroke-width="2"/>`);
+    out.push(`<path d="M${x - 15} ${y - h / 2 + h * 0.33} L${x} ${y - h / 2} L${x + 15} ${y - h / 2 + h * 0.33} q-8 6 -15 0 q-7 6 -15 0 z" fill="#ffffff"/>`);
+  }
+  const vol = (y: number, x: number) =>
+    `<g transform="translate(${x} ${y})"><path d="M-40 34 L-8 -30 h16 L40 34 Z" fill="#7a6f8f" stroke="#4d4562" stroke-width="2"/><path d="M-14 -18 L-8 -30 h16 L14 -18 q-7 6 -14 0 q-7 6 -14 0 z" fill="#fff"/><path d="M-2 -34 q-8 -14 4 -22 q-4 10 6 14" fill="none" stroke="#d9d2e6" stroke-width="4" stroke-linecap="round"/></g>`;
+  const tem = paradas.find((p) => p.nombre === 'Valdivia');
+  if (tem) out.push(vol(yFor(tem.km) - 30, 430));
+  if (pm) out.push(vol(yFor(pm.km) - 70, 440));
+
+  // Ruta 5: asfalto con línea central segmentada
+  const road: string[] = [];
+  for (let y = TOP - 60; y <= yFor(paradas[paradas.length - 1].km) + 10; y += 10) road.push(`${roadX(y).toFixed(1)},${y}`);
+  const pathD = `M${road.join(' L')}`;
+  out.push(`<path d="${pathD}" fill="none" stroke="#3b3b3f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`);
+  out.push(`<path d="${pathD}" fill="none" stroke="#4a4a50" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`);
+  out.push(`<path d="${pathD}" fill="none" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 12"/>`);
+
+  // Santiago (arriba): edificios
+  const sy = yFor(0);
+  for (let i = 0; i < 9; i++) {
+    const x = 200 + i * 24;
+    const h = 30 + ((i * 37) % 50);
+    out.push(`<rect x="${x}" y="${sy - h - 26}" width="20" height="${h}" fill="${i === 4 ? '#8ea3b8' : '#b7a896'}" stroke="#6f6356" stroke-width="1.5"/>`);
+  }
+
+  // Torres del Paine (abajo): las tres torres de granito, lago y guanacos
+  const py = yFor(goalKm);
+  out.push(`<ellipse cx="300" cy="${py + 300}" rx="230" ry="60" fill="#5fb3c9" stroke="#f3e9c6" stroke-width="4"/>`);
+  out.push(`<g transform="translate(300 ${py + 230})">
+    <path d="M-200 40 L-120 -70 L-60 0 L0 -40 L70 10 L140 -60 L210 40 Z" fill="#6d6a82"/>
+    <path d="M-62 40 L-56 -150 L-38 -176 L-26 -150 L-22 40 Z" fill="#c9b9a2" stroke="#6f5f4c" stroke-width="3"/>
+    <path d="M-18 40 L-10 -178 L4 -204 L18 -178 L24 40 Z" fill="#d8c8b0" stroke="#6f5f4c" stroke-width="3"/>
+    <path d="M30 40 L36 -140 L50 -164 L62 -140 L68 40 Z" fill="#c4b39b" stroke="#6f5f4c" stroke-width="3"/>
+    <path d="M-60 -140 l6 -12 l8 10 z M-12 -168 l8 -14 l10 12 z M38 -128 l6 -12 l8 10 z" fill="#fff"/>
+  </g>`);
+  for (const gx of [150, 430, 470]) {
+    out.push(`<g transform="translate(${gx} ${py + 120})" fill="#b07a45"><ellipse cx="0" cy="0" rx="14" ry="7"/><rect x="10" y="-18" width="5" height="18" rx="2"/><circle cx="14" cy="-20" r="5"/><rect x="-10" y="4" width="3" height="12"/><rect x="7" y="4" width="3" height="12"/></g>`);
+  }
+
+  // Letreros de cada parada (verde, como los de carretera)
+  for (const p of paradas) {
+    const y = yFor(p.km);
+    const x = roadX(y);
+    const left = x > 300;
+    const sx = left ? x - 150 : x + 30;
+    const w = 120;
+    out.push(`<g class="stop" data-km="${p.km}">
+      <rect x="${left ? sx + w - 4 : sx}" y="${y - 2}" width="4" height="26" fill="#7d8790"/>
+      <rect x="${sx}" y="${y - 34}" width="${w}" height="34" rx="4" fill="#1f7a3f" stroke="#ffffff" stroke-width="2.5"/>
+      <text x="${sx + w / 2}" y="${y - 19}" text-anchor="middle" font-family="Chivo, Arial, sans-serif" font-weight="800" font-size="13" fill="#fff">${p.nombre}</text>
+      <text x="${sx + w / 2}" y="${y - 6}" text-anchor="middle" font-family="'Chivo Mono', monospace" font-weight="700" font-size="10" fill="#d6f0dc">${p.km.toLocaleString('es-CL')} km</text>
+      <circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#1f7a3f" stroke-width="3"/>
+    </g>`);
+  }
+
+  // Regla de km al borde derecho
+  for (let km = 100; km < goalKm; km += 100) {
+    const y = yFor(km);
+    out.push(`<line x1="${WORLD_W - 16}" y1="${y}" x2="${WORLD_W}" y2="${y}" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`);
+    if (km % 500 === 0) out.push(`<text x="${WORLD_W - 20}" y="${y + 4}" text-anchor="end" font-family="'Chivo Mono', monospace" font-weight="700" font-size="12" fill="#fff">${km.toLocaleString('es-CL')} km</text>`);
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORLD_W} ${H}" width="${WORLD_W}" height="${H}"><defs>${defs.join('')}</defs>${out.join('')}</svg>`;
 }
 
-/** Nubes y un cóndor allá arriba. */
-export function cloudsSvg(): string {
-  const cloud = (x: number, y: number, s: number) =>
-    `<g transform="translate(${x} ${y}) scale(${s})" fill="#fffaf2" opacity="0.92"><ellipse cx="0" cy="0" rx="46" ry="18"/><ellipse cx="-30" cy="6" rx="30" ry="14"/><ellipse cx="34" cy="6" rx="34" ry="14"/><ellipse cx="6" cy="-12" rx="26" ry="16"/></g>`;
-  return `<svg viewBox="0 0 900 500" preserveAspectRatio="none">
-  ${cloud(120, 380, 1.1)}${cloud(760, 300, 1.3)}${cloud(420, 200, 0.9)}${cloud(640, 460, 0.8)}
-  <path class="condor" d="M300 90 q-40 -26 -80 -6 q30 -2 50 12 q-10 2 -16 8 q14 -2 26 2 l20 4 l20 -4 q12 -4 26 -2 q-6 -6 -16 -8 q20 -14 50 -12 q-40 -20 -80 6 z" fill="#2b2b33"/>
-  <path d="M296 92 h8 v6 h-8 z" fill="#fffaf2"/>
+/** La micro vista desde arriba, avanzando hacia abajo (el frente mira al sur). */
+export function busSvg(): string {
+  return `<svg viewBox="0 0 60 120" class="bus-svg" role="presentation">
+  <g class="b-smoke"><circle cx="22" cy="-6" r="5" fill="#d9d9d9"/><circle cx="16" cy="-16" r="7" fill="#e6e6e6"/><circle cx="24" cy="-28" r="9" fill="#efefef"/></g>
+  <rect x="4" y="2" width="52" height="114" rx="10" fill="#f2c230" stroke="#2a211b" stroke-width="3"/>
+  <rect x="9" y="10" width="42" height="86" rx="5" fill="#f7d65c"/>
+  <rect x="14" y="20" width="32" height="10" rx="2" fill="#e1aa1a"/>
+  <rect x="14" y="40" width="32" height="10" rx="2" fill="#e1aa1a"/>
+  <rect x="14" y="60" width="32" height="10" rx="2" fill="#e1aa1a"/>
+  <rect x="8" y="96" width="44" height="14" rx="4" fill="#3d5a73" stroke="#2a211b" stroke-width="2"/>
+  <rect x="11" y="98" width="18" height="4" rx="2" fill="#a8c7dd" opacity=".8"/>
+  <rect x="18" y="3" width="24" height="6" rx="2" fill="#2a211b"/>
+  <text x="30" y="8" text-anchor="middle" font-family="'Chivo Mono', monospace" font-weight="700" font-size="5" fill="#f2c230">PAINE</text>
+  <rect x="0" y="18" width="5" height="14" rx="2" fill="#2a211b"/><rect x="55" y="18" width="5" height="14" rx="2" fill="#2a211b"/>
+  <rect x="0" y="84" width="5" height="14" rx="2" fill="#2a211b"/><rect x="55" y="84" width="5" height="14" rx="2" fill="#2a211b"/>
+  <circle cx="12" cy="113" r="2.6" fill="#fff8c4"/><circle cx="48" cy="113" r="2.6" fill="#fff8c4"/>
+  <path class="b-lights" d="M8 118 L0 150 L24 150 Z M52 118 L36 150 L60 150 Z" fill="#fff8c4" opacity=".35"/>
 </svg>`;
 }

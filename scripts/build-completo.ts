@@ -1,5 +1,5 @@
 /**
- * Completo XL: arma public/completo-xl/preguntas.json.
+ * Completo XL: arma public/paine/preguntas.json.
  *
  *   npx tsx scripts/build-completo.ts
  *
@@ -13,7 +13,7 @@ import { resolve } from 'node:path';
 import { fold, tierFor, type Question } from '../src/completo/game';
 
 const UA = 'LaOnceBuild/1.0 (static site build script)';
-const OUT = resolve('public/completo-xl/preguntas.json');
+const OUT = resolve('public/paine/preguntas.json');
 const VIEWS = resolve('data/completo-visitas.json');
 
 interface Def {
@@ -177,7 +177,7 @@ async function main() {
     console.log(`✓ ${def.id}: ${respuestas.length} respuestas · más común: ${items[0]?.nombre} (${items[0]?.v}) · más rara: ${items.at(-1)?.nombre} (${items.at(-1)?.v})`);
     writeFileSync(VIEWS, JSON.stringify(views) + '\n');
   }
-  mkdirSync(resolve('public/completo-xl'), { recursive: true });
+  mkdirSync(resolve('public/paine'), { recursive: true });
   writeFileSync(OUT, JSON.stringify({ fuente: 'Wikidata + visitas de es.wikipedia (últimos 60 días)', preguntas }) + '\n');
   console.log(`✓ completo: ${preguntas.length} preguntas`);
 }

@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  BASE_M,
+  BASE_KM,
+  GOAL_KM,
+  lastStop,
   buildCompletoShare,
   COMPLETO_EPOCH,
   COMPLETO_SALT,
@@ -10,7 +12,7 @@ import {
   match,
   ROUNDS,
   tierFor,
-  totalM,
+  totalKm,
   type Question,
 } from '../src/completo/game';
 import { entryForDay, extendSchedule, type ScheduleFile } from '../src/shared/schedule';
@@ -45,9 +47,20 @@ test('rareza: el ranking de visitas define el tramo', () => {
   assert.equal(tierFor(99, 100), 4); // la menos vista es única
 });
 
-test('metros: lo que suma cada pedido; el tiempo agotado no suma', () => {
-  assert.equal(totalM([]), BASE_M);
-  assert.equal(totalM([{ q: 'a', ans: 'x', t: 2 }, { q: 'b', timeout: true }, { q: 'c', ans: 'y', t: 4 }]), BASE_M + 50 + 100);
+test('km: lo que avanza cada pedido; el tiempo agotado no suma; nunca pasa de Torres del Paine', () => {
+  assert.equal(totalKm([]), BASE_KM);
+  assert.equal(totalKm([{ q: 'a', ans: 'x', t: 2 }, { q: 'b', timeout: true }, { q: 'c', ans: 'y', t: 4 }]), BASE_KM + 260 + 420);
+  assert.equal(totalKm(Array.from({ length: 7 }, (_, i) => ({ q: `q${i}`, ans: 'x', t: 4 as const }))), GOAL_KM);
+});
+
+test('paradas reales: van hacia el sur y la última es Torres del Paine', () => {
+  const { paradas } = JSON.parse(readFileSync('public/paine/paradas.json', 'utf8'));
+  for (let i = 1; i < paradas.length; i++) assert.ok(paradas[i].km > paradas[i - 1].km, paradas[i].nombre);
+  assert.equal(paradas[0].nombre, 'Santiago');
+  assert.equal(paradas.at(-1).nombre, 'Torres del Paine');
+  assert.equal(paradas.at(-1).km, GOAL_KM);
+  assert.equal(lastStop(paradas, 900).nombre, 'Puerto Montt');
+  assert.equal(lastStop(paradas, 50).nombre, 'Santiago');
 });
 
 test('schedule: 7 preguntas distintas, una por grupo, append-only', () => {
@@ -65,12 +78,12 @@ test('schedule: 7 preguntas distintas, una por grupo, append-only', () => {
 });
 
 test('compartir: largo, cuadritos y sin respuestas', () => {
-  const text = buildCompletoShare({ number: 1, played: [{ q: 'a', ans: 'Osorno', t: 3 }, { q: 'b', timeout: true }, { q: 'c', ans: 'Maipú', t: 0 }] });
-  assert.equal(text, 'Completo XL #1 🌭 90 m\n🟥⬛🟫\nlaonce.cl/completo-xl');
+  const text = buildCompletoShare({ number: 1, played: [{ q: 'a', ans: 'Osorno', t: 3 }, { q: 'b', timeout: true }, { q: 'c', ans: 'Maipú', t: 0 }], parada: 'Talca' });
+  assert.equal(text, 'Rumbo al Paine #1 🚌 440 km · llegué a Talca\n🟥⬛🟫\nlaonce.cl/paine');
 });
 
-test('datos reales: cada pregunta tiene suficientes respuestas y el día de hoy existe', { skip: !existsSync('public/completo-xl/preguntas.json') }, () => {
-  const data: { preguntas: Question[] } = JSON.parse(readFileSync('public/completo-xl/preguntas.json', 'utf8'));
+test('datos reales: cada pregunta tiene suficientes respuestas y el día de hoy existe', { skip: !existsSync('public/paine/preguntas.json') }, () => {
+  const data: { preguntas: Question[] } = JSON.parse(readFileSync('public/paine/preguntas.json', 'utf8'));
   assert.ok(data.preguntas.length >= 14);
   for (const q of data.preguntas) {
     assert.ok(q.r.length >= 10, `${q.id}: solo ${q.r.length} respuestas`);
@@ -80,6 +93,6 @@ test('datos reales: cada pregunta tiene suficientes respuestas y el día de hoy 
   assert.ok(match(metro, 'Baquedano'), 'Baquedano es de la L1');
   assert.ok(match(metro, 'los heroes'), 'Los Héroes es de la L1');
   assert.equal(match(metro, 'Plaza Egaña'), null, 'Plaza Egaña no es de la L1');
-  const s: ScheduleFile = JSON.parse(readFileSync('public/completo-xl/schedule.json', 'utf8'));
+  const s: ScheduleFile = JSON.parse(readFileSync('public/paine/schedule.json', 'utf8'));
   assert.equal(entryForDay(s, dayIndex(COMPLETO_EPOCH), COMPLETO_SALT)?.length, ROUNDS);
 });

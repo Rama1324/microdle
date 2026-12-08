@@ -5,19 +5,22 @@ import {
   buildCompletoShare,
   COMPLETO_EPOCH,
   COMPLETO_SALT,
-  GOAL_M,
+  fmtKm,
+  GOAL_KM,
+  kmFor,
+  lastStop,
   match,
-  mFor,
   ROUNDS,
   SECONDS,
+  TIER_KM,
   TIER_LABEL,
-  TIER_M,
-  totalM,
+  totalKm,
+  type Parada,
   type Played,
   type Question,
 } from './game';
 import { BUCKET_LABELS, bucketFor, COMPLETO_STATS, loadCompletoDaily, loadSeenHelp, saveCompletoDaily, saveSeenHelp, type CompletoDaily } from './state';
-import { andesSvg, cerroSvg, citySvg, cloudsSvg, tioSvg } from './art';
+import { busSvg, roadX, WORLD_W, worldH, worldSvg, yFor } from './art';
 import { entryForDay, type ScheduleFile } from '../shared/schedule';
 import { dateForDay, dayIndex, formatCountdown, msUntilNextDay, puzzleNumber } from '../shared/time';
 import { hashString, mulberry32 } from '../shared/rng';
@@ -34,13 +37,7 @@ import { gameCards } from '../hub/cards';
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
-
-// ---------- mundo (unidades = px a escala 1) ----------
-const PLATE = 80; // el completo se apoya en el plato, sobre la barra
-const BASE_H = 110; // completo recién servido
-const PX_PER_M = 1.6; // 500 m → la cumbre de la cordillera
-const FOCUS_X = 880; // centro entre el tío y el completo (el mundo mide 1800 de ancho)
-const completoH = (m: number) => BASE_H + m * PX_PER_M;
+const TRAVEL_MS = 1800; // lo que tarda la micro en avanzar (la pantalla baja con ella)
 
 // ---------- estado ----------
 const params = new URLSearchParams(location.search);
@@ -48,6 +45,8 @@ if (params.has('hoy')) history.replaceState(null, '', location.pathname);
 const today = dayIndex(COMPLETO_EPOCH);
 let daily: CompletoDaily = loadCompletoDaily(today);
 let questions: Question[] = [];
+let paradas: Parada[] = [];
+let shownKm = 0;
 let timer = 0;
 
 // ---------- DOM fijo ----------
@@ -61,44 +60,63 @@ bindThemeRadios();
 const hapt = $<HTMLInputElement>('opt-haptics');
 hapt.checked = hapticsEnabled();
 hapt.addEventListener('change', () => setHapticsEnabled(hapt.checked));
-
-$('tio').innerHTML = tioSvg();
-$('andes').innerHTML = andesSvg();
-$('cerro').innerHTML = cerroSvg();
-$('city').innerHTML = citySvg() + citySvg();
-$('clouds').innerHTML = cloudsSvg();
-$('ruler-v').innerHTML = Array.from({ length: 15 }, (_, i) => {
-  const m = (i + 1) * 50;
-  return `<span class="rv-tick${m % 100 ? '' : ' big'}" style="bottom:${m * PX_PER_M}px">${m % 100 ? '' : `${m} m`}</span>`;
-}).join('');
-$<HTMLElement>('goal-line').style.bottom = `${PLATE + completoH(GOAL_M)}px`;
+$('bus').innerHTML = busSvg();
 
 const input = $<HTMLInputElement>('answer');
 const save = () => saveCompletoDaily(daily);
 const currentQ = () => questions[daily.played.length];
-const tio = $('tio');
 
-// ---------- cámara y completo ----------
-function setHeight(m: number, animate = true) {
+// ---------- cámara: el mapa se desplaza hacia el sur siguiendo a la micro ----------
+function place(km: number, animate: boolean) {
   const scene = $('scene');
-  const h = completoH(m);
-  const need = Math.max(440, PLATE + h + 90);
-  const s = Math.min(1, scene.clientHeight / need);
   const world = $('world');
-  const c = $('completo');
-  for (const el of [world, c]) el.classList.toggle('no-anim', !animate || reducedMotion());
-  world.style.transform = `scale(${s})`;
-  world.style.transformOrigin = `${FOCUS_X}px 100%`;
-  c.style.height = `${h}px`;
-  $('height').textContent = `${m} m`;
-  scene.classList.toggle('is-goal', m >= GOAL_M);
+  const bus = $('bus');
+  const s = Math.min(1.25, scene.clientWidth / WORLD_W);
+  const y = yFor(km);
+  const camY = Math.max(0, y * s - scene.clientHeight * 0.4);
+  for (const el of [world, bus]) el.classList.toggle('no-anim', !animate || reducedMotion());
+  world.style.transform = `translate(-50%, ${-camY}px) scale(${s})`;
+  bus.style.transform = `translate(${roadX(y) - 30}px, ${y - 60}px)`;
+  // mini recorrido a la derecha
+  $('rm-dot').style.top = `${(Math.min(km, GOAL_KM) / GOAL_KM) * 100}%`;
+  const next = paradas.find((p) => p.km > km);
+  $('next-stop').textContent = next ? `Próxima parada: ${next.nombre} · ${fmtKm(next.km - km)} km` : '¡Llegaste a Torres del Paine!';
+  scene.classList.toggle('is-goal', km >= GOAL_KM);
 }
 
-/** Pone al tío en una pose; las animaciones viven en completo.css. */
-function pose(p: 'idle' | 'bite' | 'sad' | 'party') {
-  tio.classList.remove('idle', 'bite', 'sad', 'party');
-  void tio.offsetWidth; // reinicia la animación aunque se repita la misma pose
-  tio.classList.add(p);
+/** Avanza la micro de `from` a `to` km; cuenta los km en el chip mientras viaja. */
+async function travel(from: number, to: number) {
+  const bus = $('bus');
+  bus.classList.add('driving');
+  place(to, true);
+  const t0 = performance.now();
+  const ms = reducedMotion() ? 0 : TRAVEL_MS;
+  await new Promise<void>((done) => {
+    const step = (t: number) => {
+      const k = ms ? Math.min(1, (t - t0) / ms) : 1;
+      const eased = 1 - Math.pow(1 - k, 3);
+      $('height').textContent = `${fmtKm(Math.round(from + (to - from) * eased))} km`;
+      if (k < 1) requestAnimationFrame(step);
+      else done();
+    };
+    requestAnimationFrame(step);
+  });
+  bus.classList.remove('driving');
+  shownKm = to;
+  // ¿pasó por alguna parada en este tramo?
+  const passed = paradas.filter((p) => p.km > from && p.km <= to);
+  if (passed.length) {
+    const p = passed[passed.length - 1];
+    flashStop(p.km >= GOAL_KM ? '¡Llegaste a Torres del Paine! 🏔️' : `Parada: ${p.nombre}`);
+  }
+}
+
+function flashStop(text: string) {
+  const el = $('next-stop');
+  el.textContent = text;
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
 }
 
 function bubble(html: string | null) {
@@ -114,7 +132,7 @@ function bubble(html: string | null) {
   b.classList.add('pop');
 }
 
-// ---------- reloj de cada pedido ----------
+// ---------- reloj de cada pregunta ----------
 const remaining = () => (daily.startedAt == null ? SECONDS : Math.max(0, SECONDS - (Date.now() - daily.startedAt) / 1000));
 
 function paintTime() {
@@ -152,8 +170,8 @@ function render() {
   const last = daily.played.at(-1);
   const n = v === 'result' || v === 'done' ? daily.played.length : daily.played.length + 1;
   const q = v === 'result' ? questions.find((x) => x.id === last!.q) : currentQ();
-  $('order-n').textContent = `Pedido ${Math.min(n, ROUNDS)}/${ROUNDS}`;
-  $('question').textContent = v === 'done' ? '¡Listo el pedido!' : (q?.texto ?? '');
+  $('order-n').textContent = `Pregunta ${Math.min(n, ROUNDS)}/${ROUNDS}`;
+  $('question').textContent = v === 'done' ? '¡Fin del viaje!' : (q?.texto ?? '');
   $('answer-form').hidden = v !== 'ask';
   $('btn-start').hidden = v !== 'start';
   $('btn-next').hidden = v !== 'result';
@@ -168,36 +186,35 @@ function render() {
   if (v === 'result' && last) {
     $('msg').innerHTML =
       'timeout' in last
-        ? '<strong>Se acabó el tiempo.</strong> Este pedido no suma.'
-        : `<strong class="tier t${last.t}">${TIER_LABEL[last.t]} +${TIER_M[last.t]} m</strong> ${esc(last.ans)}`;
-    $('btn-next').textContent = daily.played.length >= ROUNDS ? 'Ver la boleta →' : 'Siguiente pedido →';
+        ? '<strong>Se acabó el tiempo.</strong> La micro no avanza en este tramo.'
+        : `<strong class="tier t${last.t}">${TIER_LABEL[last.t]} +${fmtKm(TIER_KM[last.t])} km</strong> ${esc(last.ans)}`;
+    $('btn-next').textContent = daily.played.length >= ROUNDS ? 'Ver el boleto →' : 'Siguiente pregunta →';
   } else if (v !== 'ask') $('msg').textContent = '';
-  if (v === 'done') {
-    renderBoleta();
-    pose('party');
-  }
-  setHeight(totalM(daily.played), false);
+  if (v === 'done') renderBoleto();
 }
 
-function renderBoleta() {
-  const m = totalM(daily.played);
+function renderBoleto() {
+  const km = totalKm(daily.played);
+  const stop = paradas.length ? lastStop(paradas, km) : null;
   const lines = daily.played
     .map((p) => {
       const q = questions.find((x) => x.id === p.q);
       const what = 'timeout' in p ? '<em>Se acabó el tiempo</em>' : esc(p.ans);
-      return `<li><span class="b-q">${esc(q?.texto.replace(/^Nombra\s+/, '') ?? p.q)}</span><span class="b-a">${what}</span><span class="b-m num">+${mFor(p)} m</span></li>`;
+      return `<li><span class="b-q">${esc(q?.texto.replace(/^Nombra\s+/, '') ?? p.q)}</span><span class="b-a">${what}</span><span class="b-m num">+${fmtKm(kmFor(p))}</span></li>`;
     })
     .join('');
+  const arrived = km >= GOAL_KM;
   $('boleta').innerHTML = `
-    <div class="boleta-head label"><span>Fuente de soda La Once</span><span>N° ${String(puzzleNumber(today)).padStart(4, '0')}</span></div>
+    <div class="boleta-head label"><span>Buses La Once · Pasaje</span><span>N° ${String(puzzleNumber(today)).padStart(4, '0')}</span></div>
+    <p class="boleto-route"><span>Santiago</span><span class="arrow">→</span><span>${esc(stop?.nombre ?? 'Santiago')}</span></p>
     <ol class="boleta-lines">${lines}</ol>
-    <p class="boleta-total"><span>Tu completo de hoy:</span> <strong class="num">${m} m</strong></p>
-    <p class="boleta-note">${m >= GOAL_M ? '¡Llegó a la cordillera! Completo histórico.' : `Le faltaron ${GOAL_M - m} m para llegar a la cordillera.`}</p>
+    <p class="boleta-total"><span>Recorrido de hoy:</span> <strong class="num">${fmtKm(km)} km</strong></p>
+    <p class="boleta-note">${arrived ? '¡Llegaste a Torres del Paine! Viaje completo.' : `Te bajaste en ${esc(stop?.nombre ?? 'Santiago')}. Faltaron ${fmtKm(GOAL_KM - km)} km para Torres del Paine.`}</p>
     <div class="boleta-actions">
       <button type="button" class="btn btn-tomato" id="btn-share">${icons.share}<span>Compartir resultado</span></button>
       <a class="btn" href="/">Ver más juegos</a>
     </div>
-    <p class="boleta-next muted">Pedidos nuevos en <span class="countdown" data-countdown>--:--:--</span></p>`;
+    <p class="boleta-next muted">Nuevo viaje en <span class="countdown" data-countdown>--:--:--</span></p>`;
   $('btn-share').addEventListener('click', doShare);
   $('other-cards').innerHTML = gameCards(['completo']);
   tick();
@@ -221,7 +238,7 @@ async function submit() {
   if (!raw) return;
   const ans = match(q, raw);
   if (!ans) {
-    $('msg').innerHTML = '<strong>No sale en la carta.</strong> Revisa cómo se escribe o prueba otra.';
+    $('msg').innerHTML = '<strong>Esa no vale.</strong> Revisa cómo se escribe o prueba otra.';
     haptic(HAPTIC.bad);
     const f = $('answer-form');
     f.classList.remove('shake');
@@ -230,23 +247,18 @@ async function submit() {
     input.select();
     return;
   }
-  const before = totalM(daily.played);
-  // Se guarda antes de animar: recargar a mitad de la animación no permite repetir
+  const before = totalKm(daily.played);
+  // Se guarda antes de animar: recargar a mitad del viaje no permite repetir
   daily = { ...daily, played: [...daily.played, { q: q.id, ans: ans.n, t: ans.t }], startedAt: null };
   save();
   input.blur();
   render();
-  setHeight(before, false);
-  const after = totalM(daily.played);
+  const after = totalKm(daily.played);
   haptic(ans.t >= 2 ? HAPTIC.ok : HAPTIC.tap);
-  // El tío le pega un mordisco… y el completo crece igual
-  pose('bite');
-  await wait(650);
-  setHeight(after);
-  bubble(`<strong class="tier t${ans.t}">${TIER_LABEL[ans.t]}</strong> <span class="num">+${TIER_M[ans.t]} m</span>`);
-  announce(`${ans.n}: ${TIER_LABEL[ans.t]}, más ${TIER_M[ans.t]} metros. Tu completo mide ${after} metros.`);
-  await wait(900);
-  pose('idle');
+  bubble(`<strong class="tier t${ans.t}">${TIER_LABEL[ans.t]}</strong> <span class="num">+${fmtKm(TIER_KM[ans.t])} km</span>`);
+  announce(`${ans.n}: ${TIER_LABEL[ans.t]}, la micro avanza ${TIER_KM[ans.t]} kilómetros. Llevas ${after} kilómetros.`);
+  await wait(250);
+  await travel(before, after);
 }
 
 function timeOut() {
@@ -256,10 +268,13 @@ function timeOut() {
   save();
   input.blur();
   render();
-  pose('sad');
-  bubble('<strong>Se acabó el tiempo</strong>');
+  bubble('<strong>Se acabó el tiempo</strong> · la micro no avanza');
+  const bus = $('bus');
+  bus.classList.remove('stuck');
+  void bus.offsetWidth;
+  bus.classList.add('stuck');
   haptic(HAPTIC.bad);
-  announce('Se acabó el tiempo. Este pedido no suma.');
+  announce('Se acabó el tiempo. La micro no avanza en este tramo.');
 }
 
 function next() {
@@ -267,14 +282,13 @@ function next() {
   if (daily.played.length >= ROUNDS) {
     daily = { ...daily, status: 'done', startedAt: null };
     save();
-    const m = totalM(daily.played);
-    recordResult(COMPLETO_STATS, today, { won: m >= GOAL_M, bucket: bucketFor(m), score: m });
+    const km = totalKm(daily.played);
+    recordResult(COMPLETO_STATS, today, { won: km >= GOAL_KM, bucket: bucketFor(km), score: km });
     recordDailyPlayed('completo', dateForDay(COMPLETO_EPOCH, today));
     render();
     $('final').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     return;
   }
-  pose('idle');
   daily = { ...daily, startedAt: Date.now() };
   save();
   render();
@@ -283,7 +297,9 @@ function next() {
 }
 
 async function doShare() {
-  const r = await shareResult(buildCompletoShare({ number: puzzleNumber(today), played: daily.played }));
+  const km = totalKm(daily.played);
+  const parada = paradas.length ? lastStop(paradas, km).nombre : undefined;
+  const r = await shareResult(buildCompletoShare({ number: puzzleNumber(today), played: daily.played, parada }));
   if (r === 'copied') toast('Copiado. Pégalo donde quieras.');
   else if (r === 'failed') toast('No se pudo copiar.');
 }
@@ -294,19 +310,19 @@ function showStats() {
   const done = daily.status === 'done';
   renderStats($('stats-body'), {
     numbers: [
-      [s.played, 'Jugadas'],
-      [`${avg} m`, 'Promedio'],
-      [s.wins, 'A la cordillera'],
+      [s.played, 'Viajes'],
+      [`${fmtKm(avg)} km`, 'Promedio'],
+      [s.wins, 'Al Paine'],
       [s.currentStreak, 'Racha'],
     ],
     dist: {
-      title: 'Alto de tus completos (m)',
+      title: 'Hasta dónde llegaste (km)',
       labels: BUCKET_LABELS,
       values: s.dist,
-      highlight: done ? bucketFor(totalM(daily.played)) : null,
-      aria: (n, l) => `${n} ${n === 1 ? 'día' : 'días'} con ${l} m`,
+      highlight: done ? bucketFor(totalKm(daily.played)) : null,
+      aria: (n, l) => `${n} ${n === 1 ? 'viaje' : 'viajes'} con ${l} km`,
     },
-    footer: done ? { countdown: true, share: true, countdownLabel: 'Pedidos nuevos en' } : { note: 'Termina los 7 pedidos de hoy para compartir tu completo.' },
+    footer: done ? { countdown: true, share: true, countdownLabel: 'Nuevo viaje en' } : { note: 'Termina el viaje de hoy para compartir tu recorrido.' },
   });
   $('stats-body').querySelector('[data-share]')?.addEventListener('click', doShare);
   tick();
@@ -322,7 +338,7 @@ const tick = startCountdown(
     const el = $('new-day');
     if (el.hidden) {
       el.hidden = false;
-      announce('Ya hay pedidos nuevos');
+      announce('Ya hay un viaje nuevo');
     }
   },
 );
@@ -341,36 +357,44 @@ $('btn-help').addEventListener('click', () => openDialog('dlg-help'));
 $('btn-stats').addEventListener('click', showStats);
 $('btn-settings').addEventListener('click', () => openDialog('dlg-settings'));
 $('dlg-help').addEventListener('close', saveSeenHelp);
-// Al abrir el teclado la escena se achica; la cámara se reajusta
-window.visualViewport?.addEventListener('resize', () => setHeight(totalM(daily.played), false));
-window.addEventListener('resize', () => setHeight(totalM(daily.played), false));
+// Al abrir el teclado la escena se achica: la cámara se reajusta
+const refit = () => place(shownKm, false);
+window.visualViewport?.addEventListener('resize', refit);
+window.addEventListener('resize', refit);
 
 // ---------- arranque ----------
 async function init() {
-  setHeight(totalM(daily.played), false);
   try {
-    const [dataRes, schedRes] = await Promise.all([
-      fetch('/completo-xl/preguntas.json', { cache: 'no-cache' }),
-      fetch('/completo-xl/schedule.json', { cache: 'no-cache' }).catch(() => null),
+    const [dataRes, schedRes, stopsRes] = await Promise.all([
+      fetch('/paine/preguntas.json', { cache: 'no-cache' }),
+      fetch('/paine/schedule.json', { cache: 'no-cache' }).catch(() => null),
+      fetch('/paine/paradas.json', { cache: 'no-cache' }),
     ]);
-    if (!dataRes.ok) throw new Error(String(dataRes.status));
+    if (!dataRes.ok || !stopsRes.ok) throw new Error('datos');
     const all = ((await dataRes.json()) as { preguntas: Question[] }).preguntas;
+    paradas = ((await stopsRes.json()) as { paradas: Parada[] }).paradas;
     const byId = new Map(all.map((q) => [q.id, q]));
     const sched: ScheduleFile | null = schedRes && schedRes.ok ? await schedRes.json() : null;
     const ids = sched ? entryForDay(sched, today, COMPLETO_SALT) : null;
     questions = (ids ?? []).map((id) => byId.get(id)).filter((q): q is Question => !!q);
     if (questions.length < ROUNDS) {
-      console.warn('[completo] El schedule no cubre hoy: usando respaldo determinístico.');
+      console.warn('[paine] El schedule no cubre hoy: usando respaldo determinístico.');
       const r = mulberry32(hashString(`${COMPLETO_SALT}:fallback:${today}`));
       questions = [...all].sort(() => r() - 0.5).slice(0, ROUNDS);
     }
   } catch {
-    $('question').textContent = 'No se pudo cargar la carta. Revisa tu conexión y recarga.';
+    $('question').textContent = 'No se pudo cargar el viaje. Revisa tu conexión y recarga.';
     return;
   }
-  // Si recargó a mitad de un pedido y ya se le acabó el tiempo, cuenta como agotado
+  const map = $('map');
+  map.innerHTML = worldSvg(paradas, GOAL_KM);
+  map.style.height = `${worldH(GOAL_KM)}px`;
+  // Si recargó a mitad de una pregunta y ya se le acabó el tiempo, cuenta como agotado
   if (view() === 'ask' && remaining() <= 0) timeOut();
+  shownKm = totalKm(daily.played);
   render();
+  place(shownKm, false);
+  $('height').textContent = `${fmtKm(shownKm)} km`;
   if (!loadSeenHelp() && daily.status === 'idle') openDialog('dlg-help');
 }
 

@@ -220,22 +220,22 @@
   font-weight: var(--w-strong);
 }
 
-/* Completo XL: bandeja con un completo que no cabe */
+/* Rumbo al Paine: franja de Chile con la micro */
 .card-completo {
   --accent-ink: var(--tomato-ink);
 }
-.mini-tray {
+.mini-map {
   flex: none;
   min-width: 104px;
   display: grid;
   place-items: center;
-  padding: var(--s-2) 0 var(--s-2) var(--s-2);
-  background: #9fd2c6;
+  background: #2d6c9c;
   border-right: var(--rule) solid var(--ink);
   overflow: hidden;
 }
-.mini-tray svg {
-  width: 120px;
-  height: auto;
-  overflow: visible;
+.mini-map svg {
+  display: block;
+  width: 104px;
+  height: 100%;
+  min-height: 120px;
 }

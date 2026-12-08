@@ -216,28 +216,35 @@ function andenOgSvg(): string {
 </svg>`;
 }
 
-function completoOgSvg(): string {
-  const tom = Array.from({ length: 22 }, (_, i) => `<rect x="${30 + i * 40}" y="${(i % 2) * 8 + 4}" width="14" height="12" rx="2" fill="#e5483b"/>`).join('');
-  const pal = Array.from({ length: 21 }, (_, i) => `<rect x="${48 + i * 40}" y="${12 - (i % 2) * 6}" width="20" height="14" rx="5" fill="#7aa83f"/>`).join('');
-  const ticks = Array.from({ length: 11 }, (_, i) => `<line x1="${20 + i * 80}" y1="0" x2="${20 + i * 80}" y2="22" stroke="#8c7a52" stroke-width="3"/><text x="${20 + i * 80}" y="44" text-anchor="middle" font-family="${MONO}" font-size="20" font-weight="700" fill="#6d5d3c">${i * 10}</text>`).join('');
+function paineOgSvg(): string {
+  const stops = [
+    ['Santiago', 0],
+    ['Temuco', 589],
+    ['Puerto Montt', 892],
+    ['Coyhaique', 1347],
+    ['Torres del Paine', 1948],
+  ] as const;
+  const y = (km: number) => 70 + km * 0.25;
+  const signs = stops
+    .map(([n, km]) => `<g transform="translate(850 ${y(km)})"><rect x="0" y="-22" width="310" height="40" rx="5" fill="#1f7a3f" stroke="#fff" stroke-width="3"/><text x="155" y="5" text-anchor="middle" font-family="${FONT}" font-size="19" font-weight="800" fill="#fff">${n} · ${km.toLocaleString('es-CL')} km</text></g>`)
+    .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#9fd2c6"/>
-  <rect width="1200" height="60" fill="#efe5cb"/>
-  ${Array.from({ length: 21 }, (_, i) => `<line x1="${i * 60}" y1="0" x2="${i * 60}" y2="60" stroke="#d8cba8" stroke-width="3"/>`).join('')}
-  <text x="60" y="190" font-family="${FONT}" font-size="128" font-weight="900" fill="${INK}">Completo XL</text>
-  <text x="64" y="252" font-family="${FONT}" font-size="33" fill="${INK}">Mientras más rara tu respuesta, más crece tu completo.</text>
-  <g transform="translate(40 300)">
-    <ellipse cx="500" cy="140" rx="520" ry="150" fill="#c4cbd1" stroke="#6f7a82" stroke-width="6"/>
-    <rect x="60" y="50" width="880" height="190" rx="8" fill="#f3e8c6"/>
-    <g transform="translate(80 60)">${ticks}</g>
-    <g transform="translate(80 140)">
-      <rect x="0" y="0" width="1120" height="60" rx="30" fill="#d79a52" stroke="#7d4f24" stroke-width="4"/>
-      <rect x="-8" y="22" width="1136" height="18" rx="9" fill="#a8432a"/>
-      <g transform="translate(0 12)">${pal}${tom}</g>
-      <polyline points="${Array.from({ length: 56 }, (_, i) => `${20 + i * 19},${i % 2 ? 16 : 30}`).join(' ')}" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-    </g>
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <text x="60" y="170" font-family="${FONT}" font-size="104" font-weight="900" fill="${INK}">Rumbo al</text>
+  <text x="60" y="280" font-family="${FONT}" font-size="104" font-weight="900" fill="${INK}">Paine</text>
+  <text x="64" y="350" font-family="${FONT}" font-size="32" fill="${INK}">Mientras más rara tu respuesta,</text>
+  <text x="64" y="392" font-family="${FONT}" font-size="32" fill="${INK}">más al sur llega la micro.</text>
+  <text x="64" y="470" font-family="${MONO}" font-size="26" font-weight="700" fill="${INK}">7 preguntas · 25 s · 1.948 km</text>
+  <g>
+    <rect x="640" y="0" width="560" height="630" fill="#2d6c9c"/>
+    <path d="M700 0 Q680 200 720 400 Q740 520 730 630 L1200 630 L1200 0 Z" fill="#8fbf6a"/>
+    <path d="M730 470 Q735 560 730 630 L1200 630 L1200 470 Z" fill="#cbbf8f"/>
+    <path d="M780 0 Q750 200 790 400 Q810 520 790 560" fill="none" stroke="#3b3b3f" stroke-width="26" stroke-linecap="round"/>
+    <path d="M780 0 Q750 200 790 400 Q810 520 790 560" fill="none" stroke="#f2c230" stroke-width="4" stroke-dasharray="16 14"/>
+    <g transform="translate(752 240)"><rect width="44" height="88" rx="8" fill="#f2c230" stroke="#2a211b" stroke-width="4"/><rect x="6" y="70" width="32" height="12" rx="3" fill="#3d5a73"/></g>
+    ${signs}
   </g>
-  <text x="60" y="610" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/completo-xl</text>
+  <text x="60" y="600" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/paine</text>
 </svg>`;
 }
 
@@ -262,8 +269,8 @@ async function main() {
   await sharp(Buffer.from(cachaiOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'cachai/og.png'));
   mkdirSync(resolve(PUB, 'anden'), { recursive: true });
   await sharp(Buffer.from(andenOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'anden/og.png'));
-  mkdirSync(resolve(PUB, 'completo-xl'), { recursive: true });
-  await sharp(Buffer.from(completoOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'completo-xl/og.png'));
+  mkdirSync(resolve(PUB, 'paine'), { recursive: true });
+  await sharp(Buffer.from(paineOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'paine/og.png'));
 
   const manifest = {
     name: HUB.name,

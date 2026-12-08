@@ -1,8 +1,10 @@
 /**
- * Completo XL: 7 preguntas abiertas al día; mientras menos común la respuesta,
- * más crece el completo. Lógica pura (sin DOM).
+ * Rumbo al Paine: 7 preguntas abiertas al día; mientras menos común la respuesta,
+ * más kilómetros avanza la micro hacia el sur (de Santiago a Torres del Paine).
+ * Lógica pura (sin DOM). El módulo se llama "completo" por el nombre anterior del
+ * juego: se mantiene para no perder los datos guardados de los jugadores.
  *
- * "Común" se mide con las visitas en es.wikipedia de cada respuesta (12 meses):
+ * "Común" se mide con las visitas en es.wikipedia de cada respuesta (60 días):
  * no hay servidor ni datos de otros jugadores, así que es la mejor medida pública
  * de qué tan conocida es una cosa.
  */
@@ -14,13 +16,13 @@ export const COMPLETO_EPOCH = GAMES.completo.epoch;
 export const COMPLETO_SALT = 'completo-xl';
 export const ROUNDS = 7;
 export const SECONDS = 25;
-/** Alto inicial y meta del día, en metros: el completo crece hacia el cielo */
-export const BASE_M = 0;
-export const GOAL_M = 500;
+/** La micro parte en Santiago (km 0). La meta es Torres del Paine (public/paine/paradas.json). */
+export const BASE_KM = 0;
+export const GOAL_KM = 1948;
 
 /** 0 muy común · 1 común · 2 poco común · 3 rarísima · 4 la menos vista de todas */
 export type Tier = 0 | 1 | 2 | 3 | 4;
-export const TIER_M: Record<Tier, number> = { 0: 10, 1: 25, 2: 50, 3: 80, 4: 100 };
+export const TIER_KM: Record<Tier, number> = { 0: 100, 1: 180, 2: 260, 3: 340, 4: 420 };
 export const TIER_LABEL: Record<Tier, string> = { 0: 'Muy común', 1: 'Común', 2: '¡Poco común!', 3: '¡Rarísima!', 4: '¡Nadie más la dice!' };
 const TIER_EMOJI: Record<Tier, string> = { 0: '🟫', 1: '🟨', 2: '🟧', 3: '🟥', 4: '🌶️' };
 
@@ -108,8 +110,27 @@ export function match(q: Question, input: string): Answer | null {
   return bestD <= max ? best : null;
 }
 
-export const mFor = (p: Played) => ('timeout' in p ? 0 : TIER_M[p.t]);
-export const totalM = (played: Played[]) => BASE_M + played.reduce((s, p) => s + mFor(p), 0);
+export const kmFor = (p: Played) => ('timeout' in p ? 0 : TIER_KM[p.t]);
+/** Km recorridos (nunca más allá de Torres del Paine). */
+export const totalKm = (played: Played[]) => Math.min(GOAL_KM, BASE_KM + played.reduce((s, p) => s + kmFor(p), 0));
+
+export interface Parada {
+  nombre: string;
+  zona: string;
+  lat: number;
+  /** Distancia al sur de Santiago */
+  km: number;
+}
+
+/** Última parada a la que llegó la micro con `km` recorridos. */
+export function lastStop(paradas: Parada[], km: number): Parada {
+  let best = paradas[0];
+  for (const p of paradas) if (p.km <= km) best = p;
+  return best;
+}
+
+/** Km con separador chileno: 1948 → "1.948". */
+export const fmtKm = (km: number) => km.toLocaleString('es-CL');
 
 // ---------- schedule ----------
 /**
@@ -137,8 +158,9 @@ export function generateCompletoDay(questions: Question[]) {
 }
 
 // ---------- compartir ----------
-export function buildCompletoShare(opts: { number: number; played: Played[] }): string {
-  const m = totalM(opts.played);
+export function buildCompletoShare(opts: { number: number; played: Played[]; parada?: string }): string {
+  const km = totalKm(opts.played);
   const row = opts.played.map((p) => ('timeout' in p ? '⬛' : TIER_EMOJI[p.t])).join('');
-  return [`Completo XL #${opts.number} 🌭 ${m} m${m >= GOAL_M ? ' · ¡llegué a la cordillera!' : ''}`, row, shareUrl(GAMES.completo.path)].join('\n');
+  const where = km >= GOAL_KM ? ' · ¡llegué a Torres del Paine!' : opts.parada ? ` · llegué a ${opts.parada}` : '';
+  return [`Rumbo al Paine #${opts.number} 🚌 ${fmtKm(km)} km${where}`, row, shareUrl(GAMES.completo.path)].join('\n');
 }

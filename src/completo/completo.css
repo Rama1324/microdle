@@ -1,8 +1,7 @@
 /* =====================================================================
-   Completo XL · Santiago al atardecer, el tío de la fuente de soda y un
-   completo que crece hacia la cordillera. Los colores de la ilustración no
-   cambian con el tema; las acciones usan --tomato y el verde --palta es solo
-   del ingrediente.
+   Rumbo al Paine · una micro baja por el mapa de Chile, de Santiago a Torres
+   del Paine. Los colores del mapa no cambian con el tema; las acciones usan
+   --tomato.
    ===================================================================== */
 body[data-game='completo'] {
   --accent: var(--tomato);
@@ -19,7 +18,7 @@ body[data-game='completo'] .brand-dot {
   border-color: var(--ink);
 }
 
-/* ---------- Barra de estado: volver + pedido + altura ---------- */
+/* ---------- Barra de estado: volver + pregunta + km ---------- */
 .statusbar {
   display: flex;
   align-items: center;
@@ -64,7 +63,7 @@ body[data-game='completo'] .brand-dot {
   color: #00201b;
 }
 
-/* ---------- Juego: escena arriba, barra de respuesta abajo ---------- */
+/* ---------- Juego: mapa arriba, barra de respuesta abajo ---------- */
 .play {
   display: flex;
   flex-direction: column;
@@ -74,473 +73,200 @@ body[data-game='completo'] .brand-dot {
 .scene {
   position: relative;
   flex: 1;
-  min-height: 180px;
+  min-height: 200px;
   overflow: hidden;
   isolation: isolate;
-}
-.sky {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#7fb6dc 0%, #a9d0e8 40%, #ffd9a6 78%, #ffc27e 100%);
-}
-.scene.is-goal .sky {
-  background: linear-gradient(#5f8fca 0%, #a9c9ee 40%, #ffd0a0 80%, #ffb470 100%);
+  background: #2d6c9c; /* el océano, por si el mapa no alcanza a cubrir */
 }
 
-/* El mundo mide 1800 × 1400 unidades; JS lo escala (la cámara se aleja) */
+/* El mundo es el mapa completo (600 × ~4.500); JS lo escala al ancho y lo
+   desplaza hacia arriba a medida que la micro baja (va al sur) */
 .world {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 50%;
-  width: 1800px;
-  height: 1400px;
-  margin-left: -880px; /* FOCUS_X en main.ts */
-  transition: transform 900ms var(--ease-out);
+  width: 600px;
+  transform-origin: 50% 0;
+  transition: transform 1800ms cubic-bezier(0.33, 0, 0.2, 1);
+  will-change: transform;
 }
 .world.no-anim,
-.completo-v.no-anim {
+.bus.no-anim {
   transition: none;
 }
-.layer {
-  position: absolute;
-  left: 0;
-  width: 1800px;
-}
-.layer svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.andes {
-  bottom: 70px;
-  height: 910px;
-}
-.cerro {
-  bottom: 70px;
-  left: 300px;
-  width: 420px;
-  height: 400px;
-}
-.city {
-  bottom: 70px;
-  height: 440px;
-  display: flex;
-}
-.city svg {
-  width: 900px;
-  flex: none;
-}
-.clouds {
-  bottom: 540px;
-  height: 500px;
-}
-.clouds .condor {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: glide 6s ease-in-out infinite;
-}
-@keyframes glide {
-  50% {
-    transform: translate(40px, -12px) rotate(-3deg);
-  }
-}
-.goal-line {
-  position: absolute;
-  left: 380px;
-  width: 1040px;
-  border-top: 4px dashed #ffffff;
-}
-.goal-line span {
-  position: absolute;
-  left: 110px;
-  top: -40px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: #1d1c13;
-  color: #fff;
-  font-family: var(--font-num);
-  font-weight: var(--w-strong);
-  font-size: 22px;
-}
-.counter-top {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 1800px;
-  height: 70px;
-  background:
-    radial-gradient(circle at 20% 30%, #8cc4b7 0 1px, transparent 1.5px) 0 0 / 9px 9px,
-    #9fd2c6;
-  border-top: 9px solid #d9dee2;
-  box-shadow: inset 0 3px 0 #ffffff80;
-}
-
-/* ---------- El completo vertical ---------- */
-.completo-v {
-  position: absolute;
-  left: 922px;
-  bottom: 80px;
-  width: 64px;
-  height: 110px;
-  transition: height 900ms var(--ease-out);
-  filter: drop-shadow(5px 5px 0 rgba(29, 28, 19, 0.55));
-}
-.completo-v > span {
-  position: absolute;
+.map svg {
   display: block;
 }
-.completo-v .pan {
-  inset: 0;
-  border-radius: 32px 32px 14px 14px;
-  background: linear-gradient(90deg, #b8783a, #e9b874 30%, #e3ad66 70%, #b8783a);
-  border: 3px solid #6e4520;
-}
-.completo-v .vienesa {
-  top: -10px;
-  bottom: 6px;
-  left: 22px;
-  width: 20px;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #9c3b25, #c4583a 50%, #9c3b25);
-  border: 2px solid #5e2012;
-}
-.completo-v .palta {
-  top: 8px;
-  bottom: 10px;
-  left: 12px;
-  width: 40px;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 0 50%, var(--palta) 7px, transparent 7.5px) -2px 0 / 12px 14px repeat-y,
-    radial-gradient(circle at 100% 50%, var(--palta) 7px, transparent 7.5px) 30px 0 / 12px 14px repeat-y,
-    linear-gradient(90deg, #6f9c35, #93bf55 50%, #6f9c35);
-}
-.completo-v .tomate {
-  top: 12px;
-  bottom: 14px;
-  left: 14px;
-  width: 36px;
-  background:
-    linear-gradient(#e5483b 0 8px, transparent 8px) 0 0 / 9px 22px repeat-y,
-    linear-gradient(#cf3a2e 0 8px, transparent 8px) 22px 11px / 9px 22px repeat-y;
-}
-.completo-v .mayo {
-  top: 14px;
-  bottom: 16px;
-  left: 22px;
-  width: 20px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M10 0 Q20 4 10 8 T10 16' fill='none' stroke='%23fffaf0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
-    0 0 / 20px 16px repeat-y;
-}
-.plato {
+.bus {
   position: absolute;
-  left: 884px;
-  bottom: 64px;
-  width: 140px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 40% 35%, #ffffff, #dfe4e8 60%, #aeb5bb);
-  border: 3px solid #6f7a82;
-}
-.ruler-v {
-  position: absolute;
-  left: 994px;
-  bottom: 190px; /* = barra + completo recién servido: la regla parte en 0 m */
-}
-.rv-tick {
-  position: absolute;
+  top: 0;
   left: 0;
-  width: 14px;
-  border-top: 3px solid rgba(29, 28, 19, 0.6);
-  font-family: var(--font-num);
-  font-weight: var(--w-strong);
-  font-size: 20px;
-  color: rgba(29, 28, 19, 0.75);
-  white-space: nowrap;
-  line-height: 0;
+  width: 60px;
+  height: 120px;
+  transition: transform 1800ms cubic-bezier(0.33, 0, 0.2, 1);
+  filter: drop-shadow(4px 6px 0 rgba(20, 30, 40, 0.45));
+  z-index: 2;
 }
-.rv-tick.big {
-  width: 26px;
-}
-.rv-tick {
-  padding-left: 22px;
-  font-size: 18px;
-}
-
-/* ---------- El tío ---------- */
-.tio {
-  position: absolute;
-  left: 700px;
-  bottom: 14px;
-  width: 230px;
-  height: 293px;
-}
-.tio-svg {
+.bus-svg {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.tio g {
+.bus-svg g,
+.bus-svg path {
   transform-box: fill-box;
 }
-.tio .t-all {
-  transform-origin: 40% 100%;
+/* Detenida: motor en marcha (vibra un poco) */
+.bus .bus-svg {
+  animation: idle-rumble 260ms steps(2) infinite;
 }
-.tio .t-body {
-  transform-origin: 50% 100%;
-}
-.tio .t-head {
-  transform-origin: 50% 90%;
-}
-.tio .t-arm-front {
-  transform-origin: 10% 5%;
-}
-.tio .t-arm-back {
-  transform-origin: 80% 5%;
-}
-.tio .t-lids {
-  transform-origin: 50% 0%;
-  transform: scaleY(0);
-}
-.tio .t-mouth-o,
-.tio .t-crumbs,
-.tio .t-sweat {
-  opacity: 0;
-}
-.tio .t-cheeks {
+.bus .b-smoke circle {
+  animation: smoke 1.6s ease-out infinite;
   transform-origin: center;
 }
-
-/* Quieto: respira, pestañea y mira de reojo el completo */
-.tio.idle .t-body {
-  animation: breathe 3.2s ease-in-out infinite;
+.bus .b-smoke circle:nth-child(2) {
+  animation-delay: 0.5s;
 }
-.tio.idle .t-head {
-  animation: nod 3.2s ease-in-out infinite;
+.bus .b-smoke circle:nth-child(3) {
+  animation-delay: 1s;
 }
-.tio .t-lids {
-  animation: blink 4.6s infinite;
+.bus .b-lights {
+  opacity: 0;
 }
-.tio.idle .t-pupil {
-  animation: look 7s ease-in-out infinite;
+/* Andando: se balancea, prende las luces y bota más humo */
+.bus.driving .bus-svg {
+  animation: drive 420ms ease-in-out infinite;
 }
-@keyframes breathe {
+.bus.driving .b-lights {
+  opacity: 0.35;
+}
+.bus.driving .b-smoke circle {
+  animation-duration: 0.7s;
+}
+/* Se acabó el tiempo: la micro se atasca y tirita */
+.bus.stuck .bus-svg {
+  animation: stuck 700ms ease-in-out 2;
+}
+@keyframes idle-rumble {
   50% {
-    transform: scale(1.015, 1.03);
+    transform: translateY(0.6px);
   }
 }
-@keyframes nod {
+@keyframes drive {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
   50% {
-    transform: translateY(1.5px) rotate(-1deg);
+    transform: rotate(2deg) translateY(1px);
   }
 }
-@keyframes blink {
+@keyframes stuck {
   0%,
-  92%,
   100% {
-    transform: scaleY(0);
-  }
-  95% {
-    transform: scaleY(1);
-  }
-}
-@keyframes look {
-  0%,
-  40%,
-  100% {
-    transform: translateX(0);
-  }
-  50%,
-  80% {
-    transform: translate(2px, -2px);
-  }
-}
-
-/* Mordisco: se inclina, levanta el brazo, abre la boca y mastica; saltan migas */
-.tio.bite .t-all {
-  animation: lean 1.5s var(--ease-out) both;
-}
-.tio.bite .t-arm-front {
-  animation: grab 1.5s var(--ease-out) both;
-}
-.tio.bite .t-mouth-o {
-  animation: chomp-o 1.5s steps(1) both;
-}
-.tio.bite .t-mouth-c {
-  animation: chomp-c 1.5s steps(1) both;
-}
-.tio.bite .t-cheeks {
-  animation: puff 1.5s ease-in-out both;
-}
-.tio.bite .t-crumbs {
-  animation: crumbs 1.5s ease-out both;
-}
-.tio.bite .t-brows {
-  animation: brows-up 1.5s ease-in-out both;
-}
-@keyframes lean {
-  0% {
-    transform: none;
-  }
-  25%,
-  60% {
-    transform: translateX(46px) rotate(11deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes grab {
-  0% {
     transform: none;
   }
   20%,
   60% {
-    transform: rotate(-78deg);
+    transform: translateX(-3px) rotate(-3deg);
   }
-  100% {
-    transform: none;
+  40%,
+  80% {
+    transform: translateX(3px) rotate(3deg);
   }
 }
-@keyframes chomp-o {
+@keyframes smoke {
   0% {
-    opacity: 0;
+    opacity: 0.9;
+    transform: scale(0.4) translateY(0);
   }
-  18% {
-    opacity: 1;
-  }
-  34% {
-    opacity: 0;
-  }
-  44% {
-    opacity: 1;
-  }
-  54% {
-    opacity: 0;
-  }
-  64% {
-    opacity: 1;
-  }
-  74%,
   100% {
     opacity: 0;
+    transform: scale(1.6) translateY(-14px);
   }
 }
-@keyframes chomp-c {
+
+/* Mini recorrido (Santiago → Paine) en el borde derecho */
+.route-mini {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  right: 10px;
+  width: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid #1d1c13;
+  z-index: 3;
+}
+.route-mini::before,
+.route-mini::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #1d1c13;
+}
+.route-mini::before {
+  top: -8px;
+  background: #fff;
+}
+.route-mini::after {
+  bottom: -8px;
+  background: #1f7a3f;
+}
+.rm-dot {
+  position: absolute;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 4px;
+  background: #f2c230;
+  border: 2px solid #1d1c13;
+  transition: top 1800ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+/* Próxima parada (abajo de la escena, como letrero de carretera) */
+.next-stop {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 50px);
+  margin: 0;
+  padding: 6px 10px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: #1f7a3f;
+  color: #fff;
+  box-shadow: 3px 3px 0 #1d1c13;
+  z-index: 3;
+}
+.next-stop.flash {
+  animation: stop-flash 1.4s var(--ease-out);
+}
+@keyframes stop-flash {
   0% {
-    opacity: 1;
+    transform: scale(0.7);
+    background: #f2c230;
+    color: #1d1c13;
   }
-  18% {
-    opacity: 0;
-  }
-  34% {
-    opacity: 1;
-  }
-  44% {
-    opacity: 0;
-  }
-  54% {
-    opacity: 1;
-  }
-  64% {
-    opacity: 0;
-  }
-  74%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes puff {
-  30%,
-  70% {
-    transform: scale(1.25);
-  }
-}
-@keyframes crumbs {
-  0%,
   30% {
-    opacity: 0;
-    transform: none;
-  }
-  40% {
-    opacity: 1;
+    transform: scale(1.12);
+    background: #f2c230;
+    color: #1d1c13;
   }
   100% {
-    opacity: 0;
-    transform: translate(26px, 46px);
-  }
-}
-@keyframes brows-up {
-  30%,
-  70% {
-    transform: translateY(-4px);
-  }
-}
-
-/* Se acabó el tiempo: cabeza gacha, hombros abajo, gotita de sudor */
-.tio.sad .t-head {
-  animation: sad-head 900ms var(--ease-out) both;
-}
-.tio.sad .t-body {
-  animation: slump 900ms var(--ease-out) both;
-}
-.tio.sad .t-sweat {
-  animation: sweat 1.6s ease-in infinite;
-}
-.tio.sad .t-brows {
-  transform: rotate(6deg);
-  transform-origin: center;
-}
-@keyframes sad-head {
-  to {
-    transform: rotate(10deg) translateY(6px);
-  }
-}
-@keyframes slump {
-  to {
-    transform: scale(1.02, 0.97);
-  }
-}
-@keyframes sweat {
-  0% {
-    opacity: 0;
     transform: none;
   }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(18px);
-  }
 }
 
-/* Final: celebra con los brazos arriba */
-.tio.party .t-all {
-  animation: hop 700ms ease-in-out infinite;
-}
-.tio.party .t-arm-front {
-  transform: rotate(-150deg);
-}
-.tio.party .t-arm-back {
-  transform: rotate(140deg);
-}
-.tio.party .t-mouth-o {
-  opacity: 1;
-}
-.tio.party .t-mouth-c {
-  opacity: 0;
-}
-@keyframes hop {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Movimiento reducido: sin animaciones del personaje */
 @media (prefers-reduced-motion: reduce) {
-  .tio *,
-  .clouds .condor {
+  .bus .bus-svg,
+  .bus .b-smoke circle,
+  .next-stop.flash {
     animation: none !important;
   }
 }
@@ -815,14 +541,27 @@ body[data-game='completo'] .brand-dot {
   font-size: var(--fs-4);
 }
 
-/* Al terminar, la escena queda arriba como portada del resultado */
+/* Al terminar, el mapa queda arriba (con la micro donde se bajó) y debajo el boleto */
 body.is-done .play {
   height: auto;
   min-height: 0;
 }
 body.is-done .scene {
-  height: 62svh;
+  height: 56svh;
   flex: none;
+}
+.boleto-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 var(--s-1);
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-4);
+}
+.boleto-route .arrow {
+  color: var(--tomato-ink-fixed);
 }
 
 @media (max-width: 380px) {

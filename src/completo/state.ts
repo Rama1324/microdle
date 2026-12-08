@@ -9,12 +9,13 @@ import type { Played } from './game';
 export const completoStore = createStore('completo');
 
 /**
- * Buckets por alto final: <200, 200–299, 300–399, 400–499, 500+ m.
- * "Ganar" = llegar a la cordillera (500 m); la racha cuenta días jugados.
+ * Buckets por km recorridos: <500, 500–999, 1.000–1.499, 1.500–1.947, Torres del Paine.
+ * "Ganar" = llegar a Torres del Paine; la racha cuenta días jugados.
+ * (Los datos guardados de cuando el juego era "Completo XL" siguen siendo válidos.)
  */
 export const COMPLETO_STATS: StatsConfig = { store: completoStore, buckets: 5, streak: 'play' };
-export const bucketFor = (m: number) => (m < 200 ? 0 : m < 300 ? 1 : m < 400 ? 2 : m < 500 ? 3 : 4);
-export const BUCKET_LABELS = ['<200', '200+', '300+', '400+', '500+'];
+export const bucketFor = (km: number) => (km < 500 ? 0 : km < 1000 ? 1 : km < 1500 ? 2 : km < 1948 ? 3 : 4);
+export const BUCKET_LABELS = ['<500', '500+', '1.000+', '1.500+', 'Paine'];
 
 export interface CompletoDaily {
   day: number;

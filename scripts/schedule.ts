@@ -126,8 +126,8 @@ function scheduleAnden() {
 
 /** Completo XL: 7 preguntas por día (una por grupo). */
 function scheduleCompleto() {
-  const dataPath = resolve('public/completo-xl/preguntas.json');
-  const outPath = resolve('public/completo-xl/schedule.json');
+  const dataPath = resolve('public/paine/preguntas.json');
+  const outPath = resolve('public/paine/schedule.json');
   const data = readJSON<{ preguntas: Question[] }>(dataPath);
   if (!data) throw new Error(`No existe ${dataPath}. Corre "npm run completo" primero.`);
   const prev = readJSON<ScheduleFile>(outPath);

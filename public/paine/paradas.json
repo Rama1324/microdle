@@ -1,0 +1,103 @@
+{
+ "fuente": "Wikidata (latitud); km = distancia al sur de Santiago (1° ≈ 111 km)",
+ "paradas": [
+  {
+   "nombre": "Santiago",
+   "zona": "centro",
+   "lat": -33.437,
+   "km": 0,
+   "wikidata": "Q2887"
+  },
+  {
+   "nombre": "Rancagua",
+   "zona": "centro",
+   "lat": -34.165,
+   "km": 81,
+   "wikidata": "Q4582"
+  },
+  {
+   "nombre": "Talca",
+   "zona": "centro",
+   "lat": -35.433,
+   "km": 222,
+   "wikidata": "Q721653"
+  },
+  {
+   "nombre": "Chillán",
+   "zona": "centro",
+   "lat": -36.607,
+   "km": 352,
+   "wikidata": "Q3774"
+  },
+  {
+   "nombre": "Los Ángeles",
+   "zona": "sur",
+   "lat": -37.471,
+   "km": 448,
+   "wikidata": "Q16910"
+  },
+  {
+   "nombre": "Temuco",
+   "zona": "sur",
+   "lat": -38.74,
+   "km": 589,
+   "wikidata": "Q82128"
+  },
+  {
+   "nombre": "Valdivia",
+   "zona": "sur",
+   "lat": -39.75,
+   "km": 701,
+   "wikidata": "Q721733"
+  },
+  {
+   "nombre": "Osorno",
+   "zona": "lagos",
+   "lat": -40.583,
+   "km": 793,
+   "wikidata": "Q721503"
+  },
+  {
+   "nombre": "Puerto Montt",
+   "zona": "lagos",
+   "lat": -41.472,
+   "km": 892,
+   "wikidata": "Q36214"
+  },
+  {
+   "nombre": "Castro",
+   "zona": "chiloe",
+   "lat": -42.482,
+   "km": 1004,
+   "wikidata": "Q23660569"
+  },
+  {
+   "nombre": "Chaitén",
+   "zona": "austral",
+   "lat": -42.919,
+   "km": 1052,
+   "wikidata": "Q3759"
+  },
+  {
+   "nombre": "Coyhaique",
+   "zona": "austral",
+   "lat": -45.571,
+   "km": 1347,
+   "wikidata": "Q3810"
+  },
+  {
+   "nombre": "Cochrane",
+   "zona": "austral",
+   "lat": -47.254,
+   "km": 1534,
+   "wikidata": "Q3800"
+  },
+  {
+   "nombre": "Torres del Paine",
+   "zona": "patagonia",
+   "lat": -50.983,
+   "km": 1948,
+   "wikidata": "Q901646"
+  }
+ ]
+}

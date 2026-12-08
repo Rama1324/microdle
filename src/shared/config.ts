@@ -9,7 +9,7 @@ export const HUB = {
   /** Dominio público sin protocolo ni barra final (se usa en metatags y textos para compartir) */
   domain: 'laonce.cl',
   /** Descripción corta para la home y metatags */
-  description: 'Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y arma tu Completo XL.',
+  description: 'Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y lleva la micro hasta Torres del Paine.',
 } as const;
 
 export const SITE_URL = `https://${HUB.domain}`;
@@ -49,14 +49,16 @@ export const GAMES = {
     accent: '#D9534A',
     epoch: '2026-12-07',
   },
+  /** Id interno "completo" (así se llamaba antes: se conserva para no perder datos guardados) */
   completo: {
     id: 'completo',
-    path: '/completo-xl',
-    title: 'Completo XL',
-    tagline: 'Mientras más rara tu respuesta, más crece tu completo',
+    path: '/paine',
+    title: 'Rumbo al Paine',
+    tagline: 'Mientras más rara tu respuesta, más al sur llega la micro',
     accent: '#E5483B',
     epoch: '2026-12-07',
   },
+
 } as const;
 
 export type GameId = keyof typeof GAMES;

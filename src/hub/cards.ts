@@ -10,7 +10,7 @@ import { DAILY_ROUNDS } from '../caro/types';
 import { loadCachaiDaily } from '../cachai/state';
 import { loadAndenDaily } from '../anden/state';
 import { loadCompletoDaily } from '../completo/state';
-import { totalM } from '../completo/game';
+import { fmtKm, totalKm } from '../completo/game';
 
 // ---------- tarjetas ----------
 /** Estado del día; si algo falla al leer, la tarjeta igual se muestra (sin estado). */
@@ -116,12 +116,12 @@ function completoCard(): string {
   const n = puzzleNumber(day);
   const d = safe(() => loadCompletoDaily(day), null);
   let status = `#${n} · por jugar`;
-  if (d?.status === 'done') status = `✓ #${n} · ${totalM(d.played)} m`;
-  else if (d?.played.length) status = `#${n} · pedido ${d.played.length + 1} de 7`;
+  if (d?.status === 'done') status = `✓ #${n} · ${fmtKm(totalKm(d.played))} km`;
+  else if (d?.played.length) status = `#${n} · en viaje: ${fmtKm(totalKm(d.played))} km`;
   return `
     <li class="card card-completo">
       <a class="card-link" href="${g.path}/">
-        <span class="mini-tray" aria-hidden="true">${miniCompleto()}</span>
+        <span class="mini-map" aria-hidden="true">${miniRuta()}</span>
         <span class="card-body">
           <span class="card-title">${g.title}</span>
           <span class="card-tag">${g.tagline}</span>
@@ -131,18 +131,17 @@ function completoCard(): string {
     </li>`;
 }
 
-/** Miniatura: completo italiano tan largo que una punta se sale de la bandeja. */
-function miniCompleto(): string {
-  return `<svg viewBox="0 0 140 90" width="140" height="90" overflow="visible">
-    <ellipse cx="58" cy="46" rx="54" ry="34" fill="#c9ced2" stroke="#17191b" stroke-width="2.5"/>
-    <ellipse cx="58" cy="46" rx="44" ry="25" fill="#f3e7c8"/>
-    <g transform="rotate(-14 70 46)">
-      <rect x="2" y="34" width="150" height="24" rx="12" fill="#d9a35b" stroke="#17191b" stroke-width="2.5"/>
-      <rect x="6" y="38" width="142" height="9" rx="4.5" fill="#b4472f"/>
-      ${Array.from({ length: 9 }, (_, i) => `<rect x="${10 + i * 15}" y="${36 + (i % 2) * 3}" width="6" height="6" rx="1" fill="#e5483b"/>`).join('')}
-      ${Array.from({ length: 8 }, (_, i) => `<rect x="${17 + i * 15}" y="${40 - (i % 2) * 2}" width="8" height="6" rx="2" fill="#7aa83f"/>`).join('')}
-      <path d="M8 44 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#fffaf0" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
+/** Miniatura: franja de Chile con la ruta, la micro a medio camino y las Torres abajo. */
+function miniRuta(): string {
+  return `<svg viewBox="0 0 80 120" width="80" height="120" preserveAspectRatio="xMidYMid slice">
+    <rect width="80" height="120" fill="#2d6c9c"/>
+    <path d="M22 0 Q16 30 24 60 Q30 90 30 120 L80 120 L80 0 Z" fill="#8fbf6a"/>
+    <path d="M30 120 Q32 100 34 92 L80 92 L80 120 Z" fill="#cbbf8f"/>
+    <path d="M62 10 l8 -10 l8 10 z M60 40 l9 -12 l9 12 z M62 70 l8 -11 l8 11 z" fill="#8c86ad"/>
+    <path d="M46 0 Q38 30 46 60 Q54 90 46 106" fill="none" stroke="#3b3b3f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M46 0 Q38 30 46 60 Q54 90 46 106" fill="none" stroke="#f2c230" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <g transform="translate(37 34)"><rect width="14" height="26" rx="3" fill="#f2c230" stroke="#2a211b" stroke-width="1.5"/><rect x="2" y="20" width="10" height="4" rx="1" fill="#3d5a73"/></g>
+    <path d="M34 120 L37 100 L40 120 Z M41 120 L44 96 L47 120 Z M48 120 L51 102 L54 120 Z" fill="#d8c8b0" stroke="#6f5f4c" stroke-width="1"/>
   </svg>`;
 }
 

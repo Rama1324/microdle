@@ -1,7 +1,7 @@
 {
   "name": "La Once",
   "short_name": "La Once",
-  "description": "Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y arma tu Completo XL.",
+  "description": "Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y lleva la micro hasta Torres del Paine.",
   "lang": "es-CL",
   "start_url": "/",
   "scope": "/",
@@ -54,9 +54,9 @@
       "description": "¿En qué estación de Metro estás?"
     },
     {
-      "name": "Completo XL",
-      "url": "/completo-xl/",
-      "description": "Mientras más rara tu respuesta, más crece tu completo"
+      "name": "Rumbo al Paine",
+      "url": "/paine/",
+      "description": "Mientras más rara tu respuesta, más al sur llega la micro"
     }
   ]
 }

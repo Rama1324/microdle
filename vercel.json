@@ -5,31 +5,66 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "microdle.cl" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "microdle.cl"
+        }
+      ],
       "destination": "https://laonce.cl/micro/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.microdle.cl" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.microdle.cl"
+        }
+      ],
       "destination": "https://laonce.cl/micro/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.laonce.cl" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.laonce.cl"
+        }
+      ],
       "destination": "https://laonce.cl/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/completo-xl/:path*",
+      "destination": "/paine/",
+      "permanent": true
+    },
+    {
+      "source": "/completo-xl",
+      "destination": "/paine/",
       "permanent": true
     }
   ],
   "headers": [
     {
       "source": "/(.*)\\.json",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

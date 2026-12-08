@@ -3,25 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <title>Completo XL — mientras más rara tu respuesta, más crece · %SITE_NAME%</title>
-    <meta name="description" content="Siete preguntas sobre Chile, 25 segundos cada una. Mientras menos común tu respuesta, más crece tu completo. ¿Llega a la cordillera?" />
+    <title>Rumbo al Paine — mientras más rara tu respuesta, más al sur llega la micro · %SITE_NAME%</title>
+    <meta name="description" content="Siete preguntas sobre Chile, 25 segundos cada una. Mientras menos común tu respuesta, más kilómetros avanza la micro. ¿Llegas de Santiago a Torres del Paine?" />
     <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
-    <link rel="canonical" href="%SITE_URL%/completo-xl/" />
+    <link rel="canonical" href="%SITE_URL%/paine/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
     <meta property="og:site_name" content="%SITE_NAME%" />
-    <meta property="og:title" content="Completo XL" />
-    <meta property="og:description" content="Mientras más rara tu respuesta, más crece tu completo. ¿Llega a la cordillera?" />
-    <meta property="og:url" content="%SITE_URL%/completo-xl/" />
-    <meta property="og:image" content="%SITE_URL%/completo-xl/og.png" />
+    <meta property="og:title" content="Rumbo al Paine" />
+    <meta property="og:description" content="Mientras más rara tu respuesta, más al sur llega la micro. ¿Llegas a Torres del Paine?" />
+    <meta property="og:url" content="%SITE_URL%/paine/" />
+    <meta property="og:image" content="%SITE_URL%/paine/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Completo XL" />
-    <meta name="twitter:description" content="Mientras más rara tu respuesta, más crece tu completo." />
-    <meta name="twitter:image" content="%SITE_URL%/completo-xl/og.png" />
+    <meta name="twitter:title" content="Rumbo al Paine" />
+    <meta name="twitter:description" content="Mientras más rara tu respuesta, más al sur llega la micro." />
+    <meta name="twitter:image" content="%SITE_URL%/paine/og.png" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -40,7 +40,7 @@
         <a class="icon-btn" href="/" id="btn-home" aria-label="Volver a %SITE_NAME%" title="Todos los juegos"></a>
         <button type="button" class="icon-btn" id="btn-help" aria-label="Cómo jugar" title="Cómo jugar"></button>
       </div>
-      <h1 class="brand"><span class="brand-dot" aria-hidden="true"></span>Completo XL</h1>
+      <h1 class="brand"><span class="brand-dot" aria-hidden="true"></span>Rumbo al Paine</h1>
       <div class="top-side right">
         <button type="button" class="icon-btn" id="btn-stats" aria-label="Estadísticas" title="Estadísticas"></button>
         <button type="button" class="icon-btn" id="btn-settings" aria-label="Ajustes" title="Ajustes"></button>
@@ -51,30 +51,21 @@
       <a class="back" href="/">← Todos los juegos</a>
       <span class="chips">
         <span class="chip chip-order num" id="order-n">Pedido 1/7</span>
-        <span class="chip chip-height num" id="height" aria-live="polite">0 m</span>
+        <span class="chip chip-height num" id="height" aria-live="polite">0 km</span>
       </span>
     </nav>
 
-    <div id="new-day" class="new-day" role="status" hidden>Ya hay pedidos nuevos — <a href="?hoy">jugar</a></div>
+    <div id="new-day" class="new-day" role="status" hidden>Ya hay un viaje nuevo — <a href="?hoy">jugar</a></div>
 
     <main class="play" id="game">
-      <!-- Escena: Santiago al atardecer; la "cámara" se aleja a medida que el completo crece -->
-      <section class="scene" id="scene" aria-label="Tu completo y el tío de la fuente de soda">
-        <div class="sky" aria-hidden="true"></div>
+      <!-- Escena: mapa de Chile que se desplaza hacia el sur siguiendo a la micro -->
+      <section class="scene" id="scene" aria-label="El recorrido de la micro hacia Torres del Paine">
         <div class="world" id="world" aria-hidden="true">
-          <div class="layer andes" id="andes"></div>
-          <div class="layer cerro" id="cerro"></div>
-          <div class="layer city" id="city"></div>
-          <div class="layer clouds" id="clouds"></div>
-          <div class="goal-line" id="goal-line"><span>Meta: la cordillera · 500 m</span></div>
-          <div class="counter-top"></div>
-          <div class="ruler-v" id="ruler-v"></div>
-          <div class="completo-v" id="completo">
-            <span class="pan"></span><span class="vienesa"></span><span class="palta"></span><span class="tomate"></span><span class="mayo"></span>
-          </div>
-          <div class="plato"></div>
-          <div class="tio idle" id="tio"></div>
+          <div class="map" id="map"></div>
+          <div class="bus" id="bus"></div>
         </div>
+        <div class="route-mini" id="route-mini" aria-hidden="true"><span class="rm-dot" id="rm-dot"></span></div>
+        <p class="next-stop label" id="next-stop"></p>
         <p class="bubble" id="bubble" role="status" hidden></p>
       </section>
 
@@ -91,8 +82,8 @@
           <button type="submit" class="btn btn-tomato" id="btn-answer">Responder</button>
         </form>
         <p class="msg" id="msg" role="status"></p>
-        <button type="button" class="btn btn-tomato btn-block" id="btn-start" hidden>Empezar pedido</button>
-        <button type="button" class="btn btn-tomato btn-block" id="btn-next" hidden>Siguiente pedido →</button>
+        <button type="button" class="btn btn-tomato btn-block" id="btn-start" hidden>Partir viaje</button>
+        <button type="button" class="btn btn-tomato btn-block" id="btn-next" hidden>Siguiente pregunta →</button>
       </section>
     </main>
 
@@ -104,7 +95,7 @@
 
     <footer class="foot">
       <p><a href="/">← Todos los juegos en %SITE_NAME%</a></p>
-      <p>Respuestas válidas: Wikidata. Qué tan común es cada una: visitas de su artículo en es.wikipedia en los últimos 60 días.</p>
+      <p>Respuestas válidas: Wikidata. Qué tan común es cada una: visitas de su artículo en es.wikipedia en los últimos 60 días. Las paradas están a la altura de su latitud real (1° ≈ 111 km al sur).</p>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -114,18 +105,18 @@
       <div class="dlg">
         <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
         <h2 id="help-title">Cómo jugar</h2>
-        <p>Cada día hay <strong>7 pedidos</strong>: preguntas abiertas sobre Chile. Tienes <strong>25 segundos</strong> para cada una. Si tu respuesta no vale, puedes corregirla mientras corre el tiempo.</p>
-        <p>Mientras <strong>menos común</strong> sea tu respuesta, <strong>más crece el completo</strong>:</p>
+        <p>Una micro sale de <strong>Santiago</strong> rumbo a <strong>Torres del Paine</strong> (1.948 km al sur). Cada día hay <strong>7 preguntas</strong> abiertas sobre Chile, con <strong>25 segundos</strong> cada una. Si tu respuesta no vale, puedes corregirla mientras corre el tiempo.</p>
+        <p>Mientras <strong>menos común</strong> sea tu respuesta, <strong>más avanza la micro</strong>:</p>
         <ul class="tiers">
-          <li><span class="tier t0">Muy común</span> +10 m</li>
-          <li><span class="tier t1">Común</span> +25 m</li>
-          <li><span class="tier t2">Poco común</span> +50 m</li>
-          <li><span class="tier t3">Rarísima</span> +80 m</li>
-          <li><span class="tier t4">Nadie más la dice</span> +100 m</li>
+          <li><span class="tier t0">Muy común</span> +100 km</li>
+          <li><span class="tier t1">Común</span> +180 km</li>
+          <li><span class="tier t2">Poco común</span> +260 km</li>
+          <li><span class="tier t3">Rarísima</span> +340 km</li>
+          <li><span class="tier t4">Nadie más la dice</span> +420 km</li>
         </ul>
-        <p>¿Mandas lo primero que se te ocurre o te arriesgas a pensar otra? La meta: que el completo llegue a <strong>la cordillera (500 m)</strong>.</p>
+        <p>¿Mandas lo primero que se te ocurre o te arriesgas a pensar otra? Si se acaba el tiempo, la micro no avanza.</p>
         <p class="muted small">Qué tan común es cada respuesta sale de cuántas visitas tuvo su artículo en Wikipedia en español los últimos 60 días. "Nadie más la dice" es la menos visitada de cada pregunta.</p>
-        <button type="button" class="btn btn-tomato btn-block" data-close>A la barra</button>
+        <button type="button" class="btn btn-tomato btn-block" data-close>¡Vámonos!</button>
       </div>
     </dialog>
 

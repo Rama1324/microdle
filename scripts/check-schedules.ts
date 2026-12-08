@@ -111,8 +111,8 @@ checkAnden();
 checkCompleto();
 
 function checkCompleto() {
-  const sPath = 'public/completo-xl/schedule.json';
-  const dPath = 'public/completo-xl/preguntas.json';
+  const sPath = 'public/paine/schedule.json';
+  const dPath = 'public/paine/preguntas.json';
   if (!existsSync(sPath)) return fail(`Falta ${sPath}. Corre "npm run completo".`);
   const s: ScheduleFile = JSON.parse(readFileSync(sPath, 'utf8'));
   const data: { preguntas: Question[] } = JSON.parse(readFileSync(dPath, 'utf8'));

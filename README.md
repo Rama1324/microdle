@@ -8,7 +8,7 @@ Juegos diarios chilenos en **[laonce.cl](https://laonce.cl)**. Sitio 100 % está
 | **¿Qué sale más caro?**: higher/lower con precios reales de Chile | `/caro/` | Publicado |
 | **Cachai**: la palabra chilena del día, en 6 intentos | `/cachai/` | Publicado |
 | **Andén**: adivina la estación de Metro por una foto que se va alejando | `/anden/` | Publicado |
-| **Completo XL**: 7 preguntas abiertas; mientras más rara la respuesta, más crece el completo | `/completo-xl/` | Publicado |
+| **Rumbo al Paine**: 7 preguntas abiertas; mientras más rara la respuesta, más al sur llega la micro (de Santiago a Torres del Paine) | `/paine/` | Publicado |
 
 `microdle.cl` redirige a `laonce.cl/micro/` (ver `vercel.json`).
 
@@ -134,13 +134,18 @@ Para validar los intentos se usa el diccionario [an-array-of-spanish-words](http
 - `prebuild` falla si un día congelado apunta a una estación que ya no tiene foto.
 - **Letreros tapados:** las fotos no muestran el nombre de la estación. `scripts/censor-anden.ts` lo busca con OCR (`--detect`), genera hojas de revisión con grilla (`--sheets`) y aplica los recuadros guardados en `data/anden-censura.json` (automáticos + manuales, en % de la foto). Después de bajar fotos nuevas con `npm run anden`, corre `npx tsx scripts/censor-anden.ts --detect`, revisa las hojas, agrega recuadros a mano y aplica con `npx tsx scripts/censor-anden.ts`.
 
-## Completo XL: preguntas y rareza
+## Rumbo al Paine: preguntas, rareza y recorrido
 
-`npm run completo` arma `public/completo-xl/preguntas.json` y extiende el schedule:
+(El código vive en `src/completo/` y los datos guardados usan el prefijo `completo:` porque el juego antes se llamaba Completo XL; `/completo-xl` redirige a `/paine`.)
+
+`npm run completo` arma `public/paine/preguntas.json` y extiende el schedule:
 
 - **Respuestas válidas:** Wikidata. Cada pregunta (`DEFS` en `scripts/build-completo.ts`) es una consulta: estaciones de cada línea de Metro, comunas de la RM, regiones, capitales regionales, presidentes, volcanes, parques nacionales, comidas, clubes y universidades. Se aceptan los nombres alternativos de Wikidata, el nombre sin prefijo ("Osorno" por "Volcán Osorno") y errores de tipeo chicos.
 - **Qué tan común es una respuesta:** el sitio no tiene servidor ni datos de otros jugadores, así que se usan las visitas de su artículo en es.wikipedia en los últimos 60 días. Dentro de cada pregunta, el 10% más visitado es "muy común" (+4 cm), el siguiente 20% "común" (+8), el siguiente 30% "poco común" (+12) y el resto "rarísima" (+16). Las visitas quedan en `data/completo-visitas.json`.
 - Cada día tiene 7 preguntas, como máximo una por grupo (nunca dos líneas de Metro el mismo día). 25 segundos por pregunta; el reloj sigue corriendo aunque se recargue la página.
+
+- **Recorrido:** `npx tsx scripts/build-paine.ts` arma `public/paine/paradas.json` con las paradas (Santiago, Rancagua, Talca, … Cochrane, Torres del Paine) y su latitud desde Wikidata. El km de cada parada es la distancia al sur de Santiago medida en latitud (1° ≈ 111 km), no el kilometraje por carretera. Torres del Paine (1.948 km) es la meta.
+- Tramos de rareza: muy común +100 km, común +180, poco común +260, rarísima +340, la menos vista de la pregunta +420.
 
 Para agregar una pregunta, suma un objeto a `DEFS` con su consulta SPARQL y corre `npm run completo`.
 
