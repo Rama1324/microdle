@@ -13,7 +13,7 @@ export const WORLD_W = 600;
 export const X0 = -440;
 export const FULL_W = WORLD_W - 2 * X0;
 const XR = WORLD_W - X0; // borde derecho del dibujo
-export const TOP = 170; // espacio arriba de Santiago
+export const TOP = 420; // mapa arriba de Santiago (para que la micro parta bajo la tarjeta de la pregunta)
 export const PX_PER_KM = 2;
 export const BOTTOM = 460; // las Torres del Paine, abajo de todo
 export const yFor = (km: number) => TOP + km * PX_PER_KM;

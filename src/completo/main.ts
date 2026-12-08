@@ -74,7 +74,8 @@ function place(km: number, animate: boolean) {
   const s = Math.min(1.6, scene.clientWidth / WORLD_W);
   const y = yFor(km);
   // La micro va bajo la tarjeta de la pregunta; al terminar, arriba del boleto
-  const anchor = daily.status === 'done' ? 0.3 : 0.64;
+  const wide = scene.clientWidth >= 800; // en pantallas anchas la pregunta va al costado
+  const anchor = daily.status === 'done' ? 0.3 : wide ? 0.45 : 0.64;
   const camY = Math.max(0, y * s - scene.clientHeight * anchor);
   for (const el of [world, bus]) el.classList.toggle('no-anim', !animate || reducedMotion());
   world.style.transform = `translate(-50%, ${-camY}px) scale(${s})`;
