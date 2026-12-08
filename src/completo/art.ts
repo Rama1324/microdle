@@ -9,6 +9,10 @@
 import type { Parada } from './game';
 
 export const WORLD_W = 600;
+/** El mapa se dibuja más ancho que la franja jugable: océano a la izquierda y cordillera a la derecha llenan los costados. */
+export const X0 = -440;
+export const FULL_W = WORLD_W - 2 * X0;
+const XR = WORLD_W - X0; // borde derecho del dibujo
 export const TOP = 170; // espacio arriba de Santiago
 export const PX_PER_KM = 2;
 export const BOTTOM = 460; // las Torres del Paine, abajo de todo
@@ -85,19 +89,19 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
   defs.push(`<symbol id="t-shrub" viewBox="-6 -6 12 12" overflow="visible"><ellipse cx="1.5" cy="2" rx="5" ry="3.5" fill="#000" opacity=".18"/><circle r="4.2" fill="currentColor"/><circle r="4.2" fill="url(#canopy)"/></symbol>`);
 
   // ---------- océano con oleaje ----------
-  out.push(`<rect width="${WORLD_W}" height="${H}" fill="url(#sea)"/>`);
-  out.push(`<rect width="${WORLD_W}" height="${H}" filter="url(#seaGrain)"/>`);
+  out.push(`<rect x="${X0}" width="${FULL_W}" height="${H}" fill="url(#sea)"/>`);
+  out.push(`<rect x="${X0}" width="${FULL_W}" height="${H}" filter="url(#seaGrain)"/>`);
 
   // ---------- tierra ----------
   const coastPts: string[] = [];
   for (let y = 0; y <= H; y += 12) coastPts.push(`${coastX(y, H).toFixed(1)},${y}`);
-  const landD = `M${coastPts.join(' L')} L${WORLD_W},${H} L${WORLD_W},0 Z`;
+  const landD = `M${coastPts.join(' L')} L${XR},${H} L${XR},0 Z`;
   defs.push(`<clipPath id="landClip"><path d="${landD}"/></clipPath>`);
   // agua baja y espuma junto a la costa
   out.push(`<path d="M${coastPts.join(' L')}" fill="none" stroke="#7fc0dc" stroke-width="26" stroke-opacity=".45"/>`);
   out.push(`<path d="M${coastPts.join(' L')}" fill="none" stroke="#ffffff" stroke-width="9" stroke-opacity=".55" stroke-dasharray="6 9"/>`);
   out.push(`<path d="${landD}" fill="url(#land)"/>`);
-  out.push(`<rect width="${WORLD_W}" height="${H}" filter="url(#grain)" clip-path="url(#landClip)"/>`);
+  out.push(`<rect x="${X0}" width="${FULL_W}" height="${H}" filter="url(#grain)" clip-path="url(#landClip)"/>`);
   out.push(`<path d="M${coastPts.join(' L')}" fill="none" stroke="#efe3bd" stroke-width="4"/>`);
 
   // Chiloé: isla al oeste, entre Puerto Montt y Chaitén
@@ -173,7 +177,7 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
   }
   // matorrales de la estepa patagónica
   for (let y = yFor(paradas.find((p) => p.zona === 'patagonia')?.km ?? endY) - 200; y < H - 80; y += 7) {
-    const x = coastX(y, H) + 10 + r() * (WORLD_W - coastX(y, H) - 20);
+    const x = coastX(y, H) + 10 + r() * (XR - coastX(y, H) - 20);
     trees.push(`<use href="#t-shrub" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="10" height="10" color="${r() < 0.5 ? '#a59a5c' : '#8f8a4f'}"/>`);
   }
   trees.sort((a, b) => Number(a.match(/y="([\d.]+)"/)![1]) - Number(b.match(/y="([\d.]+)"/)![1]));
@@ -195,14 +199,17 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
   }
 
   // ---------- cordillera de los Andes con luz y sombra ----------
-  out.push(`<path d="M${Array.from({ length: Math.ceil(H / 12) + 1 }, (_, i) => `${(andesX(i * 12) - 20).toFixed(1)},${i * 12}`).join(' L')} L${WORLD_W},${H} L${WORLD_W},0 Z" fill="#7d7a8f" opacity=".55"/>`);
+  out.push(`<path d="M${Array.from({ length: Math.ceil(H / 12) + 1 }, (_, i) => `${(andesX(i * 12) - 20).toFixed(1)},${i * 12}`).join(' L')} L${XR},${H} L${XR},0 Z" fill="#7d7a8f" opacity=".55"/>`);
   const peaks: string[] = [];
   for (let y = 20; y < H - 60; y += 30) {
-    for (const off of [0, 44, 88]) {
-      const x = andesX(y) + off - 10 + (r() - 0.5) * 20;
-      if (x > WORLD_W + 20) continue;
-      const h = 40 + r() * 36 - off * 0.1;
-      const w = 34 + r() * 16;
+    // primera línea de cerros junto al valle, y detrás la cordillera alta hasta el borde
+    const offs = [0, 44, 88, ...(Math.round(y / 30) % 2 ? [150, 250, 350, 450, 550] : [200, 300, 400, 500])];
+    for (const off of offs) {
+      const x = andesX(y) + off - 10 + (r() - 0.5) * 24;
+      if (x > XR + 60) continue;
+      const big = off >= 150;
+      const h = (big ? 70 : 40) + r() * (big ? 50 : 36);
+      const w = (big ? 56 : 34) + r() * (big ? 24 : 16);
       const top = y - h / 2;
       peaks.push(
         `<path d="M${x - w} ${y + h / 2} L${x} ${top} L${x + w} ${y + h / 2} Z" fill="#6e6a86"/>` +
@@ -249,6 +256,117 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
     out.push(`<g transform="translate(${gx} ${py + gy})"><ellipse cx="2" cy="14" rx="14" ry="3" fill="#000" opacity=".2"/><g fill="#b07a45"><ellipse cx="0" cy="0" rx="14" ry="7"/><rect x="10" y="-18" width="5" height="18" rx="2"/><circle cx="14" cy="-20" r="5"/><rect x="-10" y="4" width="3" height="12"/><rect x="7" y="4" width="3" height="12"/></g><ellipse cx="-2" cy="2" rx="9" ry="4" fill="#f0dcc0"/></g>`);
   }
 
+  // ---------- cosas típicas chilenas a lo largo del viaje ----------
+  const at = (n: string) => {
+    const q = paradas.find((x) => x.nombre === n);
+    return q ? yFor(q.km) : null;
+  };
+  const flag = (x: number, y: number, k = 1) =>
+    `<g transform="translate(${x} ${y}) scale(${k})"><line x1="0" y1="0" x2="0" y2="-26" stroke="#6b6f74" stroke-width="2"/><g transform="translate(0 -26)"><rect width="18" height="12" fill="#d52b1e"/><rect width="18" height="6" fill="#fff"/><rect width="6" height="6" fill="#0039a6"/><path d="M3 1.4 l.7 1.7 h1.8 l-1.5 1 .6 1.7 -1.6 -1.1 -1.6 1.1 .6 -1.7 -1.5 -1 h1.8 z" fill="#fff"/></g></g>`;
+  const extra: string[] = [];
+  // Santiago: bandera grande y volantines
+  const sy = at('Santiago');
+  if (sy != null) {
+    extra.push(flag(roadX(sy) + 70, sy - 40, 1.6));
+    for (const [kx, ky, c] of [[200, sy - 120, '#e5483b'], [390, sy - 140, '#f2c230'], [250, sy - 90, '#0039a6']] as const) {
+      extra.push(`<g class="kite"><path d="M${kx} ${ky} q30 40 ${roadX(sy) - kx} ${sy - ky + 20}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/><path d="M${kx} ${ky - 14} l10 14 l-10 14 l-10 -14 z" fill="${c}" stroke="#1d1c13" stroke-width="1.2"/><path d="M${kx} ${ky - 14} v28 M${kx - 10} ${ky} h20" stroke="#1d1c13" stroke-width=".8"/><path d="M${kx} ${ky + 14} q4 8 -2 14" fill="none" stroke="#1d1c13" stroke-width="1"/></g>`);
+    }
+  }
+  // Rancagua: medialuna de rodeo
+  const ry0 = at('Rancagua');
+  if (ry0 != null) {
+    const x = roadX(ry0) - 95;
+    const y = ry0 + 40;
+    extra.push(`<g transform="translate(${x} ${y})"><ellipse cx="3" cy="4" rx="38" ry="30" fill="#000" opacity=".2"/><ellipse rx="38" ry="30" fill="#8a5a2b"/><ellipse rx="31" ry="23" fill="#d09a5c"/><path d="M-31 0 a31 23 0 0 1 20 -21" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><rect x="24" y="-6" width="16" height="12" fill="#a86d36"/><circle cx="-6" cy="4" r="3" fill="#4a2f1a"/><circle cx="4" cy="-2" r="3" fill="#2a1a10"/><circle cx="10" cy="8" r="2.6" fill="#f2f2f2"/></g>`);
+    extra.push(flag(x + 46, y - 18));
+  }
+  // Talca: ramada con banderitas
+  const ty0 = at('Talca');
+  if (ty0 != null) {
+    const x = roadX(ty0) + 70;
+    const y = ty0 + 70;
+    extra.push(`<g transform="translate(${x} ${y})"><rect x="3" y="4" width="64" height="38" fill="#000" opacity=".2"/><rect width="64" height="38" fill="#7d8f3a"/><g stroke="#56632a" stroke-width="2">${[6, 14, 22, 30].map((yy) => `<line x1="0" y1="${yy}" x2="64" y2="${yy}"/>`).join('')}</g><path d="M-6 -6 L70 -6" stroke="#6b6f74" stroke-width="1"/>${Array.from({ length: 10 }, (_, i) => `<path d="M${-4 + i * 7.6} -6 l3.8 7 l3.8 -7 z" fill="${['#d52b1e', '#fff', '#0039a6'][i % 3]}"/>`).join('')}</g>`);
+    extra.push(flag(x - 8, y + 10));
+  }
+  // Temuco: rukas mapuche
+  const tmy = at('Temuco');
+  if (tmy != null) {
+    for (const [dx, dy] of [[-110, 30], [-84, 52], [-124, 64]]) {
+      const x = roadX(tmy) + dx;
+      const y = tmy + dy;
+      extra.push(`<g transform="translate(${x} ${y})"><ellipse cx="3" cy="4" rx="15" ry="13" fill="#000" opacity=".22"/><circle r="14" fill="#b8975a"/>${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="0" x2="${(14 * Math.cos((i * Math.PI) / 6)).toFixed(1)}" y2="${(14 * Math.sin((i * Math.PI) / 6)).toFixed(1)}" stroke="#8e7240" stroke-width="1.5"/>`).join('')}<circle r="3" fill="#5c4728"/><path d="M-4 12 h8 v4 h-8 z" fill="#3b2c18"/></g>`);
+    }
+  }
+  // Puerto Montt: lanchas de Angelmó
+  const pmy = at('Puerto Montt');
+  if (pmy != null) {
+    for (let i = 0; i < 6; i++) {
+      const y = pmy + 10 + i * 16;
+      const x = coastX(y, H) - 26 - (i % 3) * 18;
+      extra.push(`<g transform="translate(${x} ${y}) rotate(${i % 2 ? 12 : -18})"><ellipse rx="11" ry="4.5" fill="${['#e5483b', '#2f6f9e', '#f2c230', '#2e8b57'][i % 4]}" stroke="#1d1c13" stroke-width="1"/><rect x="-3" y="-2.5" width="6" height="5" fill="#fff"/></g>`);
+    }
+  }
+  // Castro: palafitos de colores e iglesia de madera
+  const cy0 = at('Castro');
+  if (cy0 != null) {
+    const x0 = 118;
+    const y0 = cy0 + 10;
+    const cols = ['#e5483b', '#f2c230', '#2f8fbf', '#7aa83f', '#c46aa8', '#f08a3c'];
+    for (let i = 0; i < 6; i++) {
+      const x = x0 - 30 + i * 13;
+      extra.push(`<g stroke="#5b4630" stroke-width="1.2">${[2, 6, 10].map((sx) => `<line x1="${x + sx}" y1="${y0 + 12}" x2="${x + sx}" y2="${y0 + 20}"/>`).join('')}</g><rect x="${x}" y="${y0}" width="12" height="13" fill="${cols[i]}" stroke="#1d1c13" stroke-width="1"/><path d="M${x} ${y0} l6 -5 l6 5 z" fill="#5b5f66"/>`);
+    }
+    extra.push(`<g transform="translate(${x0 - 20} ${y0 - 46})"><rect x="3" y="3" width="22" height="36" fill="#000" opacity=".2"/><rect width="22" height="36" fill="#e9d36a" stroke="#1d1c13" stroke-width="1.2"/><rect x="0" y="0" width="22" height="36" fill="none" stroke="#8a5a2b" stroke-width="1" stroke-dasharray="2 3"/><rect x="6" y="36" width="10" height="12" fill="#c9a24c" stroke="#1d1c13" stroke-width="1.2"/><path d="M6 36 l5 -6 l5 6" fill="#7a5a3a"/><path d="M11 40 v6 M8 43 h6" stroke="#fff" stroke-width="1.4"/></g>`);
+    // ballena jorobada en el mar de Chiloé
+    extra.push(`<g transform="translate(20 ${cy0 - 40})"><ellipse cx="0" cy="0" rx="30" ry="9" fill="#33424f"/><path d="M28 0 l16 -9 l-4 9 l4 9 z" fill="#33424f"/><ellipse cx="-6" cy="3" rx="16" ry="4" fill="#5a6e7d"/><path d="M-22 -6 q-4 -14 -10 -18 M-22 -6 q2 -15 8 -18" fill="none" stroke="#e6f3fa" stroke-width="2.4" stroke-linecap="round"/></g>`);
+  }
+  // Coyhaique: huemul
+  const coy = at('Coyhaique');
+  if (coy != null) {
+    const x = roadX(coy) + 90;
+    const y = coy + 60;
+    extra.push(`<g transform="translate(${x} ${y})"><ellipse cx="2" cy="16" rx="14" ry="3" fill="#000" opacity=".22"/><g fill="#8a6a45"><ellipse rx="13" ry="6"/><rect x="9" y="-14" width="4" height="12" rx="2"/><ellipse cx="13" cy="-15" rx="5" ry="3.5"/><rect x="-9" y="4" width="2.6" height="11"/><rect x="6" y="4" width="2.6" height="11"/></g><path d="M12 -18 l-3 -8 m3 8 l3 -9 m-6 1 l-3 -3 m9 2 l3 -3" stroke="#5a4028" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="-13" rx="2" ry="1.4" fill="#2a1d12"/></g>`);
+  }
+  // Patagonia: estancia con ovejas
+  const coch = at('Cochrane');
+  if (coch != null) {
+    const y = coch + 220;
+    const x = roadX(y) + 80;
+    extra.push(`<g transform="translate(${x} ${y})"><rect x="3" y="3" width="34" height="22" fill="#000" opacity=".2"/><rect width="34" height="22" fill="#efe9dc" stroke="#1d1c13" stroke-width="1"/><path d="M-3 0 h40 l-6 -10 h-28 z" fill="#b5523b" stroke="#1d1c13" stroke-width="1"/></g>`);
+    for (let i = 0; i < 16; i++) {
+      const sx = x - 60 + r() * 120;
+      const sy = y + 34 + r() * 60;
+      extra.push(`<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><ellipse cx="1" cy="2" rx="5" ry="3" fill="#000" opacity=".18"/><ellipse rx="5" ry="3.6" fill="#fbfaf6"/><circle cx="5" cy="-1" r="1.8" fill="#2a2a2a"/></g>`);
+    }
+  }
+  // Banderas en cada pueblo
+  for (const q of paradas.slice(1, -1)) {
+    const y = yFor(q.km);
+    extra.push(flag(roadX(y) + (roadX(y) > 300 ? -40 : 40), y + 34, 0.9));
+  }
+  // Barcos y botes en el océano (también en los costados anchos)
+  for (let y = 300; y < H - 200; y += 220 + r() * 200) {
+    const x = X0 + 40 + r() * (coastX(y, H) - X0 - 120);
+    if (r() < 0.35) {
+      extra.push(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(r() * 30 - 15).toFixed(0)})"><path d="M-34 -9 h56 l12 9 l-12 9 h-56 z" fill="#b33a2e" stroke="#1d1c13" stroke-width="1.2"/>${[0, 1, 2, 3].map((i) => `<rect x="${-28 + i * 12}" y="-6" width="10" height="12" fill="${['#2f6f9e', '#f2c230', '#7aa83f', '#e5e5e5'][i]}"/>`).join('')}<rect x="14" y="-6" width="8" height="12" fill="#fff"/><path d="M-34 0 h-30" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></g>`);
+    } else {
+      extra.push(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(r() * 60 - 30).toFixed(0)})"><ellipse rx="9" ry="3.6" fill="#f2efe6" stroke="#1d1c13" stroke-width="1"/><path d="M-1 -1 l0 -10 l7 8 z" fill="#fff" stroke="#1d1c13" stroke-width=".8"/><path d="M-9 0 h-14" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>`);
+    }
+  }
+  // Camiones y autos en la pista contraria (van al norte)
+  const vcols = ['#e5483b', '#2f6f9e', '#f2f2f2', '#2e8b57', '#f2c230', '#6b6f74'];
+  for (let y = TOP + 160; y < endY - 40; y += 150 + r() * 180) {
+    const x = roadX(y) - 7;
+    const truck = r() < 0.4;
+    const c = vcols[Math.floor(r() * vcols.length)];
+    extra.push(
+      truck
+        ? `<g transform="translate(${x.toFixed(1)} ${y.toFixed(0)})"><rect x="-5" y="-24" width="10" height="34" rx="1.5" fill="#e6e1d6" stroke="#1d1c13" stroke-width="1"/><rect x="-5" y="-31" width="10" height="7" rx="2" fill="${c}" stroke="#1d1c13" stroke-width="1"/></g>`
+        : `<g transform="translate(${x.toFixed(1)} ${y.toFixed(0)})"><rect x="-4" y="-8" width="8" height="15" rx="3" fill="${c}" stroke="#1d1c13" stroke-width="1"/><rect x="-3" y="-6" width="6" height="3" rx="1" fill="#3b5a76"/></g>`,
+    );
+  }
+  out.push(extra.join(''));
+
   // ---------- letreros de cada parada (verdes, como los de carretera) ----------
   for (const p of paradas) {
     const y = yFor(p.km);
@@ -272,7 +390,7 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
     out.push(`<line x1="${WORLD_W - 14}" y1="${y}" x2="${WORLD_W}" y2="${y}" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`);
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORLD_W} ${H}" width="${WORLD_W}" height="${H}"><defs>${defs.join('')}</defs>${out.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X0} 0 ${FULL_W} ${H}" width="${FULL_W}" height="${H}"><defs>${defs.join('')}</defs>${out.join('')}</svg>`;
 }
 
 /** Nubes que pasan sobre el mapa (capa aparte, se mueven con CSS). */
@@ -280,15 +398,24 @@ export function cloudsSvg(goalKm: number): string {
   const H = worldH(goalKm);
   const r = rng(5);
   const c: string[] = [];
-  for (let y = 120; y < H; y += 260 + r() * 200) {
-    const x = r() * WORLD_W;
+  for (let y = 120; y < H; y += 150 + r() * 140) {
+    const x = X0 + r() * FULL_W;
     const s = 0.8 + r() * 0.9;
     c.push(`<g class="cloud" style="animation-delay:-${(r() * 40).toFixed(1)}s" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})">
       <g transform="translate(40 60)" fill="#000" opacity=".14" filter="url(#cblur)"><ellipse rx="54" ry="20"/><ellipse cx="-34" cy="8" rx="34" ry="15"/><ellipse cx="38" cy="6" rx="38" ry="16"/></g>
       <g fill="#fff" opacity=".86"><ellipse rx="54" ry="20"/><ellipse cx="-34" cy="8" rx="34" ry="15"/><ellipse cx="38" cy="6" rx="38" ry="16"/><ellipse cx="6" cy="-12" rx="30" ry="18"/></g>
     </g>`);
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORLD_W} ${H}" width="${WORLD_W}" height="${H}" overflow="visible"><defs><filter id="cblur"><feGaussianBlur stdDeviation="6"/></filter></defs>${c.join('')}</svg>`;
+  for (let y = 500; y < H - 300; y += 600 + r() * 400) {
+    const x = X0 + 200 + r() * (FULL_W - 400);
+    c.push(`<g class="condor" style="animation-delay:-${(r() * 20).toFixed(1)}s" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">
+      <path transform="translate(26 40)" d="M0 0 q-28 -16 -58 -4 q24 0 36 10 q-8 2 -12 6 q10 -2 20 2 l14 4 l14 -4 q10 -4 20 -2 q-4 -4 -12 -6 q12 -10 36 -10 q-30 -12 -58 4 z" fill="#000" opacity=".16" filter="url(#cblur)"/>
+      <path d="M0 0 q-28 -16 -58 -4 q24 0 36 10 q-8 2 -12 6 q10 -2 20 2 l14 4 l14 -4 q10 -4 20 -2 q-4 -4 -12 -6 q12 -10 36 -10 q-30 -12 -58 4 z" fill="#22232a"/>
+      <path d="M-4 2 h8 v5 h-8 z" fill="#f4f1ea"/>
+      <path d="M-50 -6 q8 2 14 8 M50 -6 q-8 2 -14 8" stroke="#f4f1ea" stroke-width="2" fill="none" opacity=".8"/>
+    </g>`);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X0} 0 ${FULL_W} ${H}" width="${FULL_W}" height="${H}" overflow="visible"><defs><filter id="cblur"><feGaussianBlur stdDeviation="6"/></filter></defs>${c.join('')}</svg>`;
 }
 
 /**

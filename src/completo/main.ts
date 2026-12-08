@@ -180,6 +180,8 @@ function render() {
   $('panel').hidden = v === 'done';
   $('final').hidden = v !== 'done';
   document.body.classList.toggle('is-done', v === 'done');
+  document.body.classList.toggle('is-locked', v !== 'done');
+  if (v !== 'done') window.scrollTo(0, 0);
   if (v === 'ask') startTimer();
   else {
     stopTimer();
@@ -362,6 +364,20 @@ $('btn-help').addEventListener('click', () => openDialog('dlg-help'));
 $('btn-stats').addEventListener('click', showStats);
 $('btn-settings').addEventListener('click', () => openDialog('dlg-settings'));
 $('dlg-help').addEventListener('close', saveSeenHelp);
+// Mientras se juega, nada se mueve a mano: ni rueda, ni arrastrar, ni teclas de scroll
+const locked = () => document.body.classList.contains('is-locked');
+window.addEventListener('wheel', (e) => locked() && !(e.target as HTMLElement).closest('dialog') && e.preventDefault(), { passive: false });
+window.addEventListener(
+  'touchmove',
+  (e) => {
+    if (locked() && !(e.target as HTMLElement).closest('dialog')) e.preventDefault();
+  },
+  { passive: false },
+);
+window.addEventListener('keydown', (e) => {
+  if (!locked() || (e.target as HTMLElement).closest('input, textarea, dialog')) return;
+  if (['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(e.key)) e.preventDefault();
+});
 // Al abrir el teclado la escena se achica: la cámara se reajusta
 const refit = () => place(shownKm, false);
 window.visualViewport?.addEventListener('resize', refit);
