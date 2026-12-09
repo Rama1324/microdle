@@ -785,41 +785,6 @@ body.is-locked .scene {
   }
 }
 
-/* Sugerencias al escribir */
-.sugs {
-  list-style: none;
-  margin: calc(-1 * var(--s-1)) 0 0;
-  padding: 4px;
-  border: var(--rule) solid var(--ink);
-  border-radius: var(--r-1);
-  background: var(--surface);
-  box-shadow: 2px 2px 0 var(--ink);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.sugs[hidden] {
-  display: none;
-}
-.sugs li {
-  padding: 8px 10px;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-.sugs li:hover,
-.sugs li.is-sel {
-  background: color-mix(in srgb, var(--tomato) 16%, var(--surface));
-}
-.sugs li::before {
-  content: '↳';
-  margin-right: 8px;
-  color: var(--ink-2);
-}
-
 .msg .tramo {
   display: block;
   margin-top: 2px;

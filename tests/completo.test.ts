@@ -136,3 +136,26 @@ test('autocorrect: solo con el nombre completo, no con un comienzo', async () =>
   assert.equal(autocorrect(q, 'baquedanno')?.n, 'Baquedano');
   assert.equal(autocorrect(q, 'xyzzy qwerty'), null);
 });
+
+test('complete: Enter completa lo escrito a medias, sin adivinar si hay dos posibles', async () => {
+  const { complete } = await import('../src/completo/game');
+  const q = {
+    id: 'x',
+    grupo: 'g',
+    texto: '',
+    r: [
+      { n: 'Plaza de Armas', t: 0 as const, a: [] },
+      { n: 'Plaza de Maipú', t: 1 as const, a: [] },
+      { n: 'Baquedano', t: 0 as const, a: [] },
+    ],
+  };
+  const n = (x: ReturnType<typeof complete>) => (x && x !== 'varias' ? x.n : x);
+  assert.equal(n(complete(q, 'plaza de arm')), 'Plaza de Armas');
+  assert.equal(n(complete(q, 'Plaza de Ma')), 'Plaza de Maipú');
+  assert.equal(n(complete(q, 'baqued')), 'Baquedano');
+  assert.equal(n(complete(q, 'plaza de')), 'varias');
+  assert.equal(n(complete(q, 'plaz')), 'varias');
+  assert.equal(n(complete(q, 'a')), null);
+  assert.equal(n(complete(q, 'pla')), null);
+  assert.equal(n(complete(q, 'xyzzy')), null);
+});

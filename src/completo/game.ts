@@ -171,6 +171,24 @@ export function buildCompletoShare(opts: { number: number; played: Played[]; par
  * ("plaza de aramdawd" → Plaza de Armas). Las más parecidas primero.
  */
 export function suggest(q: Question, input: string, limit = 4): Answer[] {
+  return scored(q, input)
+    .slice(0, limit)
+    .map((s) => s.ans);
+}
+
+/**
+ * Completa al apretar Enter lo que se escribió a medias ("plaza de arm" → Plaza de
+ * Armas), sin mostrar opciones. Si dos respuestas calzan casi igual de bien
+ * ("plaza de") devuelve 'varias'; si ninguna, null.
+ */
+export function complete(q: Question, input: string): Answer | 'varias' | null {
+  const list = scored(q, input);
+  if (!list.length) return null;
+  if (list.length > 1 && list[1].d - list[0].d < 0.1) return 'varias';
+  return list[0].ans;
+}
+
+function scored(q: Question, input: string): { ans: Answer; d: number }[] {
   const f = fold(input).replace(/^(el|la|los|las)\s+/, '');
   if (f.length < 4) return [];
   const scored: { ans: Answer; d: number }[] = [];
@@ -196,7 +214,7 @@ export function suggest(q: Question, input: string, limit = 4): Answer[] {
     if (best <= tol) scored.push({ ans, d: best });
   }
   scored.sort((a, b) => a.d - b.d);
-  return scored.slice(0, limit).map((s) => s.ans);
+  return scored;
 }
 
 /**
