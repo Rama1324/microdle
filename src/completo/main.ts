@@ -23,7 +23,7 @@ import {
   type Question,
 } from './game';
 import { BUCKET_LABELS, bucketFor, COMPLETO_STATS, loadCompletoDaily, loadSeenHelp, saveCompletoDaily, saveSeenHelp, type CompletoDaily } from './state';
-import { busSvg, cloudsSvg, roadX, WORLD_W, worldH, worldSvg, yFor } from './art';
+import { busSvg, cloudsHtml, roadX, WORLD_W, worldH, worldSvg, yFor } from './art';
 import { entryForDay, type ScheduleFile } from '../shared/schedule';
 import { dateForDay, dayIndex, formatCountdown, msUntilNextDay, puzzleNumber } from '../shared/time';
 import { hashString, mulberry32 } from '../shared/rng';
@@ -178,10 +178,30 @@ const remaining = () => {
   return SECONDS;
 };
 
+/**
+ * Reloj de la pregunta. Solo toca el DOM cuando algo cambia: la barra corre como UNA
+ * transición hasta cero (la anima el navegador solo) y el número cambia una vez por
+ * segundo. Antes se reescribían cada 200 ms y el mapa se recomponía todo el rato,
+ * lo que en celulares hacía que la micro bajara a tirones.
+ */
 function paintTime() {
   const s = remaining();
-  $('time').textContent = `${Math.ceil(s)} s`;
-  $('timebar').style.transform = `scaleX(${s / SECONDS})`;
+  const txt = `${Math.ceil(s)} s`;
+  if ($('time').textContent !== txt) $('time').textContent = txt;
+  const bar = $('timebar');
+  const running = daily.startedAt != null && s > 0;
+  const mode = running ? `run:${daily.startedAt}` : `stop:${s.toFixed(2)}`;
+  if (bar.dataset.mode !== mode) {
+    bar.dataset.mode = mode;
+    bar.style.transition = 'none';
+    bar.style.transform = `scaleX(${s / SECONDS})`;
+    if (running && !reducedMotion()) {
+      void bar.offsetWidth;
+      bar.style.transition = `transform ${s}s linear`;
+      bar.style.transform = 'scaleX(0)';
+    }
+  }
+  if (running && reducedMotion()) bar.style.transform = `scaleX(${s / SECONDS})`;
   $('panel').classList.toggle('is-hurry', s <= 5 && daily.startedAt != null);
 }
 
@@ -512,7 +532,7 @@ async function init() {
   const map = $('map');
   map.innerHTML = worldSvg(paradas, GOAL_KM);
   map.style.height = `${worldH(GOAL_KM)}px`;
-  $('clouds').innerHTML = cloudsSvg(GOAL_KM);
+  $('clouds').innerHTML = cloudsHtml(GOAL_KM);
   // Si recargó a mitad de una pregunta y ya se le acabó el tiempo, cuenta como agotado
   if (view() === 'ask' && remaining() <= 0) timeOut();
   shownKm = totalKm(daily.played);

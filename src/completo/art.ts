@@ -393,29 +393,40 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X0} 0 ${FULL_W} ${H}" width="${FULL_W}" height="${H}"><defs>${defs.join('')}</defs>${out.join('')}</svg>`;
 }
 
-/** Nubes que pasan sobre el mapa (capa aparte, se mueven con CSS). */
-export function cloudsSvg(goalKm: number): string {
+/**
+ * Nubes y cóndores que pasan sobre el mapa. Cada uno es un elemento aparte que CSS
+ * mueve con `transform`: así el navegador los desplaza sin repintar nada. (Animarlos
+ * dentro de un solo SVG del alto del mapa obligaba a repintarlo entero en cada cuadro
+ * y la micro bajaba a tirones.)
+ */
+export function cloudsHtml(goalKm: number): string {
   const H = worldH(goalKm);
   const r = rng(5);
-  const c: string[] = [];
+  const c: string[] = ['<svg width="0" height="0" style="position:absolute"><filter id="cblur"><feGaussianBlur stdDeviation="6"/></filter></svg>'];
+  const CLOUD = '<ellipse rx="54" ry="20"/><ellipse cx="-34" cy="8" rx="34" ry="15"/><ellipse cx="38" cy="6" rx="38" ry="16"/>';
   for (let y = 120; y < H; y += 150 + r() * 140) {
     const x = X0 + r() * FULL_W;
     const s = 0.8 + r() * 0.9;
-    c.push(`<g class="cloud" style="animation-delay:-${(r() * 40).toFixed(1)}s" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})">
-      <g transform="translate(40 60)" fill="#000" opacity=".14" filter="url(#cblur)"><ellipse rx="54" ry="20"/><ellipse cx="-34" cy="8" rx="34" ry="15"/><ellipse cx="38" cy="6" rx="38" ry="16"/></g>
-      <g fill="#fff" opacity=".86"><ellipse rx="54" ry="20"/><ellipse cx="-34" cy="8" rx="34" ry="15"/><ellipse cx="38" cy="6" rx="38" ry="16"/><ellipse cx="6" cy="-12" rx="30" ry="18"/></g>
-    </g>`);
+    // caja del dibujo: x −80..150, y −40..110 (incluye la sombra corrida)
+    c.push(`<div class="cloud" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;animation-delay:-${(r() * 40).toFixed(1)}s">
+      <svg viewBox="-80 -40 230 150" width="${(230 * s).toFixed(0)}" height="${(150 * s).toFixed(0)}" style="left:${(-80 * s).toFixed(0)}px;top:${(-40 * s).toFixed(0)}px">
+      <g transform="translate(40 60)" fill="#000" opacity=".14" filter="url(#cblur)">${CLOUD}</g>
+      <g fill="#fff" opacity=".86">${CLOUD}<ellipse cx="6" cy="-12" rx="30" ry="18"/></g></svg>
+    </div>`);
   }
+  const WING = 'M0 0 q-28 -16 -58 -4 q24 0 36 10 q-8 2 -12 6 q10 -2 20 2 l14 4 l14 -4 q10 -4 20 -2 q-4 -4 -12 -6 q12 -10 36 -10 q-30 -12 -58 4 z';
   for (let y = 500; y < H - 300; y += 600 + r() * 400) {
     const x = X0 + 200 + r() * (FULL_W - 400);
-    c.push(`<g class="condor" style="animation-delay:-${(r() * 20).toFixed(1)}s" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">
-      <path transform="translate(26 40)" d="M0 0 q-28 -16 -58 -4 q24 0 36 10 q-8 2 -12 6 q10 -2 20 2 l14 4 l14 -4 q10 -4 20 -2 q-4 -4 -12 -6 q12 -10 36 -10 q-30 -12 -58 4 z" fill="#000" opacity=".16" filter="url(#cblur)"/>
-      <path d="M0 0 q-28 -16 -58 -4 q24 0 36 10 q-8 2 -12 6 q10 -2 20 2 l14 4 l14 -4 q10 -4 20 -2 q-4 -4 -12 -6 q12 -10 36 -10 q-30 -12 -58 4 z" fill="#22232a"/>
+    // caja del dibujo: x −70..100, y −30..70
+    c.push(`<div class="condor" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;animation-delay:-${(r() * 20).toFixed(1)}s">
+      <svg viewBox="-70 -30 170 100" width="170" height="100" style="left:-70px;top:-30px">
+      <path transform="translate(26 40)" d="${WING}" fill="#000" opacity=".16" filter="url(#cblur)"/>
+      <path d="${WING}" fill="#22232a"/>
       <path d="M-4 2 h8 v5 h-8 z" fill="#f4f1ea"/>
-      <path d="M-50 -6 q8 2 14 8 M50 -6 q-8 2 -14 8" stroke="#f4f1ea" stroke-width="2" fill="none" opacity=".8"/>
-    </g>`);
+      <path d="M-50 -6 q8 2 14 8 M50 -6 q-8 2 -14 8" stroke="#f4f1ea" stroke-width="2" fill="none" opacity=".8"/></svg>
+    </div>`);
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X0} 0 ${FULL_W} ${H}" width="${FULL_W}" height="${H}" overflow="visible"><defs><filter id="cblur"><feGaussianBlur stdDeviation="6"/></filter></defs>${c.join('')}</svg>`;
+  return c.join('');
 }
 
 /**
@@ -424,12 +435,14 @@ export function cloudsSvg(goalKm: number): string {
  * en el techo, parabrisas con reflejo, espejos y letrero de destino.
  */
 export function busSvg(): string {
-  return `<svg viewBox="0 0 64 150" class="bus-svg" role="presentation">
+  // El humo va fuera del SVG: como elementos HTML, el navegador lo anima sin repintar la micro
+  const puff = (x: number, y: number, r: number, c: string) =>
+    `<i style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;background:${c}"></i>`;
+  return `<span class="b-smoke">${puff(20, -4, 5, '#cfcfcf')}${puff(14, -15, 7, '#dcdcdc')}${puff(22, -28, 9, '#e9e9e9')}</span><svg viewBox="0 0 64 150" class="bus-svg" role="presentation">
   <defs>
     <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe3e6"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".75" stop-color="#f4f6f7"/><stop offset="1" stop-color="#cfd5d9"/></linearGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b3a"/><stop offset="1" stop-color="#3b5a76"/></linearGradient>
   </defs>
-  <g class="b-smoke"><circle cx="20" cy="-4" r="5" fill="#cfcfcf"/><circle cx="14" cy="-15" r="7" fill="#dcdcdc"/><circle cx="22" cy="-28" r="9" fill="#e9e9e9"/></g>
   <rect x="0" y="112" width="6" height="10" rx="2" fill="#1d1f22"/><rect x="58" y="112" width="6" height="10" rx="2" fill="#1d1f22"/>
   <rect x="5" y="2" width="54" height="142" rx="9" fill="url(#roof)" stroke="#2a2f35" stroke-width="2.5"/>
   <rect x="5" y="16" width="5" height="96" fill="url(#glass)"/><rect x="54" y="16" width="5" height="96" fill="url(#glass)"/>

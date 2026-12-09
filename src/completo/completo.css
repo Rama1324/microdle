@@ -111,16 +111,28 @@ body[data-game='completo'] .foot {
 .clouds svg {
   overflow: visible;
 }
+/* Cada nube y cóndor es su propia capa: se mueven con transform, sin repintar el mapa */
+.clouds .cloud,
+.clouds .condor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.clouds .cloud svg,
+.clouds .condor svg {
+  position: absolute;
+  margin: 0;
+}
 .clouds .cloud {
   animation: drift 60s linear infinite alternate;
-  transform-box: fill-box;
 }
 @keyframes drift {
   from {
-    translate: -40px 0;
+    transform: translateX(-40px);
   }
   to {
-    translate: 60px 0;
+    transform: translateX(60px);
   }
 }
 
@@ -139,33 +151,19 @@ body[data-game='completo'] .foot {
 .bus.no-anim {
   transition: none;
 }
-.map svg,
-.clouds svg {
+.map svg {
   display: block;
   margin-left: -440px; /* X0 en art.ts: el dibujo sigue a los costados */
 }
 .clouds .condor {
   animation: glide 14s ease-in-out infinite alternate;
-  transform-box: fill-box;
 }
 @keyframes glide {
   from {
-    translate: -60px 10px;
-    rotate: -4deg;
+    transform: translate(-60px, 10px) rotate(-4deg);
   }
   to {
-    translate: 80px -20px;
-    rotate: 5deg;
-  }
-}
-.map .kite {
-  animation: kite 3s ease-in-out infinite alternate;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-@keyframes kite {
-  to {
-    rotate: 6deg;
+    transform: translate(80px, -20px) rotate(5deg);
   }
 }
 .bus {
@@ -191,14 +189,17 @@ body[data-game='completo'] .foot {
 .bus .bus-svg {
   animation: idle-rumble 260ms steps(2) infinite;
 }
-.bus .b-smoke circle {
+.bus .b-smoke i {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
   animation: smoke 1.6s ease-out infinite;
   transform-origin: center;
 }
-.bus .b-smoke circle:nth-child(2) {
+.bus .b-smoke i:nth-child(2) {
   animation-delay: 0.5s;
 }
-.bus .b-smoke circle:nth-child(3) {
+.bus .b-smoke i:nth-child(3) {
   animation-delay: 1s;
 }
 .bus .b-lights {
@@ -211,7 +212,7 @@ body[data-game='completo'] .foot {
 .bus.driving .b-lights {
   opacity: 0.35;
 }
-.bus.driving .b-smoke circle {
+.bus.driving .b-smoke i {
   animation-duration: 0.7s;
 }
 /* Se acabó el tiempo: la micro se atasca y tirita */
@@ -337,9 +338,8 @@ body[data-game='completo'] .foot {
 @media (prefers-reduced-motion: reduce) {
   .clouds .cloud,
   .clouds .condor,
-  .map .kite,
   .bus .bus-svg,
-  .bus .b-smoke circle,
+  .bus .b-smoke i,
   .next-stop.flash {
     animation: none !important;
   }
