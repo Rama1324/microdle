@@ -96,3 +96,22 @@ test('datos reales: cada pregunta tiene suficientes respuestas y el día de hoy 
   const s: ScheduleFile = JSON.parse(readFileSync('public/paine/schedule.json', 'utf8'));
   assert.equal(entryForDay(s, dayIndex(COMPLETO_EPOCH), COMPLETO_SALT)?.length, ROUNDS);
 });
+
+test('suggest: corrige errores de tipeo grandes y no inventa con basura', async () => {
+  const { suggest } = await import('../src/completo/game');
+  const q = {
+    id: 'x',
+    grupo: 'g',
+    texto: '',
+    r: [
+      { n: 'Plaza de Armas', t: 0 as const, a: [] },
+      { n: 'Plaza de Maipú', t: 1 as const, a: [] },
+      { n: 'Baquedano', t: 0 as const, a: [] },
+    ],
+  };
+  assert.equal(suggest(q, 'plaza de aramdawd')[0]?.n, 'Plaza de Armas');
+  assert.equal(suggest(q, 'armas')[0]?.n, 'Plaza de Armas');
+  assert.equal(suggest(q, 'baquedanno')[0]?.n, 'Baquedano');
+  assert.deepEqual(suggest(q, 'xyzzy qwerty'), []);
+  assert.deepEqual(suggest(q, 'pl'), []);
+});

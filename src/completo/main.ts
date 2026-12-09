@@ -10,6 +10,8 @@ import {
   kmFor,
   lastStop,
   match,
+  suggest,
+  type Answer,
   ROUNDS,
   SECONDS,
   TIER_KM,
@@ -258,7 +260,9 @@ async function submit() {
   if (remaining() <= 0) return timeOut();
   const raw = input.value.trim();
   if (!raw) return;
-  const ans = match(q, raw);
+  // Si no calza exacto, se queda con la sugerencia más parecida ("plaza de aramdawd" → Plaza de Armas)
+  const ans = match(q, raw) ?? (sugs.length && raw.length >= 6 ? sugs[Math.max(0, sugSel)] : null) ?? null;
+  showSugs([]);
   if (!ans) {
     $('msg').innerHTML = '<strong>Esa no vale.</strong> Revisa cómo se escribe o prueba otra.';
     haptic(HAPTIC.bad);
@@ -284,6 +288,7 @@ async function submit() {
 }
 
 function timeOut() {
+  showSugs([]);
   const q = currentQ();
   if (!q || daily.startedAt == null) return;
   daily = { ...daily, played: [...daily.played, { q: q.id, timeout: true } as Played], startedAt: null };
@@ -301,6 +306,7 @@ function timeOut() {
 
 function next() {
   bubble(null);
+  showSugs([]);
   if (daily.played.length >= ROUNDS) {
     daily = { ...daily, status: 'done', startedAt: null };
     save();
@@ -373,8 +379,47 @@ $('answer-form').addEventListener('submit', (e) => {
   e.preventDefault();
   void submit();
 });
+// ---------- ayuda al escribir: sugerencias que corrigen errores de tipeo ----------
+let sugs: Answer[] = [];
+let sugSel = -1;
+function showSugs(list: Answer[], sel = -1) {
+  sugs = list;
+  sugSel = sel;
+  const ul = $('sugs');
+  ul.hidden = list.length === 0;
+  input.setAttribute('aria-expanded', String(list.length > 0));
+  ul.innerHTML = list
+    .map((a, i) => `<li role="option" id="sug-${i}" aria-selected="${i === sel}" class="${i === sel ? 'is-sel' : ''}" data-i="${i}">${esc(a.n)}</li>`)
+    .join('');
+  if (sel >= 0) input.setAttribute('aria-activedescendant', `sug-${sel}`);
+  else input.removeAttribute('aria-activedescendant');
+}
+function pickSug(i: number) {
+  const a = sugs[i];
+  if (!a) return;
+  input.value = a.n;
+  showSugs([]);
+  void submit();
+}
 input.addEventListener('input', () => {
   if ($('msg').textContent) $('msg').textContent = '';
+  const q = currentQ();
+  showSugs(q && view() === 'ask' ? suggest(q, input.value) : []);
+});
+input.addEventListener('keydown', (e) => {
+  if (!sugs.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const d = e.key === 'ArrowDown' ? 1 : -1;
+    const n = sugs.length + 1; // -1 = ninguna elegida
+    showSugs(sugs, ((sugSel + 1 + d + n) % n) - 1);
+  } else if (e.key === 'Escape') showSugs([]);
+});
+$('sugs').addEventListener('pointerdown', (e) => {
+  const li = (e.target as HTMLElement).closest('li');
+  if (!li) return;
+  e.preventDefault(); // que el campo no pierda el foco (en celular se cerraría el teclado)
+  pickSug(Number(li.dataset.i));
 });
 $('btn-help').addEventListener('click', () => openDialog('dlg-help'));
 $('btn-stats').addEventListener('click', showStats);

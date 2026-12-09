@@ -164,3 +164,37 @@ export function buildCompletoShare(opts: { number: number; played: Played[]; par
   const where = km >= GOAL_KM ? ' · ¡llegué a Torres del Paine!' : opts.parada ? ` · llegué a ${opts.parada}` : '';
   return [`Rumbo al Paine #${opts.number} 🚌 ${fmtKm(km)} km${where}`, row, shareUrl(GAMES.completo.path)].join('\n');
 }
+
+/**
+ * Sugerencias mientras se escribe: respuestas cuyo nombre empieza parecido a
+ * lo escrito, o que se parecen al texto completo aunque tenga varios errores
+ * ("plaza de aramdawd" → Plaza de Armas). Las más parecidas primero.
+ */
+export function suggest(q: Question, input: string, limit = 4): Answer[] {
+  const f = fold(input).replace(/^(el|la|los|las)\s+/, '');
+  if (f.length < 3) return [];
+  const scored: { ans: Answer; d: number }[] = [];
+  for (const ans of q.r) {
+    let best = Infinity;
+    for (const raw of [fold(ans.n), ...ans.a]) {
+      const form = raw.replace(/^(el|la|los|las)\s+/, '');
+      // lo escrito como comienzo del nombre (todavía escribiendo)
+      const pre = form.slice(0, f.length);
+      const dPre = lev(f, pre, 99) / f.length;
+      // también como comienzo de cualquier palabra ("armas" → Plaza de Armas)
+      const words = form.split(' ');
+      let dWord = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const rest = words.slice(i).join(' ');
+        if (rest.length >= 3) dWord = Math.min(dWord, lev(f, rest.slice(0, f.length), 99) / f.length + 0.05);
+      }
+      // el nombre completo con errores
+      const dFull = lev(f, form, 99) / Math.max(f.length, form.length);
+      best = Math.min(best, f.length >= 4 ? dPre * 0.9 : dPre, dWord, dFull);
+    }
+    const tol = f.length < 5 ? 0.01 : f.length < 8 ? 0.2 : 0.38;
+    if (best <= tol) scored.push({ ans, d: best });
+  }
+  scored.sort((a, b) => a.d - b.d);
+  return scored.slice(0, limit).map((s) => s.ans);
+}

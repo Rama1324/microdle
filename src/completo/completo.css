@@ -682,49 +682,37 @@ body.is-locked .scene {
 
 /* Pantallas anchas: la pregunta va a la izquierda, sobre el mar, en una tarjeta angosta */
 @media (min-width: 800px) {
+  /* Rectángulo horizontal, centrado en el mar; si el mar es angosto, crece sobre la costa sin tapar la micro */
   .hud {
+    --hud-w: min(580px, calc(50vw - 100px));
     position: fixed;
-    /* al medio del mar: horizontal (JS calcula --sea-x) y vertical (bajo la cabecera) */
     top: calc(50dvh + (var(--header-h) + var(--statusbar-h)) / 2);
-    left: var(--sea-x, 200px);
-    transform: translate(-50%, -50%);
-    width: 300px;
-    max-width: calc(var(--sea-x, 200px) * 2 - 32px);
+    left: max(var(--s-5), calc(var(--sea-x, 200px) - var(--hud-w) / 2));
+    transform: translateY(-50%);
+    width: var(--hud-w);
+    max-width: none;
     margin: 0;
+    padding: var(--s-4) var(--s-5);
+    gap: var(--s-3);
   }
   .bubble {
     top: 18svh;
   }
-  /* Rectángulo alto: tiempo arriba, pregunta al medio, respuesta abajo */
-  .hud {
-    height: min(600px, calc(100dvh - var(--header-h) - var(--statusbar-h) - 2 * var(--s-5)));
-    padding: var(--s-4);
-    justify-content: space-between;
-    gap: var(--s-3);
-  }
   .hud .hud-row {
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: var(--s-4);
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-2) 0;
   }
   .hud .chip-time {
     font-size: var(--fs-4);
     padding: 6px 14px;
   }
   .hud .question {
-    font-size: var(--fs-5);
-    line-height: 1.15;
+    font-size: var(--fs-4);
+    line-height: 1.2;
   }
   .hud .timebar {
     height: 8px;
-  }
-  .answer-form {
-    flex-direction: column;
-  }
-  .answer-form .btn {
-    width: 100%;
   }
 }
 /* Celular: arriba, pero más compacta; el aviso de rareza va abajo para no tapar la micro */
@@ -795,4 +783,39 @@ body.is-locked .scene {
     color: var(--ink);
     font-size: var(--fs-3);
   }
+}
+
+/* Sugerencias al escribir */
+.sugs {
+  list-style: none;
+  margin: calc(-1 * var(--s-1)) 0 0;
+  padding: 4px;
+  border: var(--rule) solid var(--ink);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sugs[hidden] {
+  display: none;
+}
+.sugs li {
+  padding: 8px 10px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.sugs li:hover,
+.sugs li.is-sel {
+  background: color-mix(in srgb, var(--tomato) 16%, var(--surface));
+}
+.sugs li::before {
+  content: '↳';
+  margin-right: 8px;
+  color: var(--ink-2);
 }
