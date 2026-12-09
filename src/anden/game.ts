@@ -34,6 +34,8 @@ export interface Station {
   /** Códigos de línea: "1", "2", "4A"… */
   lineas: string[];
   foto: PhotoCredit | null;
+  /** Punto (en %) donde empieza el zoom: la zona con algo reconocible (scripts/focus-anden.ts) */
+  foco?: { x: number; y: number };
 }
 
 export interface Feedback {

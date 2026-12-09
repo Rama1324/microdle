@@ -88,3 +88,13 @@ test('compartir: cuadritos por cercanía y sin nombres', () => {
   const text = buildAndenShare({ number: 2, feedbacks: fbs, won: true });
   assert.equal(text, 'Andén #2 🚇 3/6\n🟥🟨🟩\nlaonce.cl/anden');
 });
+
+test('cada foto tiene un foco elegido para el primer zoom', () => {
+  const d = JSON.parse(readFileSync('public/anden/estaciones.json', 'utf8')) as { estaciones: Station[] };
+  const conFoto = d.estaciones.filter((s) => s.foto);
+  assert.ok(conFoto.length > 100);
+  for (const s of conFoto) {
+    assert.ok(s.foco, `${s.id} sin foco`);
+    assert.ok(s.foco.x >= 0 && s.foco.x <= 100 && s.foco.y >= 0 && s.foco.y <= 100, `${s.id} foco fuera de la foto`);
+  }
+});

@@ -132,6 +132,8 @@ async function main() {
       lng: Math.round(s.lng * 1e5) / 1e5,
       lineas: [...s.lineas].sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b)),
       foto,
+      // el foco del zoom se elige con scripts/focus-anden.ts; si cambia la foto hay que volver a correrlo
+      ...(foto && prevById.get(id)?.foto?.archivo === foto.archivo && prevById.get(id)?.foco ? { foco: prevById.get(id)!.foco } : {}),
     });
   }
   writeFileSync(resolve(OUT, 'estaciones.json'), JSON.stringify({ fuente: 'Wikidata + Wikimedia Commons', estaciones: out }, null, 0).replace(/\},\{"id"/g, '},\n{"id"') + '\n');

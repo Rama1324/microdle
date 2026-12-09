@@ -133,6 +133,7 @@ Para validar los intentos se usa el diccionario [an-array-of-spanish-words](http
 - Cada intento muestra la distancia, la dirección y las líneas que comparte con la respuesta.
 - `prebuild` falla si un día congelado apunta a una estación que ya no tiene foto.
 - **Letreros tapados:** las fotos no muestran el nombre de la estación. `scripts/censor-anden.ts` lo busca con OCR (`--detect`), genera hojas de revisión con grilla (`--sheets`) y aplica los recuadros guardados en `data/anden-censura.json` (automáticos + manuales, en % de la foto). Después de bajar fotos nuevas con `npm run anden`, corre `npx tsx scripts/censor-anden.ts --detect`, revisa las hojas, agrega recuadros a mano y aplica con `npx tsx scripts/censor-anden.ts`.
+- **Primer zoom:** `scripts/focus-anden.ts` elige en cada foto la zona con más detalle (bordes y variedad de color, sin zonas censuradas) para que el recorte a 6× tenga algo reconocible, y lo guarda como `foco` en `estaciones.json` y en `data/anden-focos.json`. `--sheets DIR` arma hojas con los recortes a 6× para revisarlos; `--grid OUT.jpg id…` muestra fotos completas con grilla; `--set id=x,y` fija a mano el centro del recorte (en %). Corre el script de nuevo después de cambiar fotos o censura.
 
 ## Rumbo al Paine: preguntas, rareza y recorrido
 

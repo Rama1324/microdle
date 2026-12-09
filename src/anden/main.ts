@@ -79,10 +79,10 @@ interface Game {
 function current(): Game | null {
   if (mode === 'daily') {
     if (!dailyAnswer) return null;
-    return { answer: dailyAnswer, guesses: daily.guesses, status: daily.status, focus: focusFor(today, dailyAnswer.id) };
+    return { answer: dailyAnswer, guesses: daily.guesses, status: daily.status, focus: dailyAnswer.foco ?? focusFor(today, dailyAnswer.id) };
   }
   if (!practice) return null;
-  return { answer: practice.answer, guesses: practice.guesses, status: practice.status, focus: focusFor(practice.seed, practice.answer.id) };
+  return { answer: practice.answer, guesses: practice.guesses, status: practice.status, focus: practice.answer.foco ?? focusFor(practice.seed, practice.answer.id) };
 }
 
 function update(patch: Partial<Pick<Game, 'guesses' | 'status'>>) {
