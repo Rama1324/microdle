@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>¿Qué sale más caro? · %SITE_NAME%</title>
-    <meta name="description" content="Más caro o más barato: compara precios reales de cosas en Chile, con su fuente. 10 comparaciones al día y un modo infinito." />
+    <meta name="description" content="¿Qué sale más caro? Completos, pasajes, galerías, parques y la cuota del futbolito: precios reales de Chile, con su fuente. 10 duelos al día y un modo infinito." />
     <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="%SITE_URL%/caro/" />
@@ -63,6 +63,8 @@
           <span class="side-body">
             <span class="cat label" id="cat-a"></span>
             <span class="name" id="name-a">Cargando…</span>
+            <span class="ctx" id="ctx-a"></span>
+            <span class="cuota" id="cuota-a" hidden></span>
             <span class="price num" id="price-a"></span>
             <span class="src" id="src-a"></span>
           </span>
@@ -73,6 +75,8 @@
           <span class="side-body">
             <span class="cat label" id="cat-b"></span>
             <span class="name" id="name-b"></span>
+            <span class="ctx" id="ctx-b"></span>
+            <span class="cuota" id="cuota-b" hidden></span>
             <span class="price num" id="price-b"></span>
             <span class="src" id="src-b"></span>
           </span>
@@ -82,6 +86,7 @@
 
       <div class="controls" id="controls">
         <p class="phrase" id="phrase" aria-live="polite"></p>
+        <p class="sub" id="sub" hidden></p>
         <button type="button" class="btn btn-big btn-next" id="btn-next" hidden>Siguiente <span aria-hidden="true">→</span></button>
       </div>
 
@@ -110,14 +115,14 @@
       <div class="dlg">
         <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
         <h2 id="help-title">Cómo jugar</h2>
-        <p>Dos cosas, una con su precio y otra con el precio oculto.</p>
+        <p>Dos cosas que se compran o se pagan en Chile: una con su precio y otra con el precio oculto. Bajo cada una va dónde rige el precio y en qué condición (por persona, solo ida, por kilo…).</p>
         <p><strong>Toca la que sale más cara.</strong> En el teclado: <kbd>1</kbd> / <kbd>2</kbd> o las flechas.</p>
         <h3 class="dlg-sub">Diario</h3>
         <p>10 comparaciones, las mismas para todos. Se juega una vez al día.</p>
         <h3 class="dlg-sub">Infinito</h3>
         <p>Sigues hasta el primer error. Se guarda tu récord.</p>
         <p class="muted small">Fotos de Wikimedia Commons, con su autor y licencia al final de la página.</p>
-        <p class="muted small">Todos los precios son reales y tienen su fuente y fecha bajo cada ítem. Si dos cosas cuestan lo mismo, cualquier respuesta vale.</p>
+        <p class="muted small">Todos los precios son reales: al responder aparece cuánto más cuesta uno que otro y el link a cada fuente, con su fecha. Si un precio es una cuota (por ejemplo, la cancha dividida entre 14), se muestra el total y entre cuántos. Si dos cosas cuestan lo mismo, cualquier respuesta vale.</p>
         <button type="button" class="btn btn-primary btn-block" data-close>Jugar</button>
       </div>
     </dialog>

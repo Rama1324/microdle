@@ -3,27 +3,35 @@ import './caro.css';
 import type { CaroItem, CaroItemsFile, Guess, PricedRef } from './types';
 import { DAILY_ROUNDS } from './types';
 import {
-  absurdPhrase,
   buildCaroShare,
   buildChain,
   CARO_EPOCH,
   CARO_SALT,
   decodeRef,
+  duelosFrom,
   formatCLP,
   isCorrect,
+  itemAt,
   nextInfinite,
+  pctMore,
   pricedPool,
+  resolveDaily,
+  revealPhrase,
+  type Duelos,
 } from './game';
 import { categoryIcon } from './icons';
 import {
   CARO_STATS,
   loadCaroDaily,
   loadCaroSettings,
+  loadInfinite,
   loadRecord,
   saveCaroDaily,
   saveCaroSettings,
+  saveInfinite,
   saveRecord,
   type CaroDaily,
+  type CaroInfinite,
 } from './state';
 import { entryForDay, type ScheduleFile } from '../shared/schedule';
 import { dateForDay, dayIndex, formatCountdown, msUntilNextDay, puzzleNumber } from '../shared/time';
@@ -54,11 +62,13 @@ let byId = new Map<string, CaroItem>();
 /** Imágenes que son logos (se muestran enteras sobre blanco) */
 let logos = new Set<string>();
 let pool: PricedRef[] = [];
-let chain: PricedRef[] | null = null; // diario: 11 ítems
+let duelos: Duelos = duelosFrom(null);
+/** Diario: los 11 ítems del día, con el precio de ese día (y guardados en la partida) */
+let chain: CaroItem[] | null = null;
 let daily: CaroDaily = loadCaroDaily(today);
 
-// infinito
-let inf: { a: PricedRef; b: PricedRef; used: Set<string>; score: number; over: boolean } | null = null;
+// infinito (se guarda en cada paso: recargar no pierde la racha)
+let inf: CaroInfinite | null = null;
 let record = loadRecord();
 
 const fechaFmt = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -77,18 +87,23 @@ hapt.checked = hapticsEnabled();
 hapt.addEventListener('change', () => setHapticsEnabled(hapt.checked));
 
 // ---------- helpers ----------
-/** Ref con su categoría (la del pool), para preferir pares de la misma categoría. */
-const poolRef = (r: PricedRef): PricedRef => pool.find((p) => p.id === r.id) ?? r;
-/** Ítem con el precio congelado de ese día; si es un precio anterior, con su fecha y fuente de entonces. */
-const item = (r: PricedRef): CaroItem => {
-  const base = byId.get(r.id)!;
-  if (base.precio === r.precio) return base;
-  const h = base.historial?.find((x) => x.precio === r.precio);
-  return h ? { ...base, precio: h.precio, fechaPrecio: h.fecha, fuente: h.fuente, fuenteUrl: h.fuenteUrl } : { ...base, precio: r.precio };
-};
+/** Ref del pool (con categoría y si es chileno) para elegir el siguiente con variedad. */
+const poolRef = (it: CaroItem): PricedRef =>
+  pool.find((p) => p.id === it.id) ?? { id: it.id, precio: it.precio, cat: it.categoria, cl: !!it.chile };
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const shortName = (it: CaroItem) => it.corto ?? it.item;
+/** Contexto bajo el nombre: dónde y en qué condición ("Talca · Galería Sur, adulto"). */
+function context(it: CaroItem): string {
+  return [it.lugar, it.detalle].filter(Boolean).join(' · ');
+}
+/** Si el precio es una cuota, de dónde sale ("Arriendo de 1 hora: $37.000 entre 14"). */
+function cuotaText(it: CaroItem): string {
+  const c = it.cuota;
+  return c ? `${c.concepto.charAt(0).toUpperCase()}${c.concepto.slice(1)}: ${formatCLP(c.total)} entre ${c.entre}` : '';
+}
 
 /** Par actual (A con precio visible, B oculto). */
-function currentPair(): { a: PricedRef; b: PricedRef } | null {
+function currentPair(): { a: CaroItem; b: CaroItem } | null {
   if (mode === 'daily') {
     if (!chain || daily.status === 'done') return null;
     const i = daily.results.length;
@@ -99,21 +114,24 @@ function currentPair(): { a: PricedRef; b: PricedRef } | null {
 
 /** Nombre del ítem con link a la página donde se vio el precio (en la boleta final). */
 function srcLink(it: CaroItem): string {
-  return `<a href="${it.fuenteUrl}" target="_blank" rel="noopener noreferrer" title="${it.fuente} · ${fechaCorta(it.fechaPrecio)}">${it.item}</a>`;
+  return `<a href="${esc(it.fuenteUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(`${it.fuente} · ${fechaCorta(it.fechaPrecio)}`)}">${esc(shortName(it))}</a>`;
+}
+/** Link a la fuente de un precio: "Puntoticket, 9 dic 2026". */
+function sourceLink(it: CaroItem): string {
+  return `<a href="${esc(it.fuenteUrl)}" target="_blank" rel="noopener noreferrer">${esc(it.fuente)}, ${fechaCorta(it.fechaPrecio)}</a>`;
 }
 
 const imageUrl = (it: CaroItem) => (it.imagen ? `/caro/img/${it.imagen}.webp` : '');
 
 /** Precarga la foto de un ítem que viene después, para que no aparezca en blanco. */
-function preload(r: PricedRef | undefined) {
-  const it = r && byId.get(r.id);
+function preload(it: CaroItem | undefined) {
   const url = it && imageUrl(it);
   if (url) new Image().src = url;
 }
 
-/** La fuente es un enlace: dentro de un botón no se puede, así que va como texto y el link en la boleta y el pie. */
+/** Dentro de la tarjeta (un botón) la fuente va como texto; el link está bajo el duelo y en la boleta. */
 function sourceText(it: CaroItem): string {
-  return `Fuente: ${it.fuente} · ${fechaCorta(it.fechaPrecio)}`;
+  return `${it.fuente} · ${fechaCorta(it.fechaPrecio)}`;
 }
 
 function fillSide(side: 'a' | 'b', it: CaroItem, revealPrice: boolean) {
@@ -123,15 +141,19 @@ function fillSide(side: 'a' | 'b', it: CaroItem, revealPrice: boolean) {
   el.classList.toggle('is-logo', logos.has(it.imagen));
   el.classList.remove('is-ok', 'is-bad', 'is-win');
   $(`verdict-${side}`).hidden = true;
-  $(`cat-${side}`).innerHTML = `<span class="ico" aria-hidden="true">${categoryIcon(it.categoria)}</span>${it.categoria}`;
-  $(`name-${side}`).textContent = it.item;
+  $(`cat-${side}`).innerHTML = `<span class="ico" aria-hidden="true">${categoryIcon(it.categoria)}</span>${esc(it.categoria)}`;
+  $(`name-${side}`).textContent = shortName(it);
+  $(`ctx-${side}`).textContent = context(it);
+  const cuota = $(`cuota-${side}`);
+  cuota.textContent = cuotaText(it);
+  cuota.hidden = !it.cuota;
   const price = $(`price-${side}`);
   price.textContent = revealPrice ? formatCLP(it.precio) : '$ ???';
   price.classList.toggle('hidden-price', !revealPrice);
   $(`src-${side}`).textContent = revealPrice ? sourceText(it) : '';
   el.setAttribute(
     'aria-label',
-    `${it.item}. ${revealPrice ? `Cuesta ${formatCLP(it.precio)}` : 'Precio oculto'}. Tocar si es el más caro.`,
+    `${shortName(it)}. ${context(it)}. ${cuotaText(it)} ${revealPrice ? `Cuesta ${formatCLP(it.precio)}` : 'Precio oculto'}. Tocar si es el más caro.`,
   );
 }
 
@@ -151,13 +173,21 @@ function renderProgress(answered = false) {
       return `<span class="tick ${cls}"></span>`;
     }).join('');
     const score = daily.results.filter(Boolean).length;
-    p.innerHTML = `<span>#${puzzleNumber(today)}</span><span class="ticks" aria-hidden="true">${ticks}</span><span class="sr-only">Comparación ${Math.min(daily.results.length + (answered ? 0 : 1), DAILY_ROUNDS)} de ${DAILY_ROUNDS}, ${score} ${score === 1 ? 'acierto' : 'aciertos'}</span>`;
+    // La ronda avanza cuando aparece el duelo nuevo, no al responder
+    const ronda = Math.min(daily.results.length + (answered || daily.status === 'done' ? 0 : 1), DAILY_ROUNDS);
+    p.innerHTML =
+      `<span class="ronda">Ronda ${ronda}/${DAILY_ROUNDS}</span>` +
+      `<span class="ticks" aria-hidden="true">${ticks}</span>` +
+      `<span class="aciertos">${aciertos(score)}</span>`;
   } else {
     p.innerHTML = `<span>Racha ${inf?.score ?? 0}</span><span class="muted">· Récord ${record}</span>`;
   }
   $('tab-daily').setAttribute('aria-selected', String(mode === 'daily'));
   $('tab-infinite').setAttribute('aria-selected', String(mode === 'infinite'));
 }
+
+/** "1 acierto", "2 aciertos", "0 aciertos" */
+const aciertos = (n: number) => `${n} ${n === 1 ? 'acierto' : 'aciertos'}`;
 
 function render(opts: { enter?: boolean } = {}) {
   renderProgress();
@@ -177,11 +207,11 @@ function render(opts: { enter?: boolean } = {}) {
     return;
   }
   $('end').hidden = true;
-  const a = item(pair.a);
-  const b = item(pair.b);
+  const { a, b } = pair;
   fillSide('a', a, true);
   fillSide('b', b, false);
   $('phrase').innerHTML = '<span class="ask">¿Cuál sale más caro?</span>';
+  $('sub').hidden = true;
   $('btn-next').hidden = true;
   setButtons(!busy);
   // La siguiente foto (la que entra después) ya queda descargada
@@ -202,8 +232,8 @@ function renderEnd() {
     const score = daily.results.filter(Boolean).length;
     const lines = daily.results
       .map((ok, i) => {
-        const a = item(chain![i]);
-        const b = item(chain![i + 1]);
+        const a = chain![i];
+        const b = chain![i + 1];
         return `<li><span class="mark ${ok ? 'ok' : 'bad'}" aria-label="${ok ? 'Acierto' : 'Error'}">${ok ? '✓' : '✗'}</span><span class="vs-txt">${srcLink(b)} <span class="muted">vs</span> ${srcLink(a)}</span><span class="amt">${formatCLP(b.precio)}</span></li>`;
       })
       .join('');
@@ -228,7 +258,7 @@ function renderEnd() {
       <p class="score-note">${s >= record && s > 0 ? 'Nuevo récord.' : s === 0 ? 'A la primera no.' : `Seguidas. Tu récord es ${record}.`}</p>
       <div class="end-actions"><button type="button" class="btn btn-primary" id="btn-again">Otra vez</button></div>`;
     $('btn-again').addEventListener('click', () => {
-      startInfinite();
+      startInfinite(true);
       render({ enter: true });
       ($('side-a') as HTMLButtonElement).focus({ preventScroll: true });
     });
@@ -271,8 +301,7 @@ async function answer(guess: Guess) {
   setButtons(false);
   haptic(HAPTIC.tap);
 
-  const a = item(pair.a);
-  const b = item(pair.b);
+  const { a, b } = pair;
   const ok = isCorrect(a.precio, b.precio, guess);
 
   // Se guarda ANTES de animar: recargar a mitad de animación no permite reintentar
@@ -284,7 +313,7 @@ async function answer(guess: Guess) {
 
   await countUp($('price-b'), b.precio);
   $('src-b').textContent = sourceText(b);
-  $('side-b').setAttribute('aria-label', `${b.item}. Cuesta ${formatCLP(b.precio)}.`);
+  $('side-b').setAttribute('aria-label', `${shortName(b)}. Cuesta ${formatCLP(b.precio)}.`);
   // Sello sobre la mitad que tocaste
   const picked = guess === 'higher' ? 'b' : 'a';
   $(`side-${picked}`).classList.add(ok ? 'is-ok' : 'is-bad');
@@ -299,9 +328,14 @@ async function answer(guess: Guess) {
     v2.hidden = false;
     v2.textContent = a.precio === b.precio ? '= Igual' : '★ Más caro';
   }
-  $('phrase').textContent = absurdPhrase(a, b);
+  // Diferencia en pesos, en una frase; el porcentaje y las fuentes, en segundo plano
+  const frase = revealPhrase(a, b);
+  $('phrase').textContent = frase;
+  const pct = pctMore(a.precio, b.precio);
+  $('sub').innerHTML = `${pct ? `<span class="pct">${pct}</span> · ` : ''}Fuentes: ${sourceLink(a)} y ${sourceLink(b)}`;
+  $('sub').hidden = false;
   haptic(ok ? HAPTIC.ok : HAPTIC.bad);
-  announce(`${b.item} cuesta ${formatCLP(b.precio)}. ${ok ? 'Correcto' : 'Incorrecto'}. ${absurdPhrase(a, b)}`);
+  announce(`${shortName(b)} cuesta ${formatCLP(b.precio)}. ${ok ? 'Correcto' : 'Incorrecto'}. ${frase}`);
   renderProgress(true);
 
   if (mode === 'daily') {
@@ -309,7 +343,7 @@ async function answer(guess: Guess) {
       finishDaily();
       showNext('Ver resultado');
     } else if (ok) {
-      setTimeout(advance, reducedMotion() ? 900 : 1500);
+      setTimeout(advance, reducedMotion() ? 1400 : 2200);
     } else {
       showNext('Siguiente');
     }
@@ -320,10 +354,13 @@ async function answer(guess: Guess) {
         record = inf.score;
         saveRecord(record);
       }
+      saveInfinite(inf);
       renderProgress();
-      setTimeout(advance, reducedMotion() ? 900 : 1500);
+      // Más tiempo que antes: hay que alcanzar a leer la frase
+      setTimeout(advance, reducedMotion() ? 1400 : 2200);
     } else {
       inf.over = true;
+      saveInfinite(inf);
       showNext('Ver resultado');
     }
   }
@@ -340,13 +377,15 @@ function showNext(label: string) {
 function advance() {
   busy = false;
   if (mode === 'infinite' && inf && !inf.over) {
-    const nb = nextInfinite(pool, poolRef(inf.b), inf.used, Math.random, inf.score);
-    if (!nb) {
+    const used = new Set(inf.used);
+    const nb = nextInfinite(pool, poolRef(inf.b), used, Math.random, inf.score, duelos, [poolRef(inf.a)]);
+    const next = nb && byId.get(nb.id);
+    if (!next) {
       inf.over = true;
     } else {
-      inf.used.add(nb.id);
-      inf = { ...inf, a: inf.b, b: nb };
+      inf = { ...inf, a: inf.b, b: next, used: [...inf.used, next.id] };
     }
+    saveInfinite(inf);
   }
   const wasKeyboard = document.activeElement?.matches(':focus-visible');
   render({ enter: true });
@@ -362,23 +401,27 @@ function finishDaily() {
   recordDailyPlayed('caro', dateForDay(CARO_EPOCH, today));
 }
 
-function startInfinite() {
-  const rng = mulberry32(Math.floor(Math.random() * 2 ** 32));
-  const a = pool[Math.floor(rng() * pool.length)];
-  const used = new Set([a.id]);
-  const b = nextInfinite(pool, a, used, rng, 0);
-  if (!b) {
-    inf = null;
+/** Empieza una partida de infinito, o retoma la guardada si sigue en curso (salvo `fresh`). */
+function startInfinite(fresh = false) {
+  const saved = fresh ? null : loadInfinite();
+  if (saved && !saved.over) {
+    inf = saved;
     return;
   }
-  used.add(b.id);
-  inf = { a, b, used, score: 0, over: false };
+  const rng = mulberry32(Math.floor(Math.random() * 2 ** 32));
+  const chilenos = pool.filter((p) => p.cl);
+  const a = (chilenos.length ? chilenos : pool)[Math.floor(rng() * (chilenos.length || pool.length))];
+  const b = nextInfinite(pool, a, new Set([a.id]), rng, 0, duelos);
+  const A = byId.get(a.id);
+  const B = b && byId.get(b.id);
+  inf = A && B ? { a: A, b: B, used: [A.id, B.id], score: 0, over: false } : null;
+  saveInfinite(inf);
 }
 
 function setMode(m: Mode) {
   if (busy || m === mode) return;
   mode = m;
-  if (mode === 'infinite' && (!inf || inf.over)) startInfinite();
+  if (mode === 'infinite' && (!inf || inf.over)) startInfinite(!!inf?.over);
   render({ enter: true });
 }
 
@@ -490,16 +533,23 @@ async function init() {
     byId = new Map(data.items.map((i) => [i.id, i]));
     logos = new Set(Object.entries(data.creditos ?? {}).filter(([, c]) => c.logo).map(([k]) => k));
     pool = pricedPool(data.items);
-    $('data-version').textContent = `${data.items.length} precios verificados. Actualizado el ${fechaCorta(data.generado)}.`;
+    duelos = duelosFrom({ duelos: data.duelos ?? [], vetados: data.vetados });
+    const chilenos = data.items.filter((i) => i.chile).length;
+    $('data-version').textContent = `${data.items.length} precios verificados (${chilenos} de la vida en Chile). Actualizado el ${fechaCorta(data.generado)}.`;
     renderCredits(data);
 
     const entry = sched ? entryForDay(sched, today, CARO_SALT) : null;
-    const refs = entry?.map(decodeRef).filter((r) => byId.has(r.id)) ?? [];
-    if (refs.length === DAILY_ROUNDS + 1) chain = refs;
-    else {
+    // Una partida empezada usa los ítems que guardó; si no, los del schedule de hoy
+    chain = resolveDaily(daily.items, entry?.map(decodeRef) ?? null, byId);
+    if (!chain) {
       // Respaldo si el schedule no cubre hoy (no debería pasar: prebuild lo verifica)
       console.warn('[caro] El schedule no cubre hoy: usando respaldo determinístico.');
-      chain = buildChain(pool, DAILY_ROUNDS + 1, mulberry32(hashString(`${CARO_SALT}:fallback:${today}`)));
+      const refs = buildChain(pool, DAILY_ROUNDS + 1, mulberry32(hashString(`${CARO_SALT}:fallback:${today}`)), new Set(), duelos);
+      chain = refs ? refs.map((r) => itemAt(byId.get(r.id)!, r.precio)) : null;
+    }
+    if (chain && !daily.items) {
+      daily = { ...daily, items: chain };
+      saveCaroDaily(daily);
     }
   } catch {
     $('name-a').textContent = 'No se pudieron cargar los precios. Revisa tu conexión y recarga.';

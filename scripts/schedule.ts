@@ -15,7 +15,7 @@ import { santiagoISO } from '../src/shared/time';
 import { MICRO_EPOCH, MICRO_SALT, answerPool, generateMicroDay, microDayIndex } from '../src/micro/game/daily';
 import { legacyAnswerForDay, MICRO_LEGACY_UNTIL } from '../src/micro/game/legacy';
 import type { RoutesFile } from '../src/micro/types';
-import { CARO_EPOCH, CARO_SALT, generateCaroDay, pricedPool } from '../src/caro/game';
+import { CARO_EPOCH, CARO_SALT, duelosFrom, generateCaroDay, pricedPool } from '../src/caro/game';
 import type { CaroItemsFile } from '../src/caro/types';
 import { dayIndex } from '../src/shared/time';
 import { COMPLETO_EPOCH, COMPLETO_SALT, generateCompletoDay, type Question } from '../src/completo/game';
@@ -79,7 +79,7 @@ function scheduleCaro() {
     epoch: CARO_EPOCH,
     salt: CARO_SALT,
     today,
-    generate: generateCaroDay(pricedPool(data.items)),
+    generate: generateCaroDay(pricedPool(data.items), duelosFrom({ duelos: data.duelos ?? [], vetados: data.vetados })),
     generatedOn: santiagoISO(),
   });
   write(outPath, res.file);

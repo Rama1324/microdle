@@ -15,6 +15,25 @@ export interface CaroItem {
   historial?: PrecioAnterior[];
   /** Ya no se vende: se publica solo para los días ya programados; no entra en partidas nuevas */
   retirado?: boolean;
+  /** Nombre corto para la tarjeta ("Completo italiano") */
+  corto?: string;
+  /** Cómo se nombra en una frase, con artículo ("el completo italiano") */
+  frase?: string;
+  /** Dónde rige el precio ("Talca", "Jumbo", "Online") */
+  lugar?: string;
+  /** Unidad o condición que importa ("por persona", "solo ida", "1 kg") */
+  detalle?: string;
+  /** Es de la vida en Chile (no un producto global cualquiera) */
+  chile?: boolean;
+  /** Precio que sale de dividir otro: se muestra el total y entre cuántos */
+  cuota?: Cuota;
+}
+
+export interface Cuota {
+  total: number;
+  entre: number;
+  /** Qué se divide ("arriendo de 1 hora de futbolito") */
+  concepto: string;
 }
 
 export interface PrecioAnterior {
@@ -38,6 +57,9 @@ export interface CaroItemsFile {
   items: CaroItem[];
   /** concepto de imagen → crédito de la foto (public/caro/img/<concepto>.webp) */
   creditos?: Record<string, ImageCredit>;
+  /** Duelos curados (data/caro-duelos.json) y pares vetados */
+  duelos?: [string, string][];
+  vetados?: [string, string][];
 }
 
 /** Ítem como se escribe en data/caro.json (fuente de verdad, incluye no verificados). */
@@ -53,8 +75,10 @@ export type Guess = 'higher' | 'lower';
 export interface PricedRef {
   id: string;
   precio: number;
-  /** Categoría (solo al generar: se prefieren pares de la misma categoría) */
+  /** Categoría (solo al generar: para variar) */
   cat?: string;
+  /** Es de la vida en Chile (solo al generar) */
+  cl?: boolean;
 }
 
 /** Comparaciones del diario. */

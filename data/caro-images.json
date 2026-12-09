@@ -6,6 +6,20 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sunflower_oil_bottles_in_Dnipro.jpg",
     "spec": "sunflower oil bottle"
   },
+  "aceitunas-azapa": {
+    "archivo": "File:Aceitunas verdes y negras (España).jpg",
+    "autor": "Juan Emilio Prades Bel",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aceitunas_verdes_y_negras_(Espa%C3%B1a).jpg",
+    "spec": "Aceitunas negras"
+  },
+  "alfajores-entrelagos": {
+    "archivo": "File:Alfajores con manjar.jpg",
+    "autor": "Conyann2009",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Alfajores_con_manjar.jpg",
+    "spec": "Alfajores chilenos"
+  },
   "alto-del-carmen-jumbo": {
     "archivo": "File:Pisco-bottles-Chile.jpg",
     "autor": "Felipe Menanteau",
@@ -58,6 +72,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Plain_white_rice-min-min.jpg",
     "spec": "white rice grains"
   },
+  "as-italiano-domino": {
+    "archivo": "File:Barros Luco 20190525.jpg",
+    "autor": "Carlos Figueroa Rojas",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Barros_Luco_20190525.jpg",
+    "spec": "File:Barros Luco 20190525.jpg"
+  },
   "atun-jumbo": {
     "archivo": "File:Canned and packaged tuna on supermarket shelves.jpg",
     "autor": "Daniel Case",
@@ -93,12 +114,26 @@
     "url": "https://commons.wikimedia.org/wiki/File:Leon_Marino._Parque_Zool%C3%B3gico_Buin_Zoo.jpg",
     "spec": "Buin Zoo Chile"
   },
+  "bus-valparaiso": {
+    "archivo": "File:Terminal Rodoviario de Valparaíso (2023).jpg",
+    "autor": "LuisCG11",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Terminal_Rodoviario_de_Valpara%C3%ADso_(2023).jpg",
+    "spec": "Terminal Rodoviario Valparaíso"
+  },
   "cachantun-jumbo": {
     "archivo": "File:Mattoni sklo.jpg",
     "autor": "Jirka.h23",
     "licencia": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Mattoni_sklo.jpg",
     "spec": "sparkling mineral water glass"
+  },
+  "calzon-roto": {
+    "archivo": "File:Calzones rotos amb cafè i melmelada.jpg",
+    "autor": "Brunnaiz",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Calzones_rotos_amb_caf%C3%A8_i_melmelada.jpg",
+    "spec": "Calzones rotos"
   },
   "carne-molida-jumbo": {
     "archivo": "File:Hackfleisch-1.jpg",
@@ -114,6 +149,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Casillero_del_Diablo_wine.jpg",
     "spec": "Casillero del Diablo wine"
   },
+  "chorrillana-domino": {
+    "archivo": "File:Chorrillana.jpg",
+    "autor": "P R from Santiago, Chile",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chorrillana.jpg",
+    "spec": "Chorrillana"
+  },
   "coca-3l-jumbo": {
     "archivo": "File:15-09-26-RalfR-WLC-0098 - Coca-Cola glass bottle (Germany).jpg",
     "autor": "Ralf Roletschek",
@@ -128,6 +170,20 @@
     "url": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
     "logo": true,
     "spec": "logo:File:Coca-Cola logo.svg"
+  },
+  "cochayuyo": {
+    "archivo": "File:Sun-dried kelp (Durvillaea antarctica) - cut-away view.jpg",
+    "autor": "Avenue",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sun-dried_kelp_(Durvillaea_antarctica)_-_cut-away_view.jpg",
+    "spec": "Cochayuyo"
+  },
+  "completo-italiano-domino": {
+    "archivo": "File:Completo italiano.jpg",
+    "autor": "Paul Lowry",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Completo_italiano.jpg",
+    "spec": "Completo italiano"
   },
   "confort-jumbo": {
     "archivo": "File:Stacked rolls of toilet paper, Tunnicliff's Tavern.jpg",
@@ -166,6 +222,69 @@
     "logo": true,
     "spec": "logo:EA Sports FC logo"
   },
+  "empanada-don-guille": {
+    "archivo": "File:Empanadas De pino.JPG",
+    "autor": "Valeta",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Empanadas_De_pino.JPG",
+    "spec": "Empanadas de pino#2"
+  },
+  "empanada-lobos-de-ita": {
+    "archivo": "File:Empanada de pino.jpg",
+    "autor": "J B from Champaign, IL, USA",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Empanada_de_pino.jpg",
+    "spec": "Empanada de pino"
+  },
+  "entrada-altos-de-lircay": {
+    "archivo": "File:Laguna el Alto. Reserva Nacional Altos de Lircay 18.jpg",
+    "autor": "Natalia Reyes Escobar",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Laguna_el_Alto._Reserva_Nacional_Altos_de_Lircay_18.jpg",
+    "spec": "Altos de Lircay"
+  },
+  "entrada-conguillio": {
+    "archivo": "File:Araucaria araucana - Parque Nacional Conguillío por lautaroj - 001.jpg",
+    "autor": "lautaroj",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Araucaria_araucana_-_Parque_Nacional_Conguill%C3%ADo_por_lautaroj_-_001.jpg",
+    "spec": "Parque Nacional Conguillío"
+  },
+  "entrada-cueva-milodon": {
+    "archivo": "File:Cueva del Milodón, Puerto Natales, Chile2.jpg",
+    "autor": "Diego Delso",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cueva_del_Milod%C3%B3n,_Puerto_Natales,_Chile2.jpg",
+    "spec": "Cueva del Milodón"
+  },
+  "entrada-el-morado": {
+    "archivo": "File:Monumento Nacional El Morado-Glaciar El Morado.jpg",
+    "autor": "Chang Hyon Lee",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Monumento_Nacional_El_Morado-Glaciar_El_Morado.jpg",
+    "spec": "El Morado glaciar"
+  },
+  "entrada-pn-chiloe": {
+    "archivo": "File:Entrada Parque Nacional Chiloé A74106120240108.jpg",
+    "autor": "Rjcastillo",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Entrada_Parque_Nacional_Chilo%C3%A9_A74106120240108.jpg",
+    "spec": "Parque Nacional Chiloé"
+  },
+  "entrada-rio-clarillo": {
+    "archivo": "File:Río Clarillo.jpg",
+    "autor": "Osmar Valdebenito",
+    "licencia": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Clarillo.jpg",
+    "spec": "Río Clarillo"
+  },
+  "entrada-torres-del-paine": {
+    "archivo": "File:Cuernos del Paine in Torres del Paine National Park.jpg",
+    "autor": "Pedro Szekely from Los Angeles, USA",
+    "licencia": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
+    "spec": "Torres del Paine"
+  },
   "escudo-12-jumbo": {
     "archivo": "File:Lager beer in glass.jpg",
     "autor": "Bjarki Sigursveinsson",
@@ -186,6 +305,41 @@
     "licencia": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_measure_macro.jpg",
     "spec": "dry spaghetti"
+  },
+  "futbolito-la-pintana": {
+    "archivo": "File:Futbolito UC (Cancha principal).jpg",
+    "autor": "Paul526Sant",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Futbolito_UC_(Cancha_principal).jpg",
+    "spec": "Cancha de futbolito"
+  },
+  "futbolito-penalolen": {
+    "archivo": "File:1986 Baby Cancha.png",
+    "autor": "Arzarello",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:1986_Baby_Cancha.png",
+    "spec": "cancha de baby fútbol"
+  },
+  "futbolito-puerto-varas": {
+    "archivo": "File:2017-08-04 Sports field, Caminho Vale da Azinheira, Olhos de Água (2).JPG",
+    "autor": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2017-08-04_Sports_field,_Caminho_Vale_da_Azinheira,_Olhos_de_%C3%81gua_(2).JPG",
+    "spec": "artificial turf five-a-side football pitch"
+  },
+  "galeria-colo-colo-talca": {
+    "archivo": "File:Estadio Fiscal Talca.jpg",
+    "autor": "ElPabloRN",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Fiscal_Talca.jpg",
+    "spec": "Estadio Fiscal de Talca"
+  },
+  "galeria-u-coquimbo": {
+    "archivo": "File:Desfile 2 de Octubre Bicentenario Batalla Rancagua 01.JPG",
+    "autor": "Marco Antonio Correa Flores",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Desfile_2_de_Octubre_Bicentenario_Batalla_Rancagua_01.JPG",
+    "spec": "Estadio El Teniente Rancagua"
   },
   "game-pass-ultimate": {
     "archivo": "File:Xbox Game Pass new logo - colored version.svg",
@@ -216,6 +370,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hallulla_Chileno.jpg",
     "spec": "hallulla pan#1"
   },
+  "harina-tostada": {
+    "archivo": "File:Ulpo 1.JPG",
+    "autor": "Cristobal carrasco",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ulpo_1.JPG",
+    "spec": "Ulpo"
+  },
   "head-shoulders-jumbo": {
     "archivo": "File:Dove shampoo bottle in black background.jpg",
     "autor": "Ranjima np",
@@ -229,6 +390,13 @@
     "licencia": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Neapolitan.jpg",
     "spec": "neapolitan ice cream"
+  },
+  "huesillos-1kg": {
+    "archivo": "File:Dried yellow peaches.jpg",
+    "autor": "Fumikas Sagisavas",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dried_yellow_peaches.jpg",
+    "spec": "Dried peaches"
   },
   "huevos-12-jumbo": {
     "archivo": "File:Egg cartons with chicken eggs 03.jpg",
@@ -293,6 +461,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Ketchup_bottle_over_some_grass.jpg",
     "spec": "ketchup bottle"
   },
+  "kunstmann-torobayo": {
+    "archivo": "File:Kunstmann en Chile.jpg",
+    "autor": "Marcelo Costa",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kunstmann_en_Chile.jpg",
+    "spec": "Kunstmann cerveza"
+  },
   "lays-jumbo": {
     "archivo": "File:Potato-Chips.jpg",
     "autor": "Evan-Amos for those who dont know, this guy wrote this",
@@ -335,6 +510,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Block_of_butter_in_butter_dish.jpg",
     "spec": "butter block"
   },
+  "marquesina-u-coquimbo": {
+    "archivo": "File:Estadio Bicentenario El Teniente — Angostura.jpg",
+    "autor": "Benjamín Mejías",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Bicentenario_El_Teniente_%E2%80%94_Angostura.jpg",
+    "spec": "Estadio El Teniente#1"
+  },
   "marraqueta-jumbo": {
     "archivo": "File:Pan Batido en Viña del Mar.jpg",
     "autor": "OtterAM",
@@ -371,6 +553,27 @@
     "url": "https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg",
     "spec": "mayonnaise"
   },
+  "merken-los-boldos": {
+    "archivo": "File:Merkén.JPG",
+    "autor": "Jorge Barrios",
+    "licencia": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Merk%C3%A9n.JPG",
+    "spec": "Merkén"
+  },
+  "merval-puerto-limache": {
+    "archivo": "File:Xtrapolis Modular at Miramar Station.jpg",
+    "autor": "Felipe Arancibia",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Xtrapolis_Modular_at_Miramar_Station.jpg",
+    "spec": "Metro Valparaíso XTrapolis"
+  },
+  "merval-puerto-vina": {
+    "archivo": "File:Estación Hospital, Viña del Mar 20230828 02.jpg",
+    "autor": "Carlos Figueroa Rojas",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Hospital,_Vi%C3%B1a_del_Mar_20230828_02.jpg",
+    "spec": "Tren Merval Viña del Mar"
+  },
   "metro-bajo": {
     "archivo": "File:Tren NS-74 del Metro de Santiago, entre estaciones Los Héroes y Toesca.jpg",
     "autor": "ShootingStarMax",
@@ -392,6 +595,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Bus_de_RED_100%25_el%C3%A9ctrico_por_la_Alameda.jpg",
     "spec": "Bus Red Movilidad Santiago"
   },
+  "miel-chiloe": {
+    "archivo": "File:Polinización flor de ulmo.jpg",
+    "autor": "F. Hohmann",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Polinizaci%C3%B3n_flor_de_ulmo.jpg",
+    "spec": "Miel de ulmo"
+  },
   "milo-jumbo": {
     "archivo": "File:Australian milo.jpg",
     "autor": "Monkeyblue 03:04, 19 May 2007 (UTC)",
@@ -405,6 +615,20 @@
     "licencia": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Monster_Energy_drinks_09.jpg",
     "spec": "Monster Energy can"
+  },
+  "mote-huesillo-500": {
+    "archivo": "File:Mote con huesillo Fresco.JPG",
+    "autor": "Gianinanicole",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mote_con_huesillo_Fresco.JPG",
+    "spec": "Mote con huesillo#1"
+  },
+  "mote-huesillo-bidon": {
+    "archivo": "File:Mote con huesillo.jpg",
+    "autor": "Nellu Mazilu from Mobile, Terra, Sol, Milky Way",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mote_con_huesillo.jpg",
+    "spec": "Mote con huesillo"
   },
   "nescafe-tradicion-jumbo": {
     "archivo": "File:Nescafé logo 2014.svg",
@@ -450,6 +674,13 @@
     "licencia": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:Laundry_detergent_pods.jpg",
     "spec": "washing powder"
+  },
+  "pacifico-colo-colo-talca": {
+    "archivo": "File:Estadio Fiscal de Talca 2024.jpg",
+    "autor": "ElPabloRN",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Fiscal_de_Talca_2024.jpg",
+    "spec": "Estadio Fiscal de Talca#1"
   },
   "palta-hass-jumbo": {
     "archivo": "File:Avocado Hass - single and halved.jpg",
@@ -545,6 +776,20 @@
     "url": "https://commons.wikimedia.org/wiki/File:Santiago_Cable_Car.jpg",
     "spec": "Gran Torre Santiago Costanera Center"
   },
+  "sopaipillas-domino": {
+    "archivo": "File:Pebre con tomate.jpg",
+    "autor": "Sebastian Ignacio Saavedra Meza",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pebre_con_tomate.jpg",
+    "spec": "Sopaipillas pebre"
+  },
+  "sopaipillas-jumbo": {
+    "archivo": "File:Sopaipillas made in Ankara.jpg",
+    "autor": "E4024",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sopaipillas_made_in_Ankara.jpg",
+    "spec": "Sopaipillas"
+  },
   "spotify-duo": {
     "archivo": "File:Spotify icon.svg",
     "autor": "Font Awesome, Spotify",
@@ -609,6 +854,20 @@
     "licencia": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:Tomatoes_at_a_market_in_Maracaibo.jpg",
     "spec": "tomatoes market"
+  },
+  "tren-rancagua": {
+    "archivo": "File:Tren Rancagua-Estación Central en Estación Graneros.jpg",
+    "autor": "ISO 19600",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tren_Rancagua-Estaci%C3%B3n_Central_en_Estaci%C3%B3n_Graneros.jpg",
+    "spec": "Tren Rancagua EFE"
+  },
+  "tren-talca-constitucion": {
+    "archivo": "File:Passengers boarding a Buscarril train at Talca station, 1-2010.jpg",
+    "autor": "Vicuna R from Germany",
+    "licencia": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Passengers_boarding_a_Buscarril_train_at_Talca_station,_1-2010.jpg",
+    "spec": "Buscarril Talca"
   },
   "triton-jumbo": {
     "archivo": "File:Oreo-Two-Cookies.jpg",

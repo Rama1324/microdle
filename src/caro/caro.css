@@ -31,7 +31,7 @@ body[data-game='caro'] {
 }
 body[data-game='caro'] {
   --gamebar-h: 52px;
-  --controls-h: 132px;
+  --controls-h: 156px;
 }
 .progress {
   display: flex;
@@ -41,6 +41,10 @@ body[data-game='caro'] {
   font-size: var(--fs-2);
   font-weight: var(--w-strong);
   min-width: 0;
+  white-space: nowrap;
+}
+.gamebar .seg {
+  flex-shrink: 0;
 }
 .ticks {
   display: inline-flex;
@@ -197,6 +201,28 @@ body[data-game='caro'] {
   line-height: var(--lh-tight);
   text-wrap: balance;
 }
+/* Dónde rige el precio y en qué condición */
+.ctx {
+  display: block;
+  font-size: var(--fs-2);
+  color: var(--on-photo-2);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+.cuota {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 1px var(--s-2);
+  border: var(--hair) solid currentColor;
+  border-radius: var(--r-1);
+  font-family: var(--font-num);
+  font-size: var(--fs-1);
+  color: var(--on-photo);
+}
+.cuota[hidden] {
+  display: none;
+}
 .price {
   display: block;
   font-size: var(--fs-7);
@@ -322,6 +348,27 @@ body[data-game='caro'] {
   font-size: var(--fs-2);
   font-weight: var(--w-strong);
   text-align: center;
+}
+/* Porcentaje y fuentes: en segundo plano, a un clic */
+.sub {
+  margin: 0;
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+.sub[hidden] {
+  display: none;
+}
+.sub a {
+  color: inherit;
+}
+.sub .pct {
+  font-family: var(--font-num);
+}
+.progress .aciertos {
+  color: var(--ink-2);
+  font-weight: var(--w-text);
 }
 .phrase .ask {
   font-family: var(--font-display);
@@ -464,6 +511,9 @@ body[data-game='caro'] {
     align-items: center;
     max-width: 26ch;
   }
+  .cuota {
+    align-self: center;
+  }
   .side.is-logo {
     align-items: flex-end;
     background-size: min(55%, 300px) auto;
@@ -530,8 +580,12 @@ body[data-game='caro'] {
   .side {
     padding: var(--s-3);
   }
-  .cat {
+  .cat,
+  .cuota {
     display: none;
+  }
+  .ctx {
+    font-size: var(--fs-1);
   }
   .name {
     font-size: var(--fs-3);
@@ -553,8 +607,8 @@ body[data-game='caro'] {
   }
 }
 
-/* Celulares muy angostos (320 px): la barra de juego en una sola línea */
-@media (max-width: 374px) {
+/* Celulares (hasta 479 px): la barra de juego en una sola línea; los aciertos ya se ven en los cuadritos */
+@media (max-width: 479px) {
   .gamebar {
     padding: 0 var(--s-3);
     gap: var(--s-2);
@@ -563,6 +617,9 @@ body[data-game='caro'] {
     white-space: nowrap;
     font-size: var(--fs-1);
     gap: var(--s-1);
+  }
+  .progress .aciertos {
+    display: none;
   }
   .tick {
     width: 8px;

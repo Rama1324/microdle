@@ -2,19 +2,25 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  absurdPhrase,
   buildCaroShare,
   buildChain,
   CARO_EPOCH,
   CARO_SALT,
+  chileanDuels,
   decodeRef,
+  dificultad,
+  duelosFrom,
   farEnough,
   formatCLP,
   generateCaroDay,
   isCorrect,
+  MIN_CHILENOS,
   nextInfinite,
+  parKey,
+  pctMore,
   pricedPool,
-  ratio,
+  resolveDaily,
+  revealPhrase,
 } from '../src/caro/game';
 import { validateCaro } from '../src/caro/validate';
 import { entryForDay, extendSchedule, type ScheduleFile } from '../src/shared/schedule';
@@ -25,6 +31,9 @@ import type { CaroItemsFile, PricedRef } from '../src/caro/types';
 const items: CaroItemsFile = JSON.parse(readFileSync('public/caro/items.json', 'utf8'));
 const schedule: ScheduleFile = JSON.parse(readFileSync('public/caro/schedule.json', 'utf8'));
 const pool = pricedPool(items.items);
+const duelos = duelosFrom({ duelos: items.duelos ?? [], vetados: items.vetados });
+const byId = new Map(items.items.map((i) => [i.id, i]));
+const GLOBALES = new Set(['Tecnología', 'Suscripciones']);
 
 // ---------- reglas ----------
 test('comparación: más caro / más barato y empates', () => {
@@ -48,13 +57,17 @@ test('formato chileno de precios', () => {
   assert.equal(formatCLP(9468300), '$9.468.300');
 });
 
-test('comparación absurda', () => {
-  assert.equal(
-    absurdPhrase({ item: 'PS5', precio: 500000 }, { item: 'Big Mac', precio: 4000 }),
-    'Con lo que cuesta PS5 te compras 125 × Big Mac.',
-  );
-  assert.equal(absurdPhrase({ item: 'A', precio: 1000 }, { item: 'B', precio: 1300 }), 'B cuesta un 30% más que A.');
-  assert.match(absurdPhrase({ item: 'A', precio: 1000 }, { item: 'B', precio: 1000 }), /lo mismo/);
+test('frase del resultado: la diferencia en pesos, con artículo', () => {
+  const completo = { item: 'Completo italiano en Dominó', frase: 'el completo italiano', precio: 4950 };
+  const mote = { item: 'Mote', frase: 'el mote con huesillo envasado', precio: 2690 };
+  assert.equal(revealPhrase(mote, completo), 'El completo italiano cuesta $2.260 más que el mote con huesillo envasado.');
+  assert.equal(revealPhrase(completo, mote), 'El completo italiano cuesta $2.260 más que el mote con huesillo envasado.');
+  assert.match(revealPhrase(completo, { ...mote, precio: 4950 }), /exactamente lo mismo/);
+  // Sin frase, usa el nombre
+  assert.equal(revealPhrase({ item: 'A', precio: 1000 }, { item: 'B', precio: 1300 }), 'B cuesta $300 más que A.');
+  assert.equal(pctMore(1000, 1300), '30% más');
+  assert.equal(pctMore(1000, 12500), '12 veces más');
+  assert.equal(pctMore(1000, 1000), '');
 });
 
 test('texto para compartir sin spoilers', () => {
@@ -97,21 +110,41 @@ test('la dirección no es predecible: alternar ↑/↓ no es una estrategia gana
   assert.ok(sube > 0.38 && sube < 0.62, `"siempre más caro" acertaría ${(sube * 100).toFixed(1)}%`);
 });
 
-test('dificultad: las últimas comparaciones del día tienen precios más cercanos', () => {
-  const first: number[] = [];
-  const last: number[] = [];
-  let sameCat = 0;
-  let n = 0;
-  for (let seed = 0; seed < 300; seed++) {
-    const c = buildChain(pool, 11, mulberry32(seed))!;
-    first.push(...[1, 2].map((i) => ratio(c[i - 1].precio, c[i].precio)));
-    last.push(...[9, 10].map((i) => ratio(c[i - 1].precio, c[i].precio)));
-    for (let i = 1; i < c.length; i++, n++) if (c[i].cat === c[i - 1].cat) sameCat++;
+test('diario: al menos 8 de 10 duelos chilenos, dificultad alternada y variedad', () => {
+  const niveles = { facil: 0, media: 0, ajustada: 0 };
+  let tresIguales = 0;
+  let curados = 0;
+  for (let seed = 0; seed < 120; seed++) {
+    const c = buildChain(pool, 11, mulberry32(seed), new Set(), duelos)!;
+    assert.ok(chileanDuels(c) >= MIN_CHILENOS, `semilla ${seed}: ${chileanDuels(c)} duelos chilenos`);
+    assert.ok(c.filter((r) => GLOBALES.has(r.cat ?? '')).length <= 2, `semilla ${seed}: más de 2 cosas globales`);
+    for (let i = 2; i < c.length; i++) {
+      assert.ok(!(c[i].cat === c[i - 1].cat && c[i].cat === c[i - 2].cat), `semilla ${seed}: 3 seguidos de ${c[i].cat}`);
+    }
+    const lv = c.slice(1).map((r, i) => dificultad(c[i].precio, r.precio));
+    lv.forEach((l) => niveles[l]++);
+    for (let i = 2; i < lv.length; i++) if (lv[i] === lv[i - 1] && lv[i] === lv[i - 2]) tresIguales++;
+    for (let i = 1; i < c.length; i++) {
+      assert.ok(!duelos.vetados.has(parKey(c[i - 1].id, c[i].id)), `semilla ${seed}: armó el par vetado de la portada`);
+      if (duelos.pares.get(c[i - 1].id)?.has(c[i].id)) curados++;
+    }
   }
-  const med = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)];
-  console.log(`  razón mediana: comparaciones 1-2 = ${med(first).toFixed(2)}× · 9-10 = ${med(last).toFixed(2)}× · misma categoría ${((sameCat / n) * 100).toFixed(0)}%`);
-  assert.ok(med(last) < med(first), 'el final debe ser más parejo que el principio');
-  assert.ok(med(last) <= 1.6, `al final la razón mediana es ${med(last).toFixed(2)}×`);
+  console.log(`  niveles: ${JSON.stringify(niveles)} · rachas de 3 iguales: ${tresIguales} · duelos curados: ${curados} en 120 días`);
+  for (const n of Object.values(niveles)) assert.ok(n > 120 * 10 * 0.15, 'los tres niveles aparecen seguido');
+  assert.ok(tresIguales < 120, 'casi nunca tres duelos seguidos del mismo nivel');
+  assert.ok(curados >= 120, 'en promedio al menos un duelo curado por día');
+});
+
+test('partida empezada: conserva sus ítems aunque cambie o se achique el catálogo', () => {
+  const refs = entryForDay(schedule, dayIndex(CARO_EPOCH), CARO_SALT)!.map(decodeRef);
+  const first = resolveDaily(undefined, refs, byId)!;
+  assert.equal(first.length, 11);
+  // El catálogo se actualiza: un precio cambia y otro ítem desaparece
+  const changed = new Map(byId);
+  changed.set(refs[0].id, { ...byId.get(refs[0].id)!, precio: byId.get(refs[0].id)!.precio * 2, item: 'Otro nombre' });
+  changed.delete(refs[1].id);
+  assert.equal(resolveDaily(undefined, refs, changed), null, 'sin la partida guardada, faltaría un ítem');
+  assert.deepEqual(resolveDaily(first, refs, changed), first, 'con la partida guardada, todo sigue igual');
 });
 
 test('cadena imposible → null (no inventa)', () => {
@@ -127,13 +160,16 @@ test('infinito: el siguiente siempre difiere ≥10% y no repite mientras haya op
   const rng = mulberry32(7);
   let cur = pool[0];
   const used = new Set([cur.id]);
+  let chilenos = 0;
   for (let i = 0; i < 25; i++) {
-    const n = nextInfinite(pool, cur, used, rng)!;
+    const n = nextInfinite(pool, cur, used, rng, i, duelos)!;
+    if (n.cl && cur.cl) chilenos++;
     assert.ok(farEnough(cur.precio, n.precio));
     assert.ok(!used.has(n.id) || used.size >= pool.length - 5);
     used.add(n.id);
     cur = n;
   }
+  assert.ok(chilenos >= 15, `infinito: ${chilenos} de 25 duelos chilenos`);
 });
 
 // ---------- schedule (datos reales) ----------
@@ -146,6 +182,15 @@ test('schedule de Caro: hoy existe y todos los días cumplen las reglas', () => 
     assert.equal(new Set(refs.map((r) => r.id)).size, 11, `día ${d} sin repetidos`);
     for (const r of refs) assert.ok(ids.has(r.id), `día ${d}: ${r.id} publicado`);
     for (let i = 1; i < refs.length; i++) assert.ok(farEnough(refs[i - 1].precio, refs[i].precio), `día ${d} par ${i}`);
+  }
+});
+
+test('schedule de Caro: los días nuevos (desde pasado mañana) cumplen los 8 duelos chilenos', () => {
+  const today = dayIndex(CARO_EPOCH);
+  const cl = new Map(pool.map((p) => [p.id, p]));
+  for (let d = today + 2; d <= today + 30; d++) {
+    const refs = entryForDay(schedule, d, CARO_SALT)!.map((s) => cl.get(decodeRef(s).id) ?? decodeRef(s));
+    assert.ok(chileanDuels(refs) >= MIN_CHILENOS, `día ${d}: ${chileanDuels(refs)} duelos chilenos`);
   }
 });
 
@@ -185,7 +230,26 @@ const base = {
   fechaPrecio: '2026-11-01',
   imagen: '',
   verificado: true,
+  corto: 'Algo',
+  frase: 'el algo',
+  lugar: 'Santiago',
+  detalle: '1 unidad',
+  chile: true,
 };
+
+test('validador: lo publicado necesita nombre corto, lugar, detalle y si es chileno', () => {
+  for (const campo of ['corto', 'frase', 'lugar', 'detalle', 'chile']) {
+    const { [campo as 'corto']: _quitado, ...sin } = base;
+    assert.equal(validateCaro([sin], '2026-11-11').errors.length, 1, campo);
+  }
+});
+
+test('validador: una cuota debe ser el total dividido', () => {
+  const cuota = { total: 37000, entre: 14, concepto: 'arriendo de 1 hora de futbolito' };
+  assert.deepEqual(validateCaro([{ ...base, precio: 2643, cuota }], '2026-11-11').errors, []);
+  assert.equal(validateCaro([{ ...base, precio: 2600, cuota }], '2026-11-11').errors.length, 1);
+  assert.equal(validateCaro([{ ...base, precio: 2643, cuota: { ...cuota, entre: 1 } }], '2026-11-11').errors.length, 1);
+});
 
 test('validador: un ítem verificado sin precio, fuente, url o fecha hace fallar', () => {
   for (const [campo, valor] of [
@@ -235,7 +299,7 @@ test('validador: data/caro.json real pasa y publica exactamente items.json', () 
 test('caro: lo retirado no entra en partidas nuevas y el historial se publica', async () => {
   const { pricedPool } = await import('../src/caro/game');
   const { validateCaro } = await import('../src/caro/validate');
-  const base = { unidad: 'CLP', categoria: 'X', fuente: 'Tienda', fuenteUrl: 'https://ejemplo.cl/p', fechaPrecio: '2026-12-01', imagen: '', verificado: true };
+  const base = { unidad: 'CLP', categoria: 'X', fuente: 'Tienda', fuenteUrl: 'https://ejemplo.cl/p', fechaPrecio: '2026-12-01', imagen: '', verificado: true, corto: 'A', frase: 'la A', lugar: 'Chile', detalle: '1', chile: true };
   const { errors, published } = validateCaro(
     [
       { ...base, id: 'a', item: 'A', precio: 100, historial: [{ precio: 90, fecha: '2026-11-01', fuente: 'Tienda', fuenteUrl: 'https://ejemplo.cl/s' }] },

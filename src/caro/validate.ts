@@ -34,6 +34,30 @@ function validUrl(s: string): boolean {
   }
 }
 
+/** Nombre corto, frase, lugar y detalle: obligatorios en lo publicado (la tarjeta los muestra). */
+function textos(raw: CaroSourceItem, where: string, errors: string[]) {
+  const out: Pick<CaroItem, 'corto' | 'frase' | 'lugar' | 'detalle' | 'chile'> = {};
+  for (const k of ['corto', 'frase', 'lugar', 'detalle'] as const) {
+    const v = raw[k];
+    if (typeof v !== 'string' || !v.trim()) errors.push(`${where}: falta "${k}"`);
+    else out[k] = v.trim();
+  }
+  if (typeof raw.chile !== 'boolean') errors.push(`${where}: falta "chile" (true si es de la vida en Chile)`);
+  else out.chile = raw.chile;
+  return out;
+}
+
+/** Cuota: el precio publicado es el total dividido entre `entre`, redondeado. */
+function cuota(raw: CaroSourceItem, where: string, errors: string[]) {
+  const c = raw.cuota!;
+  if (!Number.isInteger(c.total) || c.total <= 0 || !Number.isInteger(c.entre) || c.entre < 2 || !c.concepto?.trim()) {
+    errors.push(`${where}: cuota incompleta (total, entre ≥ 2 y concepto)`);
+  } else if (Math.round(c.total / c.entre) !== raw.precio) {
+    errors.push(`${where}: el precio debe ser ${Math.round(c.total / c.entre)} (${c.total} ÷ ${c.entre})`);
+  }
+  return { total: c.total, entre: c.entre, concepto: c.concepto?.trim() ?? '' };
+}
+
 export function validateCaro(source: unknown, today: string): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -100,6 +124,8 @@ export function validateCaro(source: unknown, today: string): ValidationResult {
           }
         : {}),
       ...(raw.retirado === true ? { retirado: true } : {}),
+      ...textos(raw, where, errors),
+      ...(raw.cuota ? { cuota: cuota(raw, where, errors) } : {}),
     });
   });
 

@@ -1,0 +1,27 @@
+{
+  "_nota": "Duelos pensados a mano: el juego los prefiere cuando aparece uno de los dos. 'vetados' nunca se arman (el ejemplo de la portada).",
+  "duelos": [
+    ["completo-italiano-domino", "mote-huesillo-500"],
+    ["empanada-lobos-de-ita", "marraqueta-jumbo"],
+    ["galeria-u-coquimbo", "bus-valparaiso"],
+    ["futbolito-la-pintana", "as-italiano-domino"],
+    ["futbolito-penalolen", "empanada-lobos-de-ita"],
+    ["chorrillana-domino", "entrada-torres-del-paine"],
+    ["tren-talca-constitucion", "bus-valparaiso"],
+    ["merval-puerto-vina", "metro-punta"],
+    ["calzon-roto", "micro-adulto"],
+    ["huesillos-1kg", "alto-del-carmen-jumbo"],
+    ["mote-huesillo-bidon", "pacifico-colo-colo-talca"],
+    ["merken-los-boldos", "completo-italiano-domino"],
+    ["entrada-rio-clarillo", "bus-valparaiso"],
+    ["galeria-colo-colo-talca", "tren-rancagua"],
+    ["entrada-conguillio", "cristal-sixpack"],
+    ["sopaipillas-domino", "sopaipillas-jumbo"],
+    ["miel-chiloe", "entrada-pn-chiloe"],
+    ["empanada-don-guille", "kunstmann-torobayo"],
+    ["aceitunas-azapa", "futbolito-puerto-varas"],
+    ["entrada-el-morado", "merval-puerto-limache"],
+    ["galeria-colo-colo-talca", "entrada-conguillio"]
+  ],
+  "vetados": [["completo-italiano-domino", "bus-valparaiso"]]
+}

@@ -45,6 +45,10 @@ function microCard(): string {
     </li>`;
 }
 
+/**
+ * Tarjeta de Caro: un ejemplo chileno fijo. Ese par está vetado en el generador
+ * (data/caro-duelos.json → "vetados"), así que nunca adelanta un duelo del diario.
+ */
 function caroCard(): string {
   const g = GAMES.caro;
   const day = dayIndex(g.epoch);
@@ -58,8 +62,8 @@ function caroCard(): string {
     <li class="card card-caro">
       <a class="card-link receipt" href="${g.path}/">
         <span class="receipt-top label"><span>${g.title}</span><span>N° ${String(n).padStart(4, '0')}</span></span>
-        <span class="receipt-row"><span>Esto</span><span>?</span></span>
-        <span class="receipt-row"><span>¿O esto?</span><span>?</span></span>
+        <span class="receipt-row"><span>Completo italiano</span><span>$ ?</span></span>
+        <span class="receipt-row"><span>¿O el bus a Valparaíso?</span><span>$ ?</span></span>
         <span class="receipt-total"><span class="card-status label">${status}</span><span class="receipt-amt">$ ???</span></span>
       </a>
     </li>`;
