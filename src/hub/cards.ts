@@ -11,6 +11,8 @@ import { loadCachaiDaily } from '../cachai/state';
 import { loadAndenDaily } from '../anden/state';
 import { loadCompletoDaily } from '../completo/state';
 import { GOAL_KM, fmtKm, totalKm } from '../completo/game';
+import { loadTocateDaily } from '../tocateuna/state';
+import { CORTES, segundosGanados } from '../tocateuna/game';
 
 // ---------- tarjetas ----------
 /** Estado del día; si algo falla al leer, la tarjeta igual se muestra (sin estado). */
@@ -167,12 +169,40 @@ function carretera(): string {
   </svg>`;
 }
 
+/** Tócate Una: etiqueta de disco y la franja de seis cortes, con el primero sonando. */
+function tocateCard(): string {
+  const g = GAMES.tocateuna;
+  const day = dayIndex(g.epoch);
+  const n = puzzleNumber(day);
+  const d = safe(() => loadTocateDaily(day), null);
+  let status = `#${n} · por jugar`;
+  const s = d ? segundosGanados(d.intentos) : null;
+  if (d?.status === 'won') status = `✓ #${n} · la sacó en&nbsp;${s}&nbsp;s`;
+  else if (d?.status === 'lost') status = `✓ #${n} · completado`;
+  else if (d?.intentos.length) status = `#${n} · en curso&nbsp;${d.intentos.length}/6`;
+  const total = CORTES[CORTES.length - 1];
+  const franja = CORTES.map((c, i) => `<i style="flex:${c - (CORTES[i - 1] ?? 0)}"${i === 0 ? ' class="on"' : ''}></i>`).join('');
+  return `
+    <li class="card card-tocate">
+      <a class="card-link" href="${g.path}/">
+        <span class="disc" aria-hidden="true"><span class="disc-l">1 s</span></span>
+        <span class="card-body">
+          <span class="card-title">${g.title}</span>
+          <span class="card-tag">${g.tagline}</span>
+          <span class="mini-franja" aria-hidden="true" data-total="${total}">${franja}</span>
+          <span class="card-status label">${status}</span>
+        </span>
+      </a>
+    </li>`;
+}
+
 const RENDER: Record<GameId, () => string> = {
   micro: microCard,
   caro: caroCard,
   cachai: cachaiCard,
   anden: andenCard,
   completo: completoCard,
+  tocateuna: tocateCard,
 };
 
 /** HTML de las tarjetas, en el orden de la portada, sin las de `except`. */

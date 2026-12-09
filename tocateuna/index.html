@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Adivina la canción chilena en 1 segundo · Tócate Una | %SITE_NAME%</title>
+    <meta name="description" content="¿Sacas la canción chilena en 1 segundo? Escucha un fragmento, adivina el tema y, si no, escucha un poco más: 1, 2, 4, 7, 11 y 16 segundos." />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%SITE_URL%/tocateuna/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="Tócate Una — ¿sacas la canción chilena en 1 segundo?" />
+    <meta property="og:description" content="La canción chilena del día, en fragmentos de 1 a 16 segundos." />
+    <meta property="og:url" content="%SITE_URL%/tocateuna/" />
+    <meta property="og:image" content="%SITE_URL%/tocateuna/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tócate Una — ¿sacas la canción chilena en 1 segundo?" />
+    <meta name="twitter:description" content="La canción chilena del día, en fragmentos de 1 a 16 segundos." />
+    <meta name="twitter:image" content="%SITE_URL%/tocateuna/og.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/chivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/chivo-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- theme-script -->
+  </head>
+  <body data-game="tocateuna">
+    <a class="skip" href="#btn-play">Saltar al juego</a>
+
+    <header class="top">
+      <div class="top-side">
+        <a class="icon-btn" href="/" id="btn-home" aria-label="Volver a %SITE_NAME%" title="Todos los juegos"></a>
+        <button type="button" class="icon-btn" id="btn-help" aria-label="Cómo jugar" title="Cómo jugar"></button>
+      </div>
+      <h1 class="brand"><span class="brand-dot" aria-hidden="true"></span>Tócate Una</h1>
+      <div class="top-side right">
+        <button type="button" class="icon-btn" id="btn-stats" aria-label="Estadísticas" title="Estadísticas"></button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Ajustes" title="Ajustes"></button>
+      </div>
+    </header>
+
+    <div id="new-day" class="new-day" role="status" hidden>Ya hay canción nueva — <a href="?hoy">jugar</a></div>
+
+    <main class="tocate" id="game">
+      <p class="edicion"><span id="edicion">Tócate Una</span><span id="intento-n"></span></p>
+      <h2 class="pregunta">¿Sacas la canción chilena en <span class="num" id="preg-seg">1 segundo</span>?</h2>
+
+      <section class="player" id="player" aria-label="Reproductor">
+        <button type="button" class="play" id="btn-play" aria-label="Escuchar 1 segundo" disabled>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          <svg class="ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
+        </button>
+        <div class="player-side">
+          <div class="cortes" id="cortes" aria-hidden="true"></div>
+          <div class="escalas" id="escalas" aria-hidden="true"></div>
+          <p class="tiempo" id="tiempo" aria-live="off">Cargando audio…</p>
+        </div>
+      </section>
+      <p class="audio-error" id="audio-error" role="alert" hidden>
+        No se pudo cargar el audio. No gastaste ningún intento.
+        <button type="button" class="btn btn-sm" id="btn-retry">Reintentar</button>
+      </p>
+
+      <form class="buscar" id="form" autocomplete="off">
+        <label class="sr-only" for="q">Título o artista</label>
+        <div class="combo">
+          <input id="q" type="text" placeholder="Título o artista…" role="combobox" aria-autocomplete="list" aria-controls="sugs" aria-expanded="false" spellcheck="false" enterkeyhint="go" />
+          <ul class="sugs" id="sugs" role="listbox" aria-label="Canciones" hidden></ul>
+        </div>
+        <div class="acciones">
+          <button type="button" class="btn" id="btn-mas">Escuchar más <span class="num" id="mas-seg">+1 s</span></button>
+          <button type="submit" class="btn btn-primary" id="btn-probar">Probar</button>
+        </div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </form>
+
+      <ol class="historial" id="historial" aria-label="Intentos"></ol>
+
+      <section class="reveal" id="reveal" hidden aria-live="polite"></section>
+      <section class="sin-cancion" id="sin-cancion" hidden></section>
+    </main>
+
+    <footer class="foot">
+      <p><a href="/">← Más juegos en %SITE_NAME%</a></p>
+      <p>Solo usamos grabaciones con licencia o autorización para este juego. Créditos de cada audio al terminar la partida · <a href="/tocateuna/creditos.html">todos los créditos</a> (contiene respuestas).</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+    <dialog id="dlg-help" aria-labelledby="help-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="help-title">Cómo jugar</h2>
+        <p>Hay una <strong>canción chilena del día</strong>, la misma para todos.</p>
+        <p>Aprieta <strong>Play</strong> y escucha 1 segundo. Puedes repetirlo las veces que quieras: no gasta intentos.</p>
+        <p>Escribe el título o el artista, elige la canción de la lista y aprieta <strong>Probar</strong>. Si fallas, o si aprietas <strong>Escuchar más</strong>, se desbloquea un fragmento más largo, siempre desde el mismo punto:</p>
+        <p class="help-cortes num">1 s · 2 s · 4 s · 7 s · 11 s · 16 s</p>
+        <p>Tienes seis intentos. Al final ves qué grabación escuchaste y dónde oírla completa.</p>
+        <p class="muted small">Si es una canción tradicional con muchas versiones, vale el título aunque conozcas otra grabación.</p>
+        <button type="button" class="btn btn-primary btn-block" data-close>Jugar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-stats" aria-labelledby="stats-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="stats-title">Estadísticas</h2>
+        <div id="stats-body"></div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-settings" aria-labelledby="settings-title">
+      <div class="dlg">
+        <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
+        <h2 id="settings-title">Ajustes</h2>
+        <fieldset class="setting">
+          <legend>Tema</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="theme" value="auto" /> <span>Automático</span></label>
+            <label><input type="radio" name="theme" value="light" /> <span>Claro</span></label>
+            <label><input type="radio" name="theme" value="dark" /> <span>Oscuro</span></label>
+          </div>
+        </fieldset>
+        <label class="setting setting-row">
+          <span>
+            <strong>Vibración</strong>
+            <small class="muted">Una vibración corta al responder, en celulares que la tienen.</small>
+          </span>
+          <input type="checkbox" id="opt-haptics" class="switch" />
+        </label>
+        <p class="muted small" id="data-version"></p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/tocateuna/main.ts"></script>
+  </body>
+</html>

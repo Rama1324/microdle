@@ -1,0 +1,871 @@
+{
+  "_nota": "Catálogo editorial de Tócate Una. Solo las canciones con estado \"publicada\" (audio con licencia verificada) entran al calendario; las \"pendiente\" sirven para el buscador y esperan autorización. Créditos verificados en MusicBrainz el 2026-12-09.",
+  "semanaMuestra": {
+    "_nota": "Semana editorial propuesta para cuando haya audio autorizado. Alterna generaciones y estilos; los segundos de inicio se definen escuchando la grabación autorizada.",
+    "ids": [
+      "run-run-se-fue-pa-l-norte-violeta-parra",
+      "una-noche-en-medellin-cris-mj",
+      "tren-al-sur-los-prisioneros",
+      "el-galeon-espanol-la-sonora-de-tommy-rey",
+      "te-recuerdo-amanda-victor-jara",
+      "tu-falta-de-querer-mon-laferte",
+      "gata-only-floyymenor"
+    ]
+  },
+  "canciones": [
+    {
+      "id": "himno-nacional",
+      "titulo": "Himno Nacional de Chile",
+      "artistas": [
+        "Gobierno de Chile (versión cantada)"
+      ],
+      "alias": [
+        "Himno Nacional",
+        "Himno de Chile",
+        "Canción Nacional",
+        "Canción Nacional de Chile",
+        "Dulce patria"
+      ],
+      "genero": "himno",
+      "tradicional": true,
+      "creditos": "Música: Ramón Carnicer (1789-1855). Letra: Eusebio Lillo (1826-1910). Obra en dominio público.",
+      "estado": "publicada",
+      "audio": {
+        "archivo": "/tocateuna/audio/7c3e0420e39e.mp3",
+        "inicio": 0.3,
+        "duracion": 17.5,
+        "version": "Versión cantada con orquesta del kit audiovisual del Gobierno de Chile 2022-2026",
+        "fuente": "Wikimedia Commons · Gob 2022-2026 Material audiovisual Himno Nacional Cantado.mp3",
+        "fuenteUrl": "https://commons.wikimedia.org/wiki/File:Gob_2022-2026_Material_audiovisual_Himno_Nacional_Cantado.mp3",
+        "autoria": "Gobierno de Chile",
+        "licencia": "CC BY 3.0 CL",
+        "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/cl/",
+        "permiso": "Grabación publicada por el Gobierno de Chile bajo CC BY 3.0 Chile (plantilla {{CC-GobCL}} en Wikimedia Commons; origen kitdigital.gob.cl). Composición en dominio público. Cambios: recortada a los primeros 17,5 s y recodificada a MP3 128 kb/s.",
+        "revisado": "2026-12-09"
+      },
+      "escuchar": {
+        "texto": "Escúchalo completo en Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Gob_2022-2026_Material_audiovisual_Himno_Nacional_Cantado.mp3"
+      }
+    },
+    {
+      "id": "run-run-se-fue-pa-l-norte-violeta-parra",
+      "titulo": "Run Run se fue pa'l norte",
+      "artistas": [
+        "Violeta Parra"
+      ],
+      "alias": [
+        "Run run se fue pal norte",
+        "Run run se fue para el norte",
+        "Run run"
+      ],
+      "genero": "folclor",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "4ee4f0a6-2fea-4bde-9323-b3bfceb38274",
+        "creditoMB": "Violeta Parra",
+        "tituloMB": "Run Run se fue pa’l norte",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "gracias-a-la-vida-violeta-parra",
+      "titulo": "Gracias a la vida",
+      "artistas": [
+        "Violeta Parra"
+      ],
+      "alias": [],
+      "genero": "folclor",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "c15c0c57-bb40-4470-9e80-63995e744cf8",
+        "creditoMB": "Violeta Parra",
+        "tituloMB": "GRACIAS A LA VIDA",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "volver-a-los-17-violeta-parra",
+      "titulo": "Volver a los 17",
+      "artistas": [
+        "Violeta Parra"
+      ],
+      "alias": [
+        "Volver a los diecisiete"
+      ],
+      "genero": "folclor",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "aa6ff3e4-160e-4669-98a3-a269dd51e594",
+        "creditoMB": "Violeta Parra",
+        "tituloMB": "Volver A Los 17",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "chile-lindo-los-huasos-quincheros",
+      "titulo": "Chile lindo",
+      "artistas": [
+        "Los Huasos Quincheros"
+      ],
+      "alias": [],
+      "genero": "folclor",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "7a036341-d8b4-41ab-ab18-c3424f90376e",
+        "creditoMB": "Los Huasos Quincheros",
+        "tituloMB": "Chile Lindo",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "si-vas-para-chile-los-huasos-quincheros",
+      "titulo": "Si vas para Chile",
+      "artistas": [
+        "Los Huasos Quincheros"
+      ],
+      "alias": [],
+      "genero": "folclor",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "fb85c2b5-173e-40f5-bfe1-83d1b7a9102d",
+        "creditoMB": "Los Huasos Quincheros",
+        "tituloMB": "Si vas para Chile [Vals]",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "te-recuerdo-amanda-victor-jara",
+      "titulo": "Te recuerdo Amanda",
+      "artistas": [
+        "Víctor Jara"
+      ],
+      "alias": [],
+      "genero": "nueva-cancion",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "83d1d56c-cb32-47b1-b359-a666e1035cd4",
+        "creditoMB": "Víctor Jara",
+        "tituloMB": "Te recuerdo Amanda",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "el-derecho-de-vivir-en-paz-victor-jara",
+      "titulo": "El derecho de vivir en paz",
+      "artistas": [
+        "Víctor Jara"
+      ],
+      "alias": [],
+      "genero": "nueva-cancion",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "68b6520f-4816-4c87-b795-82773174c30d",
+        "creditoMB": "Víctor Jara",
+        "tituloMB": "El derecho de vivir en paz",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "el-pueblo-unido-jamas-sera-vencido-quilapayun",
+      "titulo": "El pueblo unido jamás será vencido",
+      "artistas": [
+        "Quilapayún"
+      ],
+      "alias": [
+        "El pueblo unido"
+      ],
+      "genero": "nueva-cancion",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "c700f2b2-4805-4ad2-af78-af2df262e569",
+        "creditoMB": "Quilapayún & Agit Prop",
+        "tituloMB": "El pueblo unido jamás será vencido",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "arriba-en-la-cordillera-patricio-manns",
+      "titulo": "Arriba en la cordillera",
+      "artistas": [
+        "Patricio Manns"
+      ],
+      "alias": [],
+      "genero": "nueva-cancion",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "9da3e88c-9895-4025-bfa2-32a68300621d",
+        "creditoMB": "Patricio Manns",
+        "tituloMB": "Arriba en la cordillera",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "mira-ninita-los-jaivas",
+      "titulo": "Mira niñita",
+      "artistas": [
+        "Los Jaivas"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "631cec1f-4961-4291-b467-237fc8f49b61",
+        "creditoMB": "Los Jaivas",
+        "tituloMB": "Mira niñita",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "todos-juntos-los-jaivas",
+      "titulo": "Todos juntos",
+      "artistas": [
+        "Los Jaivas"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "9f9e5073-8014-4c5b-86a5-d9d469555e9d",
+        "creditoMB": "Los Jaivas",
+        "tituloMB": "Todos juntos",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "sube-a-nacer-conmigo-hermano-los-jaivas",
+      "titulo": "Sube a nacer conmigo hermano",
+      "artistas": [
+        "Los Jaivas"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "d746f165-0bd9-407c-8c09-c42ff1b32c98",
+        "creditoMB": "Los Jaivas",
+        "tituloMB": "Sube a nacer conmigo hermano",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "el-baile-de-los-que-sobran-los-prisioneros",
+      "titulo": "El baile de los que sobran",
+      "artistas": [
+        "Los Prisioneros"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "dd520445-007e-47f1-b5e9-f2b6eaff659f",
+        "creditoMB": "Los Prisioneros",
+        "tituloMB": "El baile de los que sobran",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "tren-al-sur-los-prisioneros",
+      "titulo": "Tren al sur",
+      "artistas": [
+        "Los Prisioneros"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "344a3096-6646-45b5-8885-12ef0365cd9c",
+        "creditoMB": "Los Prisioneros",
+        "tituloMB": "Tren al sur",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "estrechez-de-corazon-los-prisioneros",
+      "titulo": "Estrechez de corazón",
+      "artistas": [
+        "Los Prisioneros"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "b965f0a1-2261-4e91-9659-2a6462ef65e9",
+        "creditoMB": "Los Prisioneros",
+        "tituloMB": "Estrechez de corazón",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "we-are-sudamerican-rockers-los-prisioneros",
+      "titulo": "We Are Sudamerican Rockers",
+      "artistas": [
+        "Los Prisioneros"
+      ],
+      "alias": [
+        "Sudamerican Rockers"
+      ],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "e63ab0a7-f24a-4ae9-bfa1-fa8a36804665",
+        "creditoMB": "Los Prisioneros",
+        "tituloMB": "We are sudamerican rockers",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "dejate-caer-los-tres",
+      "titulo": "Déjate caer",
+      "artistas": [
+        "Los Tres"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "9e64daba-fb8e-4eef-aa46-94844d0e09ec",
+        "creditoMB": "Los Tres",
+        "tituloMB": "Déjate caer",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "la-espada-la-pared-los-tres",
+      "titulo": "La espada & la pared",
+      "artistas": [
+        "Los Tres"
+      ],
+      "alias": [
+        "La espada y la pared"
+      ],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "dffda9ee-2c5a-4cbd-832b-1f08e18255f1",
+        "creditoMB": "Los Tres",
+        "tituloMB": "La Espada & La Pared",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "un-amor-violento-los-tres",
+      "titulo": "Un amor violento",
+      "artistas": [
+        "Los Tres"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "a8651a9b-92a4-4d3a-b793-d3c093968f60",
+        "creditoMB": "Los Tres",
+        "tituloMB": "Un amor violento",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "el-duelo-la-ley",
+      "titulo": "El duelo",
+      "artistas": [
+        "La Ley"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "8946c555-e08f-4cb2-835e-6e759d8f4ffe",
+        "creditoMB": "La Ley",
+        "tituloMB": "El Duelo",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "mil-caminos-lucybell",
+      "titulo": "Mil caminos",
+      "artistas": [
+        "Lucybell"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "df66e0b4-c8e4-4823-bf3e-25661c1fa872",
+        "creditoMB": "Lucybell",
+        "tituloMB": "Mil caminos",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "sinfonia-de-cuna-chancho-en-piedra",
+      "titulo": "Sinfonía de cuna",
+      "artistas": [
+        "Chancho en Piedra"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "d5e6297a-d578-4a2e-913d-4667bf575e7d",
+        "creditoMB": "Chancho en Piedra",
+        "tituloMB": "Sinfonía de cuna",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "llueve-sobre-la-ciudad-los-bunkers",
+      "titulo": "Llueve sobre la ciudad",
+      "artistas": [
+        "Los Bunkers"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "a8b3fa21-4e7e-4f63-918f-31f058570b87",
+        "creditoMB": "Los Bunkers",
+        "tituloMB": "Llueve sobre la ciudad",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "ven-aqui-los-bunkers",
+      "titulo": "Ven aquí",
+      "artistas": [
+        "Los Bunkers"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "d9acbe12-474b-4153-b9c1-de643585db4b",
+        "creditoMB": "Los Bunkers",
+        "tituloMB": "Ven aquí",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "bailando-solo-los-bunkers",
+      "titulo": "Bailando solo",
+      "artistas": [
+        "Los Bunkers"
+      ],
+      "alias": [],
+      "genero": "rock",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "6e9e8011-3088-4066-a991-a3393dbd8929",
+        "creditoMB": "Los Bunkers",
+        "tituloMB": "Bailando solo",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "el-hombre-que-yo-amo-myriam-hernandez",
+      "titulo": "El hombre que yo amo",
+      "artistas": [
+        "Myriam Hernández"
+      ],
+      "alias": [],
+      "genero": "pop",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "80eec0df-8efa-4d57-b564-78cab8f46451",
+        "creditoMB": "Myriam Hernández",
+        "tituloMB": "El hombre que yo amo",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "peces-francisca-valenzuela",
+      "titulo": "Peces",
+      "artistas": [
+        "Francisca Valenzuela"
+      ],
+      "alias": [],
+      "genero": "pop",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "fc93230c-f5df-478d-bf2a-c01ba92b1d94",
+        "creditoMB": "Francisca Valenzuela",
+        "tituloMB": "Peces",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "tu-falta-de-querer-mon-laferte",
+      "titulo": "Tu falta de querer",
+      "artistas": [
+        "Mon Laferte"
+      ],
+      "alias": [],
+      "genero": "pop",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "5362eba3-196f-4c24-9ad4-c26a49b05604",
+        "creditoMB": "Mon Laferte",
+        "tituloMB": "Tu falta de querer",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "amarrame-mon-laferte",
+      "titulo": "Amárrame",
+      "artistas": [
+        "Mon Laferte",
+        "Juanes"
+      ],
+      "alias": [],
+      "genero": "pop",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "b0ca4a6b-4f8e-462e-910f-0dd9d048035a",
+        "creditoMB": "Mon Laferte con Juanes",
+        "tituloMB": "Amárrame",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "hambre-gepe",
+      "titulo": "Hambre",
+      "artistas": [
+        "Gepe",
+        "Wendy Sulca"
+      ],
+      "alias": [],
+      "genero": "pop",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "196d8afd-9bba-41af-b977-21551bb05602",
+        "creditoMB": "Gepe feat. Wendy Sulca",
+        "tituloMB": "Hambre",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "1977-ana-tijoux",
+      "titulo": "1977",
+      "artistas": [
+        "Ana Tijoux"
+      ],
+      "alias": [
+        "Mil novecientos setenta y siete"
+      ],
+      "genero": "urbano",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "b65652f1-fb12-4127-baef-7b3dc87a9e6a",
+        "creditoMB": "Ana Tijoux",
+        "tituloMB": "1977",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "somos-sur-ana-tijoux",
+      "titulo": "Somos sur",
+      "artistas": [
+        "Ana Tijoux",
+        "Shadia Mansour"
+      ],
+      "alias": [],
+      "genero": "urbano",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "4cd3170f-61b7-461c-905e-5e0ec05d2532",
+        "creditoMB": "Ana Tijoux con Shadia Mansour",
+        "tituloMB": "Somos sur",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "antipatriarca-ana-tijoux",
+      "titulo": "Antipatriarca",
+      "artistas": [
+        "Ana Tijoux"
+      ],
+      "alias": [],
+      "genero": "urbano",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "f2b39b7c-bb7a-42fe-baae-c80f6e452f7d",
+        "creditoMB": "Ana Tijoux",
+        "tituloMB": "Antipatriarca",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "un-ano-mas-la-sonora-de-tommy-rey",
+      "titulo": "Un año más",
+      "artistas": [
+        "La Sonora de Tommy Rey"
+      ],
+      "alias": [],
+      "genero": "cumbia",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "216e727f-8b9b-4475-bfb3-9ff74f469c00",
+        "creditoMB": "La Sonora de Tommy Rey",
+        "tituloMB": "Un Año Más",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "el-galeon-espanol-la-sonora-de-tommy-rey",
+      "titulo": "El galeón español",
+      "artistas": [
+        "La Sonora de Tommy Rey"
+      ],
+      "alias": [],
+      "genero": "cumbia",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "fc98dbac-95fb-4c05-92ac-8c2954c90d68",
+        "creditoMB": "La Sonora de Tommy Rey",
+        "tituloMB": "El Galeón Español",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "loca-chico-trujillo",
+      "titulo": "Loca",
+      "artistas": [
+        "Chico Trujillo"
+      ],
+      "alias": [],
+      "genero": "cumbia",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "835d62a5-7fef-4c90-8aad-e75fb663d2c7",
+        "creditoMB": "Chico Trujillo",
+        "tituloMB": "Loca",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "te-vas-americo",
+      "titulo": "Te vas",
+      "artistas": [
+        "Américo"
+      ],
+      "alias": [],
+      "genero": "cumbia",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "f19bf795-7886-48aa-be83-362866f0485d",
+        "creditoMB": "Américo",
+        "tituloMB": "Te vas",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "una-noche-en-medellin-cris-mj",
+      "titulo": "Una noche en Medellín",
+      "artistas": [
+        "Cris MJ"
+      ],
+      "alias": [],
+      "genero": "urbano",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "5e3e1788-1c72-474e-88ee-905c2dfeb3d2",
+        "creditoMB": "Cris MJ",
+        "tituloMB": "Una noche en Medellín",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "gata-only-floyymenor",
+      "titulo": "Gata Only",
+      "artistas": [
+        "FloyyMenor",
+        "Cris MJ"
+      ],
+      "alias": [],
+      "genero": "urbano",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "7c99cd74-4c02-49f6-9090-bf53c49b9507",
+        "creditoMB": "FloyyMenor & Cris MJ",
+        "tituloMB": "Gata Only",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    },
+    {
+      "id": "ultra-solo-polima-westcoast",
+      "titulo": "Ultra solo",
+      "artistas": [
+        "Polimá Westcoast",
+        "Pailita"
+      ],
+      "alias": [],
+      "genero": "urbano",
+      "estado": "pendiente",
+      "pendiente": "Sin grabación con licencia o autorización para este juego (las muestras de Apple, Spotify y Deezer no permiten este uso).",
+      "verificacion": {
+        "fuente": "MusicBrainz",
+        "grabacion": "e1870692-894a-4d64-881b-a33146460658",
+        "creditoMB": "Polimá Westcoast & Pailita",
+        "tituloMB": "Ultra solo",
+        "revisado": "2026-12-09"
+      },
+      "audio": null,
+      "inicio": null
+    }
+  ]
+}

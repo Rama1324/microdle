@@ -16,6 +16,7 @@ import { dayIndex } from '../src/shared/time';
 import { COMPLETO_EPOCH, COMPLETO_SALT, ROUNDS, type Question } from '../src/completo/game';
 import { ANDEN_EPOCH, ANDEN_SALT, type Station } from '../src/anden/game';
 import { CACHAI_EPOCH, CACHAI_SALT, wordId, type Palabra } from '../src/cachai/game';
+import { TOCATE_EPOCH, TOCATE_SALT, type Cancion } from '../src/tocateuna/game';
 
 const MIN_DAYS = 14;
 const WARN_DAYS = 60;
@@ -128,5 +129,25 @@ function checkCompleto() {
   }
   if (!failed) console.log(`✓ completo: schedule OK (${left} días por delante, congelado hasta el día ${s.frozenThrough})`);
 }
+
+/** Tócate Una: los días con canción deben apuntar a una canción con audio autorizado. */
+function checkTocate() {
+  const sPath = 'public/tocateuna/schedule.json';
+  const dPath = 'public/tocateuna/canciones.json';
+  if (!existsSync(sPath)) return fail(`Falta ${sPath}. Corre "npm run tocateuna".`);
+  const s: ScheduleFile = JSON.parse(readFileSync(sPath, 'utf8'));
+  const data: { canciones: Cancion[] } = JSON.parse(readFileSync(dPath, 'utf8'));
+  const ok = new Set(data.canciones.filter((c) => c.estado === 'publicada' && c.audio).map((c) => c.id));
+  const today = dayIndex(TOCATE_EPOCH);
+  const left = s.days.length - 1 - today;
+  if (left < MIN_DAYS) fail(`tocateuna: el schedule solo cubre ${left} días desde hoy. Corre "npm run tocateuna".`);
+  for (let d = 0; d < s.days.length; d++) {
+    for (const id of entryForDay(s, d, TOCATE_SALT) ?? []) if (!ok.has(id)) fail(`tocateuna: el día ${d} usa "${id}", que no tiene audio autorizado`);
+  }
+  const con = s.days.slice(today).filter(Boolean).length;
+  if (!s.days[today]) console.warn('⚠ tocateuna: hoy no hay canción (faltan grabaciones autorizadas).');
+  if (!failed) console.log(`✓ tocateuna: schedule OK (${con} días con canción desde hoy; el resto espera audio autorizado)`);
+}
+checkTocate();
 
 if (failed) process.exit(1);

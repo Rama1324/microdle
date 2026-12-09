@@ -21,6 +21,7 @@ import { dayIndex } from '../src/shared/time';
 import { COMPLETO_EPOCH, COMPLETO_SALT, generateCompletoDay, type Question } from '../src/completo/game';
 import { ANDEN_EPOCH, ANDEN_SALT, answerPool as andenPool, generateAndenDay, type Station } from '../src/anden/game';
 import { CACHAI_EPOCH, CACHAI_SALT, generateCachaiDay, wordId, type Palabra } from '../src/cachai/game';
+import { TOCATE_EPOCH, TOCATE_SALT, generateTocateDay, publicadas, type Cancion } from '../src/tocateuna/game';
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -137,9 +138,24 @@ function scheduleCompleto() {
   console.log(`completo: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${res.kept} copiados sin cambios · ${data.preguntas.length} preguntas`);
 }
 
+/** Tócate Una: una canción autorizada por día, sin repetir; si se acaban, el día queda vacío. */
+function scheduleTocate() {
+  const dataPath = resolve('public/tocateuna/canciones.json');
+  const outPath = resolve('public/tocateuna/schedule.json');
+  const data = readJSON<{ canciones: Cancion[] }>(dataPath);
+  if (!data) throw new Error(`No existe ${dataPath}. Corre "npm run tocateuna" primero.`);
+  const prev = readJSON<ScheduleFile>(outPath);
+  const today = Number(arg('today') ?? dayIndex(TOCATE_EPOCH));
+  const res = extendSchedule({ prev, game: 'tocateuna', epoch: TOCATE_EPOCH, salt: TOCATE_SALT, today, generate: generateTocateDay(data.canciones), generatedOn: santiagoISO() });
+  write(outPath, res.file);
+  const conCancion = res.file.days.filter(Boolean).length;
+  console.log(`tocateuna: ${res.file.days.length} días, congelados 0..${res.file.frozenThrough} · ${conCancion} con canción · ${publicadas(data.canciones).length} canciones autorizadas`);
+}
+
 const game = arg('game') ?? 'all';
 if (game === 'micro' || game === 'all') scheduleMicro();
 if (game === 'caro' || game === 'all') scheduleCaro();
 if (game === 'cachai' || game === 'all') scheduleCachai();
 if (game === 'anden' || game === 'all') scheduleAnden();
 if (game === 'completo' || game === 'all') scheduleCompleto();
+if (game === 'tocateuna' || game === 'all') scheduleTocate();

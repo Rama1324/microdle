@@ -9,7 +9,7 @@ export const HUB = {
   /** Dominio público sin protocolo ni barra final (se usa en metatags y textos para compartir) */
   domain: 'laonce.cl',
   /** Descripción corta para la home y metatags */
-  description: 'Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y lleva la micro hasta Torres del Paine.',
+  description: 'Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro, la canción chilena en 1 segundo y lleva la micro hasta Torres del Paine.',
 } as const;
 
 export const SITE_URL = `https://${HUB.domain}`;
@@ -58,7 +58,14 @@ export const GAMES = {
     accent: '#E5483B',
     epoch: '2026-12-07',
   },
-
+  tocateuna: {
+    id: 'tocateuna',
+    path: '/tocateuna',
+    title: 'Tócate Una',
+    tagline: '¿Sacas la canción chilena en 1 segundo?',
+    accent: '#8B2635',
+    epoch: '2026-12-09',
+  },
 } as const;
 
 export type GameId = keyof typeof GAMES;

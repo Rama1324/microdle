@@ -126,6 +126,9 @@
   --tomato-ink: #b8372b; /* rojo tomate como texto */
   --tomato-ink-fixed: #a8362b; /* rojo tomate sobre el papel marfil de la comanda (no cambia con el tema) */
   --palta: #7aa83f; /* verde palta: reservado al ingrediente */
+  --tocate: #8b2635; /* Tócate Una: burdeo de etiqueta de disco (fondos) */
+  --on-tocate: #fbf3ea;
+  --tocate-ink: #8b2635; /* burdeo como texto (7,9:1 sobre el papel) */
 
   /* feedback: siempre con símbolo además del color */
   --on-feedback: #101213;
@@ -166,6 +169,8 @@
   --caro-ink: #e07a3f;
   --cachai-ink: #7aa6e0;
   --tomato-ink: #f0776c;
+  --tocate: #a5344a;
+  --tocate-ink: #e58a99;
   --bad-ink: #db5c53;
   --ok-ink: #7cc275;
 

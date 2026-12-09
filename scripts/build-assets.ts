@@ -208,6 +208,31 @@ function andenOgSvg(): string {
 </svg>`;
 }
 
+/** Tócate Una: etiqueta de disco burdeo y la franja de seis cortes con el primero sonando. */
+function tocateOgSvg(): string {
+  const BURDEO = '#8B2635', CREMA = '#FBF3EA';
+  const cortes = [1, 2, 4, 7, 11, 16];
+  const W = 700, x0 = 440, y0 = 380;
+  const segs = cortes
+    .map((c, i) => {
+      const a = ((cortes[i - 1] ?? 0) / 16) * W, b = (c / 16) * W;
+      return `<rect x="${x0 + a}" y="${y0}" width="${b - a}" height="70" fill="${i === 0 ? BURDEO : 'none'}" stroke="${INK}" stroke-width="4"/><text x="${x0 + b - 8}" y="${y0 + 106}" text-anchor="end" font-family="${MONO}" font-size="26" font-weight="700" fill="${INK}">${c} s</text>`;
+    })
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <rect x="0" y="0" width="1200" height="72" fill="${SIGN}"/><rect x="0" y="72" width="1200" height="6" fill="${INK}"/>
+  <text x="60" y="48" font-family="${MONO}" font-size="28" font-weight="700" fill="${INK}">${HUB.name.toUpperCase()} · TÓCATE UNA</text>
+  <circle cx="230" cy="380" r="170" fill="${BURDEO}"/>
+  <circle cx="230" cy="380" r="150" fill="none" stroke="${CREMA}" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M195 315 v130 l105 -65 z" fill="${CREMA}"/>
+  <text x="440" y="200" font-family="${FONT}" font-size="64" font-weight="900" fill="${INK}">¿Sacas la canción</text>
+  <text x="440" y="275" font-family="${FONT}" font-size="64" font-weight="900" fill="${INK}">chilena en <tspan fill="${BURDEO}">1 segundo</tspan>?</text>
+  ${segs}
+  <text x="60" y="610" font-family="${MONO}" font-size="24" font-weight="700" fill="${INK}">${HUB.domain}/tocateuna</text>
+</svg>`;
+}
+
 function paineOgSvg(): string {
   const stops = [
     ['Santiago', 0],
@@ -263,6 +288,8 @@ async function main() {
   await sharp(Buffer.from(andenOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'anden/og.png'));
   mkdirSync(resolve(PUB, 'paine'), { recursive: true });
   await sharp(Buffer.from(paineOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'paine/og.png'));
+  mkdirSync(resolve(PUB, 'tocateuna'), { recursive: true });
+  await sharp(Buffer.from(tocateOgSvg())).png({ compressionLevel: 9 }).toFile(resolve(PUB, 'tocateuna/og.png'));
 
   const manifest = {
     name: HUB.name,

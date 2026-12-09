@@ -37,6 +37,7 @@ export default defineConfig({
         cachai: resolve(__dirname, 'cachai/index.html'),
         anden: resolve(__dirname, 'anden/index.html'),
         completo: resolve(__dirname, 'paine/index.html'),
+        tocateuna: resolve(__dirname, 'tocateuna/index.html'),
       },
     },
   },

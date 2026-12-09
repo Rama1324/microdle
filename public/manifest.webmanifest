@@ -1,7 +1,7 @@
 {
   "name": "La Once",
   "short_name": "La Once",
-  "description": "Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro y lleva la micro hasta Torres del Paine.",
+  "description": "Juegos diarios chilenos: adivina la micro, la estación de Metro, la palabra chilena del día, qué sale más caro, la canción chilena en 1 segundo y lleva la micro hasta Torres del Paine.",
   "lang": "es-CL",
   "start_url": "/",
   "scope": "/",
