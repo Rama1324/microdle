@@ -251,7 +251,7 @@ body[data-game='cachai'] .brand-dot {
   margin-top: var(--s-2);
   padding: var(--s-4);
   background: var(--surface);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   text-align: center;
 }

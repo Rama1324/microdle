@@ -105,6 +105,7 @@
   --bg: #f4f1ea;
   --surface: #fffdf8;
   --ink: #17191b;
+  --edge: #17191b; /* contorno de tarjetas y paneles: tinta en claro, gris cálido en oscuro */
   --ink-2: #696d71; /* texto secundario */
   --line: #878a8b; /* bordes de controles (≥3:1, WCAG 1.4.11) */
   --line-soft: #e2ddd1; /* separadores decorativos */
@@ -152,6 +153,8 @@
   --bg: #121417;
   --surface: #1b1e22;
   --ink: #f1eee7;
+  /* En oscuro los contornos no compiten con las ilustraciones; el claro queda para el foco */
+  --edge: #6b665d;
   --ink-2: #9ea3a8;
   --line: #646a6f;
   --line-soft: #2a2e33;

@@ -23,6 +23,20 @@ const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(p
 /** Espera hasta que termina de voltearse la fila. Con movimiento reducido no hay espera. */
 export const rowRevealMs = () => (reduced() ? 0 : FLIP_STAGGER * (COLUMNS.length - 1) + FLIP_MS);
 
+/**
+ * Flecha dibujada (la misma de Andén), no un carácter: en algunos sistemas la
+ * tipografía no trae ↗ y la celda mostraba un rectángulo vacío.
+ */
+const ARROW_DEG: Record<string, number> = { '↑': 0, '↗': 45, '→': 90, '↘': 135, '↓': 180, '↙': 225, '←': 270, '↖': 315 };
+function arrowSvg(arrow: string): string {
+  const deg = ARROW_DEG[arrow];
+  if (deg == null) {
+    // mismo centro (o acierto): un blanco dibujado
+    return '<svg class="dir-arrow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+  }
+  return `<svg class="dir-arrow" viewBox="0 0 24 24" style="transform:rotate(${deg}deg)"><path d="M12 3 L19 12 H14.5 V21 H9.5 V12 H5 Z"/></svg>`;
+}
+
 function cellsFor(f: Feedback): Cell[] {
   const ov = f.correct ? 'all' : overlapLevel(f.overlap);
   const distState: CellState = f.correct ? 'all' : f.distKm <= 5 ? 'some' : 'none';
@@ -36,7 +50,7 @@ function cellsFor(f: Feedback): Cell[] {
     },
     { main: `${f.overlap}%`, state: ov, label: `El trazado coincide un ${f.overlap} por ciento` },
     {
-      main: f.correct ? '◎' : f.arrow,
+      main: arrowSvg(f.correct ? '◎' : f.arrow),
       sub: f.correct ? '0km' : formatKm(f.distKm),
       state: distState,
       label: f.correct

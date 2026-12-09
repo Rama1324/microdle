@@ -19,7 +19,6 @@ import {
   revealPhrase,
   type Duelos,
 } from './game';
-import { categoryIcon } from './icons';
 import {
   CARO_STATS,
   loadCaroDaily,
@@ -141,7 +140,7 @@ function fillSide(side: 'a' | 'b', it: CaroItem, revealPrice: boolean) {
   el.classList.toggle('is-logo', logos.has(it.imagen));
   el.classList.remove('is-ok', 'is-bad', 'is-win');
   $(`verdict-${side}`).hidden = true;
-  $(`cat-${side}`).innerHTML = `<span class="ico" aria-hidden="true">${categoryIcon(it.categoria)}</span>${esc(it.categoria)}`;
+  $(`cat-${side}`).textContent = it.categoria;
   $(`name-${side}`).textContent = shortName(it);
   $(`ctx-${side}`).textContent = context(it);
   const cuota = $(`cuota-${side}`);

@@ -21,7 +21,7 @@ body[data-game='micro'] {
   height: 45dvh;
   min-height: 240px;
   margin: 0 var(--s-4);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   overflow: hidden;
   background: var(--map-bg);
@@ -52,7 +52,7 @@ body[data-game='micro'] {
   pointer-events: none;
   background: var(--surface);
   color: var(--ink);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-1);
   padding: var(--s-1) var(--s-2);
 }
@@ -126,7 +126,7 @@ body[data-game='micro'] {
   border: var(--rule) solid var(--surface);
 }
 .leaflet-bar {
-  border: var(--rule) solid var(--ink) !important;
+  border: var(--rule) solid var(--edge) !important;
   border-radius: var(--r-2) !important;
 }
 .leaflet-bar a,
@@ -146,7 +146,7 @@ body[data-game='micro'] {
   display: grid;
   place-items: center;
   border-radius: var(--r-2);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   cursor: pointer;
   padding: 0;
 }
@@ -163,7 +163,7 @@ body[data-game='micro'] {
   font-weight: var(--w-strong);
   background: var(--surface);
   color: var(--ink);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   box-shadow: none;
 }
@@ -200,7 +200,7 @@ body[data-game='micro'] {
   height: 12px;
 }
 .hint.open {
-  border: var(--hair) solid var(--ink);
+  border: var(--hair) solid var(--edge);
   background: var(--surface);
   color: var(--ink);
 }
@@ -294,13 +294,13 @@ body[data-game='micro'] {
   user-select: none;
   min-width: 0;
 }
+/* Intentos futuros casi sin peso; el contraste fuerte queda solo en la fila activa */
 .cell.empty {
   background: transparent;
-  border-color: var(--line);
+  border-color: var(--line-soft);
 }
 .grid-row.is-next .cell.empty {
   border-color: var(--ink);
-  border-style: dashed;
 }
 .cell.s-neutral {
   border-color: var(--ink);
@@ -435,7 +435,7 @@ body[data-game='micro'] {
   padding: var(--s-1);
   list-style: none;
   background: var(--surface);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   z-index: var(--z-popover);
   max-height: 290px;
@@ -485,7 +485,7 @@ body[data-game='micro'] {
   padding: var(--s-4);
   border-radius: var(--r-2);
   background: var(--surface);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   animation: pop var(--t-base) var(--ease-out) both;
 }
 .result[hidden] {
@@ -546,7 +546,7 @@ body[data-game='micro'] {
   margin: 0 var(--s-4) var(--s-2);
   padding: var(--s-2) var(--s-3);
   border-radius: var(--r-2);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   background: var(--sign);
   color: var(--on-sign);
   font-weight: var(--w-strong);
@@ -572,7 +572,7 @@ body[data-game='micro'] {
     z-index: var(--z-sticky);
     padding: var(--s-3) max(var(--s-4), calc((100% - 360px) / 2)) calc(var(--s-3) + env(safe-area-inset-bottom));
     background: var(--bg);
-    border-top: var(--rule) solid var(--ink);
+    border-top: var(--rule) solid var(--edge);
     transform: translateY(calc(-1 * var(--kb, 0px)));
   }
   body.has-answer-bar {
@@ -584,7 +584,7 @@ body[data-game='micro'] {
 .grid-summary {
   margin: var(--s-2) 0 0;
   padding: var(--s-2) var(--s-3);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--edge);
   background: var(--surface);
   font-size: var(--fs-2);
   line-height: 1.35;
@@ -594,10 +594,15 @@ body[data-game='micro'] {
 }
 /* La flecha de distancia es el dato más útil: más grande */
 .grid-row .cell:nth-child(3) .cell-main {
-  font-family: system-ui, sans-serif; /* la flecha se ve más llena que en la tipografía monoespaciada */
-  font-size: 1.7rem;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
   line-height: 1;
+}
+.dir-arrow {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
 }
 .grid-row .cell:nth-child(3) .cell-sub {
   font-size: var(--fs-2);

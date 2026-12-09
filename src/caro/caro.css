@@ -53,7 +53,7 @@ body[data-game='caro'] {
 .tick {
   width: 10px;
   height: 14px;
-  border: var(--hair) solid var(--ink);
+  border: var(--hair) solid var(--edge);
   border-radius: var(--r-1);
 }
 .tick.ok {
@@ -117,7 +117,8 @@ body[data-game='caro'] {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.62) 55%, rgba(0, 0, 0, 0.45) 100%);
+  /* Oscuro solo detrás del texto (tercio inferior); arriba la foto queda con su luz */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.66) 30%, rgba(0, 0, 0, 0.14) 62%, rgba(0, 0, 0, 0) 100%);
   transition: opacity var(--t-base);
 }
 /* Logos de marcas: enteros, sobre fondo blanco, con el texto abajo */
@@ -156,7 +157,7 @@ body[data-game='caro'] {
   pointer-events: none;
 }
 .side-b {
-  border-top: var(--rule) solid var(--ink);
+  border-top: var(--rule) solid var(--edge);
 }
 @media (hover: hover) {
   .side:not(:disabled):hover::before {
@@ -188,10 +189,6 @@ body[data-game='caro'] {
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
-}
-.cat .ico {
-  font-size: var(--fs-3);
-  letter-spacing: 0;
 }
 .name {
   display: block;
@@ -299,7 +296,7 @@ body[data-game='caro'] {
   display: grid;
   place-items: center;
   border-radius: var(--r-round);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   background: var(--caro);
   color: var(--on-feedback);
   font-family: var(--font-num);
@@ -395,7 +392,7 @@ body[data-game='caro'] {
 .soon {
   margin: var(--s-3) var(--s-4) 0;
   background: var(--surface);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   padding: var(--s-4);
 }
@@ -502,7 +499,7 @@ body[data-game='caro'] {
     min-height: 460px;
   }
   .side {
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     text-align: center;
     padding: var(--s-6);
@@ -524,7 +521,7 @@ body[data-game='caro'] {
   }
   .side-b {
     border-top: 0;
-    border-left: var(--rule) solid var(--ink);
+    border-left: var(--rule) solid var(--edge);
   }
   .vs {
     right: auto;

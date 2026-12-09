@@ -43,7 +43,7 @@ body[data-game='anden'] .brand-dot {
 .photo {
   margin: 0 calc(-1 * var(--s-4));
   position: relative;
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   overflow: hidden;
   background: var(--sign-plate);
@@ -116,7 +116,7 @@ body[data-game='anden'] .brand-dot {
   padding: var(--s-1) 0;
   list-style: none;
   background: var(--surface);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-1);
   max-height: 50svh;
   overflow-y: auto;
@@ -154,7 +154,7 @@ body[data-game='anden'] .brand-dot {
   white-space: nowrap;
 }
 .line-chip.is-shared {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--edge);
   outline-offset: 1px;
 }
 
@@ -175,7 +175,7 @@ body[data-game='anden'] .brand-dot {
   align-items: center;
   gap: 2px var(--s-3);
   padding: var(--s-2) var(--s-3);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-1);
   background: var(--surface);
 }
@@ -211,7 +211,7 @@ body[data-game='anden'] .brand-dot {
 .reveal {
   padding: var(--s-4);
   background: var(--surface);
-  border: var(--rule) solid var(--ink);
+  border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
   text-align: center;
 }

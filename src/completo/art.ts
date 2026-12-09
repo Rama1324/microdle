@@ -82,11 +82,10 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
   defs.push(`<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .14  0 0 0 0 .05  0 0 0 .55 -.18"/></filter>`);
   defs.push(`<filter id="seaGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .06" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 -.12"/></filter>`);
   defs.push(`<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>`);
-  defs.push(`<radialGradient id="canopy" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".25"/></radialGradient>`);
   // copa redonda (coihue, roble), araucaria (copa en paraguas) y lenga baja
-  defs.push(`<symbol id="t-round" viewBox="-12 -12 24 24" overflow="visible"><ellipse cx="3" cy="4" rx="10" ry="8" fill="#000" opacity=".22"/><circle r="9" fill="currentColor"/><circle r="9" fill="url(#canopy)"/></symbol>`);
+  defs.push(`<symbol id="t-round" viewBox="-12 -12 24 24" overflow="visible"><ellipse cx="3" cy="4" rx="10" ry="8" fill="#000" opacity=".22"/><circle r="9" fill="currentColor"/></symbol>`);
   defs.push(`<symbol id="t-arau" viewBox="-12 -12 24 24" overflow="visible"><ellipse cx="3" cy="4" rx="11" ry="7" fill="#000" opacity=".22"/>${[0, 60, 120, 180, 240, 300].map((a) => `<ellipse rx="10" ry="3.2" transform="rotate(${a})" fill="currentColor"/>`).join('')}<circle r="3.5" fill="#2a4a2a"/></symbol>`);
-  defs.push(`<symbol id="t-shrub" viewBox="-6 -6 12 12" overflow="visible"><ellipse cx="1.5" cy="2" rx="5" ry="3.5" fill="#000" opacity=".18"/><circle r="4.2" fill="currentColor"/><circle r="4.2" fill="url(#canopy)"/></symbol>`);
+  defs.push(`<symbol id="t-shrub" viewBox="-6 -6 12 12" overflow="visible"><ellipse cx="1.5" cy="2" rx="5" ry="3.5" fill="#000" opacity=".18"/><circle r="4.2" fill="currentColor"/></symbol>`);
 
   // ---------- océano con oleaje ----------
   out.push(`<rect x="${X0}" width="${FULL_W}" height="${H}" fill="url(#sea)"/>`);
@@ -198,27 +197,59 @@ export function worldSvg(paradas: Parada[], goalKm: number): string {
     }
   }
 
-  // ---------- cordillera de los Andes con luz y sombra ----------
-  out.push(`<path d="M${Array.from({ length: Math.ceil(H / 12) + 1 }, (_, i) => `${(andesX(i * 12) - 20).toFixed(1)},${i * 12}`).join(' L')} L${XR},${H} L${XR},0 Z" fill="#7d7a8f" opacity=".55"/>`);
-  const peaks: string[] = [];
-  for (let y = 20; y < H - 60; y += 30) {
-    // primera línea de cerros junto al valle, y detrás la cordillera alta hasta el borde
-    const offs = [0, 44, 88, ...(Math.round(y / 30) % 2 ? [150, 250, 350, 450, 550] : [200, 300, 400, 500])];
-    for (const off of offs) {
-      const x = andesX(y) + off - 10 + (r() - 0.5) * 24;
-      if (x > XR + 60) continue;
-      const big = off >= 150;
-      const h = (big ? 70 : 40) + r() * (big ? 50 : 36);
-      const w = (big ? 56 : 34) + r() * (big ? 24 : 16);
-      const top = y - h / 2;
-      peaks.push(
-        `<path d="M${x - w} ${y + h / 2} L${x} ${top} L${x + w} ${y + h / 2} Z" fill="#6e6a86"/>` +
-          `<path d="M${x - w} ${y + h / 2} L${x} ${top} L${x + w * 0.1} ${y + h / 2} Z" fill="#9893b2"/>` +
-          `<path d="M${x - w * 0.34} ${top + h * 0.36} L${x} ${top} L${x + w * 0.34} ${top + h * 0.36} l-${(w * 0.17).toFixed(1)} -4 l-${(w * 0.17).toFixed(1)} 5 l-${(w * 0.17).toFixed(1)} -5 z" fill="#ffffff"/>`,
-      );
+  // ---------- cordillera de los Andes ----------
+  // Cuatro siluetas largas e irregulares que corren de norte a sur. Las del fondo
+  // (más al este) son más claras y apagadas; la nieve aparece solo en algunas cumbres.
+  // Se dibujan de oeste a este: cada una rellena hasta el borde y deja ver la anterior.
+  const RANGES = [
+    { off: 0, fill: '#6f6a85', amp: 38 },
+    { off: 150, fill: '#8e89a3', amp: 46 },
+    { off: 290, fill: '#aeaabd', amp: 40 },
+    { off: 430, fill: '#c9c6d2', amp: 34 },
+  ];
+  const snow: string[] = [];
+  RANGES.forEach((rg, li) => {
+    const pts: string[] = [];
+    const relief: string[] = [];
+    // espolones: crestas que bajan hacia el valle cada 70-160 px, de largo distinto
+    let next = -Infinity;
+    let spurY = 0;
+    let spurLen = 0;
+    let spurDepth = 0;
+    let tipDone = false;
+    for (let y = -20; y <= H + 20; y += 10) {
+      if (y >= next) {
+        spurY = y;
+        spurLen = 70 + r() * 90;
+        spurDepth = rg.amp * (0.4 + r() * 0.9);
+        next = y + spurLen;
+        tipDone = false;
+      }
+      const t = (y - spurY) / spurLen; // 0..1 dentro del espolón
+      const spur = Math.sin(Math.PI * t) ** 2 * spurDepth;
+      const x = andesX(y) + rg.off - 10 + 9 * Math.sin(y / 53 + li * 1.7) - spur + (r() - 0.5) * 6;
+      pts.push(`${x.toFixed(1)},${y}`);
+      if (!tipDone && t >= 0.5) {
+        tipDone = true;
+        // cresta del espolón hacia la cumbre (al este). La ladera norte recibe el sol.
+        const len = spurDepth * 1.3 + 40;
+        const ex = x + len;
+        const ey = y + (r() - 0.5) * 16;
+        relief.push(
+          `<path d="M${x.toFixed(1)} ${y} Q${(x + len * 0.35).toFixed(1)} ${(y - spurLen * 0.42).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${(x + len * 0.5).toFixed(1)} ${(y + 4).toFixed(1)} ${x.toFixed(1)} ${y} Z" fill="#fff" opacity=".09"/>` +
+            `<path d="M${x.toFixed(1)} ${y} Q${(x + len * 0.5).toFixed(1)} ${(y + 4).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>`,
+        );
+        // nieve solo en algunas cumbres de las dos siluetas del fondo, más seguido hacia el sur
+        if (li >= 2 && r() < 0.12 + (y / H) * 0.45) {
+          const w = 9 + r() * 9;
+          snow.push(`<path d="M${(ex - w).toFixed(1)} ${ey.toFixed(1)} l${(w * 0.6).toFixed(1)} ${(-w * 0.5).toFixed(1)} l${(w * 0.5).toFixed(1)} ${(w * 0.15).toFixed(1)} l${(w * 0.7).toFixed(1)} ${(-w * 0.2).toFixed(1)} l${(w * 0.4).toFixed(1)} ${(w * 0.6).toFixed(1)} l${(-w * 0.9).toFixed(1)} ${(w * 0.25).toFixed(1)} z" fill="#f4f2f6"/>`);
+        }
+      }
     }
-  }
-  out.push(peaks.join(''));
+    out.push(`<path d="M${pts.join(' L')} L${XR},${H + 20} L${XR},-20 Z" fill="${rg.fill}"/>`);
+    out.push(relief.join(''));
+  });
+  out.push(snow.join(''));
   const volcano = (y: number, x: number) =>
     `<g transform="translate(${x} ${y})"><ellipse cx="6" cy="40" rx="46" ry="10" fill="#000" opacity=".2"/><path d="M-44 36 L-8 -30 h16 L44 36 Z" fill="#5f5873"/><path d="M-44 36 L-8 -30 h8 L-6 36 Z" fill="#8a84a2"/><path d="M-16 -15 L-8 -30 h16 L16 -15 l-6 4 l-5 -5 l-5 5 l-5 -5 l-6 5 z" fill="#fff"/><g class="fumarola"><circle cx="0" cy="-40" r="7" fill="#e7e3ee" opacity=".8"/><circle cx="7" cy="-52" r="9" fill="#eeeaf3" opacity=".6"/><circle cx="16" cy="-66" r="11" fill="#f3f0f7" opacity=".4"/></g></g>`;
   const vy = paradas.find((p) => p.nombre === 'Valdivia');
