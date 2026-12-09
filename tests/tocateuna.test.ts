@@ -148,7 +148,7 @@ test('catálogo real: válido, semana de muestra sin tres del mismo género, y l
   const data = JSON.parse(readFileSync('data/tocateuna.json', 'utf8')) as CatalogoFuente;
   assert.deepEqual(validateTocate(data), []);
   const pub = publicCatalog(data);
-  assert.ok(pub.some((c) => c.estado === 'publicada'));
+  for (const c of pub) assert.ok(c.estado === 'publicada' ? !!c.audio : !c.audio);
   for (const c of pub) assert.ok(!('verificacion' in c) && !('pendiente' in c));
   // los colaboradores se pueden buscar
   assert.ok(buscar(pub, 'Cris MJ').some((c) => c.titulo === 'Gata Only'));

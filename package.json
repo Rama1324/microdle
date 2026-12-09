@@ -20,7 +20,8 @@
     "cachai": "tsx scripts/build-cachai.ts && tsx scripts/schedule.ts --game cachai",
     "anden": "tsx scripts/build-anden.ts && tsx scripts/schedule.ts --game anden",
     "completo": "tsx scripts/build-completo.ts && tsx scripts/schedule.ts --game completo",
-    "tocateuna": "tsx scripts/build-tocateuna.ts && tsx scripts/schedule.ts --game tocateuna"
+    "tocateuna": "tsx scripts/build-tocateuna.ts && tsx scripts/schedule.ts --game tocateuna",
+    "tocateuna:audio": "tsx scripts/tocateuna-audio.ts"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",

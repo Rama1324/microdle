@@ -50,19 +50,24 @@
     <div id="new-day" class="new-day" role="status" hidden>Ya hay canción nueva — <a href="?hoy">jugar</a></div>
 
     <main class="tocate" id="game">
-      <p class="edicion"><span id="edicion">Tócate Una</span><span id="intento-n"></span></p>
-      <h2 class="pregunta">¿Sacas la canción chilena en <span class="num" id="preg-seg">1 segundo</span>?</h2>
+      <div class="t-head">
+        <p class="edicion"><span id="edicion">Tócate Una</span><span id="intento-n"></span></p>
+        <h2 class="pregunta">¿Sacas la canción chilena en <span id="preg-seg">1 segundo</span>?</h2>
+      </div>
 
       <section class="player" id="player" aria-label="Reproductor">
-        <button type="button" class="play" id="btn-play" aria-label="Escuchar 1 segundo" disabled>
+        <div class="linea" id="linea" aria-hidden="true">
+          <div class="marca" id="marca"><span class="num" id="marca-txt">1 s</span></div>
+          <div class="cortes" id="cortes"></div>
+          <div class="linea-ext num"><span>0 s</span><span>16 s</span></div>
+        </div>
+        <button type="button" class="disco" id="btn-play" aria-label="Escuchar 1 segundo" disabled>
+          <span class="surcos" aria-hidden="true"></span>
+          <span class="sello" aria-hidden="true"></span>
           <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
           <svg class="ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
         </button>
-        <div class="player-side">
-          <div class="cortes" id="cortes" aria-hidden="true"></div>
-          <div class="escalas" id="escalas" aria-hidden="true"></div>
-          <p class="tiempo" id="tiempo" aria-live="off">Cargando audio…</p>
-        </div>
+        <p class="tiempo" id="tiempo" aria-live="off">Cargando audio…</p>
       </section>
       <p class="audio-error" id="audio-error" role="alert" hidden>
         No se pudo cargar el audio. No gastaste ningún intento.
@@ -71,13 +76,14 @@
 
       <form class="buscar" id="form" autocomplete="off">
         <label class="sr-only" for="q">Título o artista</label>
-        <div class="combo">
-          <input id="q" type="text" placeholder="Título o artista…" role="combobox" aria-autocomplete="list" aria-controls="sugs" aria-expanded="false" spellcheck="false" enterkeyhint="go" />
-          <ul class="sugs" id="sugs" role="listbox" aria-label="Canciones" hidden></ul>
-        </div>
-        <div class="acciones">
-          <button type="button" class="btn" id="btn-mas">Escuchar más <span class="num" id="mas-seg">+1 s</span></button>
-          <button type="submit" class="btn btn-primary" id="btn-probar">Probar</button>
+        <div class="buscar-fila">
+          <div class="combo">
+            <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>
+            <input id="q" type="text" placeholder="Título o artista" role="combobox" aria-autocomplete="list" aria-controls="sugs" aria-expanded="false" spellcheck="false" enterkeyhint="go" />
+            <button type="submit" class="probar" id="btn-probar">Probar</button>
+            <ul class="sugs" id="sugs" role="listbox" aria-label="Canciones" hidden></ul>
+          </div>
+          <button type="button" class="btn saltar" id="btn-mas">Saltar <span class="num">+1 s</span></button>
         </div>
         <p class="msg" id="msg" aria-live="polite"></p>
       </form>
@@ -101,8 +107,8 @@
         <button type="button" class="dlg-close icon-btn" aria-label="Cerrar"></button>
         <h2 id="help-title">Cómo jugar</h2>
         <p>Hay una <strong>canción chilena del día</strong>, la misma para todos.</p>
-        <p>Aprieta <strong>Play</strong> y escucha 1 segundo. Puedes repetirlo las veces que quieras: no gasta intentos.</p>
-        <p>Escribe el título o el artista, elige la canción de la lista y aprieta <strong>Probar</strong>. Si fallas, o si aprietas <strong>Escuchar más</strong>, se desbloquea un fragmento más largo, siempre desde el mismo punto:</p>
+        <p>Aprieta el <strong>disco</strong> y escucha 1 segundo. Puedes repetirlo las veces que quieras: no gasta intentos.</p>
+        <p>Escribe el título o el artista, elige la canción de la lista y aprieta <strong>Probar</strong>. Si fallas, o si aprietas <strong>Saltar</strong>, se desbloquea un fragmento más largo, siempre desde el mismo punto:</p>
         <p class="help-cortes num">1 s · 2 s · 4 s · 7 s · 11 s · 16 s</p>
         <p>Tienes seis intentos. Al final ves qué grabación escuchaste y dónde oírla completa.</p>
         <p class="muted small">Si es una canción tradicional con muchas versiones, vale el título aunque conozcas otra grabación.</p>

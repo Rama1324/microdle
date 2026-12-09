@@ -34,11 +34,13 @@ export class Cortes {
       if (!res.ok) throw new Error(`audio ${res.status}`);
       const data = await res.arrayBuffer();
       const ctx = this.context();
-      this.buf = await new Promise<AudioBuffer>((ok, bad) => {
+      const buf = await new Promise<AudioBuffer>((ok, bad) => {
         // Safari antiguo solo acepta la versión con callbacks
         const p = ctx.decodeAudioData(data, ok, bad);
         if (p && typeof (p as Promise<AudioBuffer>).then === 'function') (p as Promise<AudioBuffer>).then(ok, bad);
       });
+      // Si mientras tanto se pidió otra canción, este audio ya no corresponde
+      if (this.url === url) this.buf = buf;
     })().catch((e) => {
       this.loading = null;
       throw e;

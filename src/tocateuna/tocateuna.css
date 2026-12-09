@@ -20,7 +20,7 @@ body[data-game='tocateuna'] .dist-bar.is-today {
 .tocate {
   flex: 1;
   width: 100%;
-  max-width: 600px;
+  max-width: 560px;
   margin: 0 auto;
   padding: var(--s-5) var(--s-4) var(--s-6);
   display: flex;
@@ -28,104 +28,57 @@ body[data-game='tocateuna'] .dist-bar.is-today {
   gap: var(--s-4);
 }
 
+.t-head {
+  text-align: center;
+}
 .edicion {
-  margin: 0;
+  margin: 0 0 var(--s-1);
   font-family: var(--font-num);
-  font-size: var(--fs-2);
+  font-size: var(--fs-1);
   font-weight: var(--w-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--tocate-ink);
 }
 .pregunta {
-  margin: calc(-1 * var(--s-3)) 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: var(--w-display);
-  font-size: var(--fs-6);
+  font-size: var(--fs-4);
   line-height: var(--lh-tight);
-  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.pregunta .num {
-  font-family: inherit;
+#preg-seg {
   color: var(--tocate-ink);
 }
 
-/* ---------- Reproductor ---------- */
+/* ---------- Reproductor: franja arriba, disco al centro ---------- */
 .player {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: var(--s-4);
-  padding: var(--s-4);
-  background: var(--surface);
-  border: var(--rule) solid var(--edge);
-  border-radius: var(--r-2);
 }
 .player[hidden] {
   display: none;
 }
-/* Play como etiqueta de disco: círculo burdeo con un anillo impreso */
-.play {
-  appearance: none;
+.linea {
   position: relative;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  border: 0;
-  padding: 0;
-  background: var(--tocate);
-  color: var(--on-tocate);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform var(--t-fast) var(--ease-out);
+  width: 100%;
+  padding-top: 26px;
 }
-.play::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--on-tocate) 45%, transparent);
-  pointer-events: none;
-}
-.play svg {
-  width: 40px;
-  height: 40px;
-  fill: currentColor;
-}
-.play .ico-play {
-  margin-left: 4px;
-}
-.play .ico-stop,
-.is-playing .play .ico-play {
+.linea[hidden] {
   display: none;
-}
-.is-playing .play .ico-stop {
-  display: block;
-}
-.play:active:not(:disabled) {
-  transform: scale(0.97);
-}
-.play:disabled {
-  opacity: 0.5;
-  cursor: progress;
-}
-.play:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-
-.player-side {
-  min-width: 0;
 }
 /* La franja: seis tramos con el ancho de los segundos que agregan */
 .cortes {
   position: relative;
   display: flex;
-  height: 40px;
+  height: 14px;
   border: var(--rule) solid var(--edge);
-  border-radius: var(--r-1);
+  border-radius: 3px;
   overflow: hidden;
-  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line-soft) 5px 6px);
+  background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line-soft) 4px 5px);
 }
 .corte {
   position: relative;
@@ -137,10 +90,7 @@ body[data-game='tocateuna'] .dist-bar.is-today {
 }
 /* Tramo disponible: burdeo claro (lo que queda por sonar) */
 .corte.abierto {
-  background: color-mix(in srgb, var(--tocate) 16%, var(--surface));
-}
-.corte.actual + .corte {
-  border-left: var(--rule) solid var(--tocate);
+  background: color-mix(in srgb, var(--tocate) 18%, var(--surface));
 }
 /* Lo que ya sonó: burdeo pleno, avanza con el audio */
 .cabezal {
@@ -152,29 +102,153 @@ body[data-game='tocateuna'] .dist-bar.is-today {
   background: var(--tocate);
   pointer-events: none;
 }
-.escalas {
-  position: relative;
-  height: 18px;
-  margin-top: var(--s-1);
-  font-family: var(--font-num);
-  font-size: var(--fs-1);
-  color: var(--ink-2);
-}
-.escalas span {
+/* Marca de lo desbloqueado: una pestaña sobre la franja */
+.marca {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--fs-1);
+  font-weight: var(--w-strong);
+  color: var(--tocate-ink);
   white-space: nowrap;
+  pointer-events: none;
 }
-.escalas span:last-child {
+.marca::after {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-top: 2px;
+  border: 5px solid transparent;
+  border-top-color: var(--tocate);
+  border-bottom: 0;
+}
+.marca.al-final {
   transform: translateX(-100%);
+  align-items: flex-end;
+}
+.marca.al-final::after {
+  margin-right: -5px;
+}
+.linea-ext {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s-1);
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+/* El Play es un disco: surcos negros, sello burdeo; gira a 33⅓ mientras suena */
+.disco {
+  --d: 148px;
+  appearance: none;
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #17181a;
+  box-shadow: 0 0 0 var(--rule) var(--edge);
+  color: var(--on-tocate);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.surcos {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.07) 12%, transparent 18% 58%, rgb(255 255 255 / 0.05) 62%, transparent 68%),
+    repeating-radial-gradient(circle, #1d1e21 0 1.5px, #141517 1.5px 3px);
+}
+.sello {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: var(--tocate);
+  box-shadow: inset 0 0 0 3px #17181a, inset 0 0 0 4.5px color-mix(in srgb, var(--on-tocate) 40%, transparent);
+}
+/* Dos líneas impresas en el sello: son las que delatan el giro */
+.sello::before,
+.sello::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--on-tocate) 55%, transparent);
+  transform: translateX(-50%);
+}
+.sello::before {
+  top: 20%;
+  width: 34%;
+}
+.sello::after {
+  bottom: 20%;
+  width: 22%;
+}
+.disco svg {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+.disco .ico-play {
+  margin-left: 3px;
+}
+.disco .ico-stop,
+.is-playing .disco .ico-play {
+  display: none;
+}
+.is-playing .disco .ico-stop {
+  display: block;
+}
+.is-playing .sello,
+.is-playing .surcos {
+  animation: girar 1.8s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.disco:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.disco:disabled {
+  cursor: progress;
+}
+.disco:disabled .sello {
+  filter: saturate(0.4);
+}
+.disco:disabled svg {
+  opacity: 0.6;
+}
+.player.sin .disco {
+  cursor: default;
+}
+.player.sin .disco svg {
+  display: none;
+}
+.disco:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 .tiempo {
-  margin: var(--s-1) 0 0;
+  margin: calc(-1 * var(--s-2)) 0 0;
   font-family: var(--font-num);
   font-size: var(--fs-3);
   font-weight: var(--w-strong);
   font-variant-numeric: tabular-nums;
+  color: var(--tocate-ink);
+}
+.tiempo[hidden] {
+  display: none;
 }
 .tiempo .muted {
   font-weight: var(--w-text);
@@ -184,6 +258,7 @@ body[data-game='tocateuna'] .dist-bar.is-today {
   margin: calc(-1 * var(--s-2)) 0 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--s-3);
   flex-wrap: wrap;
   color: var(--bad-ink);
@@ -198,38 +273,87 @@ body[data-game='tocateuna'] .dist-bar.is-today {
   padding: 0 var(--s-3);
 }
 
-/* ---------- Buscador ---------- */
+/* ---------- Buscador: campo con «Probar» adentro, «Saltar» al lado ---------- */
 .buscar {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: var(--s-1);
 }
 .buscar[hidden] {
   display: none;
 }
+.buscar-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2);
+}
 .combo {
   position: relative;
-}
-.combo input {
-  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
   min-height: 52px;
-  padding: 0 var(--s-3);
-  font: inherit;
-  font-size: var(--fs-3);
-  color: var(--ink);
   background: var(--surface);
   border: var(--rule) solid var(--edge);
   border-radius: var(--r-2);
 }
-.combo input:focus {
+.combo:focus-within {
   outline: 3px solid var(--focus);
   outline-offset: 1px;
+}
+.lupa {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: var(--s-3);
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.combo input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--s-2);
+  font: inherit;
+  font-size: var(--fs-3);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.probar {
+  flex: none;
+  align-self: stretch;
+  margin: 5px;
+  padding: 0 var(--s-3);
+  font: inherit;
+  font-weight: var(--w-strong);
+  color: var(--on-tocate);
+  background: var(--tocate);
+  border: 0;
+  border-radius: calc(var(--r-2) - 3px);
+  cursor: pointer;
+}
+.probar:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.saltar {
+  min-height: 52px;
+  white-space: nowrap;
+}
+.saltar .num {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
 }
 .sugs {
   position: absolute;
   z-index: var(--z-popover);
-  left: 0;
-  right: 0;
+  left: -2px;
+  right: -2px;
   top: calc(100% + 4px);
   margin: 0;
   padding: var(--s-1) 0;
@@ -258,15 +382,6 @@ body[data-game='tocateuna'] .dist-bar.is-today {
 .s-a {
   color: var(--ink-2);
 }
-.acciones {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-2);
-}
-.acciones .num {
-  font-size: var(--fs-2);
-  color: var(--ink-2);
-}
 .msg {
   margin: 0;
   min-height: 1.4em;
@@ -274,31 +389,36 @@ body[data-game='tocateuna'] .dist-bar.is-today {
   color: var(--bad-ink);
 }
 
-/* ---------- Historial ---------- */
+/* ---------- Intentos: como la lista de temas del reverso de un LP ---------- */
 .historial {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--s-1);
+  padding: var(--s-1) var(--s-3);
+  background: var(--surface);
+  border: var(--rule) solid var(--edge);
+  border-radius: var(--r-2);
 }
 .historial[hidden] {
   display: none;
 }
 .historial li {
+  position: relative;
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 26px 1fr auto auto;
   align-items: center;
   gap: var(--s-2);
-  min-height: 40px;
-  padding: 0 var(--s-3);
-  border: var(--hair) solid var(--line-soft);
-  border-radius: var(--r-1);
+  min-height: 44px;
   font-size: var(--fs-2);
 }
-.h-seg {
-  font-family: var(--font-num);
+.historial li + li {
+  border-top: var(--hair) dashed var(--line);
+}
+.h-n {
   color: var(--ink-2);
+}
+.h-d {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
 }
 .h-txt {
   min-width: 0;
@@ -309,14 +429,34 @@ body[data-game='tocateuna'] .dist-bar.is-today {
 .h-txt small {
   color: var(--ink-2);
 }
-.historial .h-actual {
-  border: var(--rule) solid var(--edge);
+.h-mark {
+  min-width: 1em;
+  text-align: center;
 }
-.h-pasa .h-txt {
+.h-vacio .h-n,
+.h-vacio .h-d {
+  color: var(--line);
+}
+.h-actual .h-n,
+.h-actual .h-d {
+  color: var(--tocate-ink);
+  font-weight: var(--w-strong);
+}
+.h-actual .h-txt {
   color: var(--ink-2);
 }
-.h-error {
-  border-color: var(--line);
+.h-actual::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--s-3) - var(--rule));
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--tocate);
+}
+.h-pasa .h-txt,
+.h-pasa .h-mark {
+  color: var(--ink-2);
 }
 .h-error .h-mark {
   color: var(--bad-ink);
@@ -324,9 +464,7 @@ body[data-game='tocateuna'] .dist-bar.is-today {
 .h-casi .h-mark {
   color: var(--near);
 }
-.h-ok {
-  border: var(--rule) solid var(--ok-ink) !important;
-}
+.h-ok .h-txt,
 .h-ok .h-mark {
   color: var(--ok-ink);
   font-weight: var(--w-strong);
@@ -417,44 +555,64 @@ body[data-game='tocateuna'] .dist-bar.is-today {
   color: var(--tocate-ink);
 }
 
-/* ---------- Escritorio: más aire alrededor del reproductor ---------- */
+.sin-cancion {
+  text-align: center;
+  align-items: center;
+}
+
+/* ---------- Escritorio ---------- */
 @media (min-width: 720px) {
   .tocate {
     padding-top: var(--s-6);
-  }
-  .player {
-    padding: var(--s-5);
     gap: var(--s-5);
-  }
-  .play {
-    width: 104px;
-    height: 104px;
-  }
-  .play svg {
-    width: 46px;
-    height: 46px;
-  }
-  .cortes {
-    height: 48px;
-  }
-}
-
-/* ---------- Celulares angostos ---------- */
-@media (max-width: 420px) {
-  .player {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  .player-side {
-    width: 100%;
   }
   .pregunta {
     font-size: var(--fs-5);
   }
+  .disco {
+    --d: 176px;
+  }
+  .disco svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- Celulares angostos ---------- */
+@media (max-width: 400px) {
+  .probar {
+    padding: 0 var(--s-2);
+  }
+  .saltar {
+    padding: 0 var(--s-2);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .play {
+  .disco {
     transition: none;
   }
+  .is-playing .sello,
+  .is-playing .surcos {
+    animation: none;
+  }
+}
+
+/* ---------- Otra canción (práctica) ---------- */
+.r-otra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: var(--hair) dashed var(--line);
+}
+.sin-cancion .r-otra {
+  border-top: 0;
+  align-items: center;
+}
+.r-otra-btns {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
 }

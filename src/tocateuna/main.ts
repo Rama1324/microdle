@@ -19,7 +19,16 @@ import {
   type Cancion,
   type Intento,
 } from './game';
-import { loadTocateDaily, loadTocateSettings, saveTocateDaily, saveTocateSettings, TOCATE_STATS, type TocateDaily } from './state';
+import {
+  loadTocateDaily,
+  loadTocatePractica,
+  loadTocateSettings,
+  saveTocateDaily,
+  saveTocatePractica,
+  saveTocateSettings,
+  TOCATE_STATS,
+  type TocateDaily,
+} from './state';
 import { Cortes } from './player';
 import { entryForDay, type ScheduleFile } from '../shared/schedule';
 import { dateForDay, dayIndex, formatCountdown, msUntilNextDay, puzzleNumber } from '../shared/time';
@@ -44,7 +53,12 @@ const today = dayIndex(TOCATE_EPOCH);
 const settings = loadTocateSettings();
 let catalogo: Cancion[] = [];
 let respuesta: Cancion | null = null;
+/** La partida en pantalla: la del día o, en modo «Otra canción», la de práctica */
 let daily: TocateDaily = loadTocateDaily(today);
+let modo: 'dia' | 'practica' = 'dia';
+/** La canción del día (null si hoy no hay una autorizada) */
+let hoy: Cancion | null = null;
+let practica = loadTocatePractica();
 const player = new Cortes();
 let raf = 0;
 
@@ -67,7 +81,8 @@ const TOTAL = CORTES[CORTES.length - 1];
 $('cortes').innerHTML =
   CORTES.map((c, i) => `<span class="corte" data-i="${i}" style="flex:${c - (CORTES[i - 1] ?? 0)}"><i class="lleno"></i></span>`).join('') +
   '<span class="cabezal" id="cabezal"></span>';
-$('escalas').innerHTML = CORTES.map((c, i) => `<span style="left:${(c / TOTAL) * 100}%">${c}${i === CORTES.length - 1 ? ' s' : ''}</span>`).join('');
+/** Como la duración de un tema en el reverso de un LP: 0:01, 0:02 … 0:16 */
+const dur = (s: number) => `0:${String(s).padStart(2, '0')}`;
 
 // ---------- render ----------
 const jugando = () => daily.status === 'playing';
@@ -76,7 +91,7 @@ function render() {
   const n = daily.intentos.length;
   const disp = corteActual(daily.intentos);
   const fin = !jugando();
-  $('edicion').textContent = `#${puzzleNumber(today)}`;
+  $('edicion').textContent = modo === 'dia' ? `#${puzzleNumber(today)}` : 'Otra canción';
   $('intento-n').textContent = fin ? (daily.status === 'won' ? ' · resuelta' : ' · revelada') : ` · intento ${n + 1} de ${MAX_TRIES}`;
   // Al terminar se puede escuchar el fragmento completo de 16 s
   const sec = fin ? TOTAL : disp;
@@ -89,9 +104,15 @@ function render() {
     el.classList.toggle('abierto', fin || CORTES[i] <= disp);
     el.classList.toggle('actual', !fin && CORTES[i] === disp);
   });
+  // Marca sobre la franja: hasta dónde está desbloqueado
+  const marca = $('marca');
+  marca.style.left = `${(sec / TOTAL) * 100}%`;
+  marca.classList.toggle('al-final', sec === TOTAL);
+  marca.hidden = fin;
+  $('marca-txt').textContent = `${sec} s`;
   if (!player.playing) paintTime(0, sec);
   const ultimo = n === MAX_TRIES - 1;
-  $('btn-mas').innerHTML = ultimo ? 'No la sé' : `Escuchar más <span class="num">+${CORTES[n + 1] - CORTES[n]} s</span>`;
+  $('btn-mas').innerHTML = ultimo ? 'No la sé' : `Saltar <span class="num">+${CORTES[n + 1] - CORTES[n]} s</span>`;
   $('form').hidden = fin;
   renderHistorial();
   renderReveal();
@@ -108,25 +129,28 @@ function paintTime(t: number, sec: number) {
 function renderHistorial() {
   const byId = new Map(catalogo.map((c) => [c.id, c]));
   const rows: string[] = [];
+  const actual = jugando() ? daily.intentos.length : -1;
   for (let i = 0; i < MAX_TRIES; i++) {
     const it: Intento | undefined = daily.intentos[i];
-    const seg = `<span class="h-seg num">${CORTES[i]} s</span>`;
+    const n = `<span class="h-n num">${i + 1}</span>`;
+    const d = `<span class="h-d num">${dur(CORTES[i])}</span>`;
     if (!it) {
-      rows.push(`<li class="h-vacio${i === daily.intentos.length && jugando() ? ' h-actual' : ''}">${seg}<span class="h-txt"></span></li>`);
+      const txt = i === actual ? `Intento ${i + 1} de ${MAX_TRIES}` : '';
+      rows.push(`<li class="h-vacio${i === actual ? ' h-actual' : ''}">${n}<span class="h-txt">${txt}</span><span class="h-mark"></span>${d}</li>`);
       continue;
     }
     if (it.t === 'pasa') {
-      rows.push(`<li class="h-pasa">${seg}<span class="h-txt">Escuchó más</span><span class="h-mark" aria-hidden="true">→</span></li>`);
+      rows.push(`<li class="h-pasa">${n}<span class="h-txt">Saltaste</span><span class="h-mark" aria-hidden="true">»</span>${d}</li>`);
       continue;
     }
     const c = byId.get(it.id);
     const name = c ? etiqueta(c) : it.id;
     if (it.t === 'acierto') {
-      rows.push(`<li class="h-ok">${seg}<span class="h-txt">${esc(name)}</span><span class="h-mark" aria-label="correcta">✓</span></li>`);
+      rows.push(`<li class="h-ok">${n}<span class="h-txt">${esc(name)}</span><span class="h-mark" aria-label="correcta">✓</span>${d}</li>`);
     } else {
       const casi = c && respuesta && mismoArtista(c, respuesta);
       rows.push(
-        `<li class="h-error${casi ? ' h-casi' : ''}">${seg}<span class="h-txt">${esc(name)}${casi ? ' <small>· mismo artista</small>' : ''}</span><span class="h-mark" aria-label="incorrecta">✗</span></li>`,
+        `<li class="h-error${casi ? ' h-casi' : ''}">${n}<span class="h-txt">${esc(name)}${casi ? ' <small>· mismo artista</small>' : ''}</span><span class="h-mark" aria-label="incorrecta">✗</span>${d}</li>`,
       );
     }
   }
@@ -153,12 +177,18 @@ function renderReveal() {
     <p class="r-version"><span class="label">Escuchaste</span> ${esc(a.version)}${r.tradicional ? ' <span class="muted">(obra con muchas versiones: valía el título)</span>' : ''}</p>
     ${r.escuchar ? `<p><a class="r-link" href="${esc(r.escuchar.url)}" target="_blank" rel="noopener noreferrer">${esc(r.escuchar.texto)} ↗</a></p>` : ''}
     <p class="r-lic small muted">Audio: ${esc(a.autoria)} · <a href="${esc(a.licenciaUrl)}" target="_blank" rel="noopener noreferrer">${esc(a.licencia)}</a> · <a href="${esc(a.fuenteUrl)}" target="_blank" rel="noopener noreferrer">fuente</a>. Recortado para el juego.</p>
-    <div class="r-actions">
+    ${
+      modo === 'dia'
+        ? `<div class="r-actions">
       <button type="button" class="btn btn-primary" id="btn-share">${icons.share}<span>Compartir</span></button>
       <div class="countdown-box"><span class="stat-l">${proximaLabel()}</span><span class="countdown" data-countdown>--:--:--</span></div>
-    </div>`;
+    </div>`
+        : ''
+    }
+    ${botonesOtra()}`;
   el.classList.toggle('is-won', won);
-  $('btn-share').addEventListener('click', doShare);
+  $('btn-share')?.addEventListener('click', doShare);
+  bindOtra(el);
   tick();
 }
 
@@ -267,7 +297,7 @@ function avanzar(it: Intento) {
   stopAudio();
   const intentos = [...daily.intentos, it];
   daily = { ...daily, intentos, status: estadoDe(intentos) };
-  saveTocateDaily(daily);
+  guardar();
   if (daily.status !== 'playing') finish();
   input.value = '';
   showSugs([]);
@@ -302,7 +332,19 @@ function escucharMas() {
   else announce(`Era ${etiqueta(respuesta)}.`);
 }
 
+function guardar() {
+  if (modo === 'dia') return saveTocateDaily(daily);
+  practica = { ...practica, intentos: daily.intentos, status: daily.status };
+  if (practica.status !== 'playing' && practica.id && !practica.jugadas.includes(practica.id)) practica.jugadas = [...practica.jugadas, practica.id];
+  saveTocatePractica(practica);
+}
+
 function finish() {
+  if (modo === 'practica') {
+    // La práctica no suma racha ni estadísticas
+    requestAnimationFrame(() => $('reveal').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' }));
+    return;
+  }
   const s = segundosGanados(daily.intentos);
   const won = s != null;
   const idx = won ? CORTES.indexOf(s as (typeof CORTES)[number]) : null;
@@ -311,9 +353,12 @@ function finish() {
   requestAnimationFrame(() => $('reveal').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' }));
 }
 
+/** La partida del día, aunque en pantalla esté la de práctica */
+const delDia = () => (modo === 'dia' ? daily : loadTocateDaily(today));
+
 async function doShare() {
-  if (!respuesta) return;
-  const text = buildTocateShare({ number: puzzleNumber(today), intentos: daily.intentos, catalogo, respuesta });
+  if (!hoy) return;
+  const text = buildTocateShare({ number: puzzleNumber(today), intentos: delDia().intentos, catalogo, respuesta: hoy });
   const r = await shareResult(text);
   if (r === 'copied') toast('Copiado. Pégalo donde quieras.');
   else if (r === 'failed') toast('No se pudo copiar.');
@@ -322,8 +367,9 @@ async function doShare() {
 function showStats() {
   const s = getStats(TOCATE_STATS, today);
   const pct = s.played ? Math.round((s.wins / s.played) * 100) : 0;
-  const done = !jugando();
-  const g = segundosGanados(daily.intentos);
+  const dia = delDia();
+  const done = !!hoy && dia.status !== 'playing';
+  const g = segundosGanados(dia.intentos);
   renderStats($('stats-body'), {
     numbers: [
       [s.played, 'Jugadas'],
@@ -385,6 +431,77 @@ $('dlg-help').addEventListener('close', () => {
   saveTocateSettings(settings);
 });
 
+// ---------- varias canciones: «Otra canción» ----------
+/** Canciones autorizadas que no son la del día */
+const otras = () => catalogo.filter((c) => c.audio && c.id !== hoy?.id);
+const practicaEnCurso = () => {
+  const c = practica.id ? otras().find((x) => x.id === practica.id) : undefined;
+  return c && practica.status === 'playing' ? c : null;
+};
+
+/** Las que aún no jugaste en práctica (sin repetir) */
+const libres = () => otras().filter((c) => c.id !== practica.id && !practica.jugadas.includes(c.id));
+
+function botonesOtra() {
+  if (!otras().length) return '';
+  const b: string[] = [];
+  const seguir = modo === 'dia' && practicaEnCurso();
+  const quedan = libres().length;
+  if (seguir) b.push('<button type="button" class="btn" data-otra>Seguir con la otra canción</button>');
+  else if (quedan) b.push(`<button type="button" class="btn ${modo === 'practica' ? 'btn-primary' : ''}" data-otra>Otra canción <span class="num">· quedan ${quedan}</span></button>`);
+  if (modo === 'practica' && hoy) b.push('<button type="button" class="btn" data-dia>Volver a la del día</button>');
+  const nota =
+    seguir || quedan
+      ? modo === 'dia'
+        ? '¿Quieres seguir? Hay más canciones para jugar, sin que cuenten para tu racha.'
+        : ''
+      : 'Ya jugaste todas las canciones disponibles por ahora.';
+  return `<div class="r-otra">${nota ? `<p class="small muted">${nota}</p>` : ''}${b.length ? `<div class="r-otra-btns">${b.join('')}</div>` : ''}</div>`;
+}
+
+function bindOtra(root: HTMLElement) {
+  root.querySelector('[data-otra]')?.addEventListener('click', jugarOtra);
+  root.querySelector('[data-dia]')?.addEventListener('click', volverAlDia);
+}
+
+function jugarOtra() {
+  const enCurso = practicaEnCurso();
+  if (enCurso && modo === 'dia') return entrar('practica', enCurso);
+  const l = libres();
+  if (!l.length) return;
+  const c = l[Math.floor(Math.random() * l.length)];
+  // Si se abandona una a medias, igual cuenta como vista: no vuelve a salir
+  const jugadas = practica.id && !practica.jugadas.includes(practica.id) ? [...practica.jugadas, practica.id] : practica.jugadas;
+  practica = { id: c.id, intentos: [], status: 'playing', jugadas };
+  saveTocatePractica(practica);
+  entrar('practica', c);
+}
+
+function volverAlDia() {
+  if (!hoy) return;
+  entrar('dia', hoy);
+}
+
+function entrar(m: 'dia' | 'practica', c: Cancion) {
+  player.stop();
+  cancelAnimationFrame(raf);
+  document.body.classList.remove('is-playing');
+  modo = m;
+  respuesta = c;
+  daily = m === 'dia' ? loadTocateDaily(today) : { day: today, intentos: practica.intentos, status: practica.status };
+  $('linea').hidden = false;
+  $('tiempo').hidden = false;
+  $('historial').hidden = false;
+  $('player').classList.remove('sin');
+  $('sin-cancion').hidden = true;
+  input.value = '';
+  $('msg').textContent = '';
+  showSugs([]);
+  render();
+  window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  void loadAudio();
+}
+
 // ---------- arranque ----------
 let hayManana = false;
 /** Solo prometemos «próxima canción» si mañana ya hay un audio autorizado en el calendario. */
@@ -393,16 +510,20 @@ function proximaLabel() {
 }
 
 function sinCancion() {
-  $('player').hidden = true;
+  $('linea').hidden = true;
+  $('tiempo').hidden = true;
   $('form').hidden = true;
   $('historial').hidden = true;
+  $('player').classList.add('sin');
+  playBtn.disabled = true;
+  playBtn.setAttribute('aria-label', 'Hoy no hay canción');
   const el = $('sin-cancion');
   el.hidden = false;
   el.innerHTML = `
     <p class="r-head">Hoy no hay canción.</p>
-    <p>Solo publicamos canciones cuando tenemos una grabación con licencia o autorización para usarla en el juego, y todavía no hay una nueva para hoy.</p>
-    <p class="muted">Mientras tanto, prueba los otros juegos de La Once.</p>
-    <p><a class="btn" href="/">Ver los juegos</a></p>`;
+    <p>Solo ponemos canciones cuando tenemos una grabación con licencia o autorización para usarla en el juego, y todavía no hay una para hoy.</p>
+    ${otras().length ? botonesOtra() : '<p><a class="btn" href="/">Ver los otros juegos</a></p>'}`;
+  bindOtra(el);
   $('edicion').textContent = `#${puzzleNumber(today)}`;
 }
 
@@ -417,7 +538,7 @@ async function init() {
     const sched: ScheduleFile | null = schedRes && schedRes.ok ? await schedRes.json() : null;
     const id = sched ? entryForDay(sched, today, TOCATE_SALT)?.[0] : undefined;
     hayManana = !!(sched && entryForDay(sched, today + 1, TOCATE_SALT)?.[0]);
-    respuesta = catalogo.find((c) => c.id === id && c.audio) ?? null;
+    respuesta = hoy = catalogo.find((c) => c.id === id && c.audio) ?? null;
     $('data-version').textContent = `${catalogo.length} canciones en el buscador.`;
   } catch {
     $('tiempo').textContent = 'No se pudo cargar el juego. Revisa tu conexión y recarga.';
