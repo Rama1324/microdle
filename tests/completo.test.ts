@@ -113,5 +113,26 @@ test('suggest: corrige errores de tipeo grandes y no inventa con basura', async 
   assert.equal(suggest(q, 'armas')[0]?.n, 'Plaza de Armas');
   assert.equal(suggest(q, 'baquedanno')[0]?.n, 'Baquedano');
   assert.deepEqual(suggest(q, 'xyzzy qwerty'), []);
-  assert.deepEqual(suggest(q, 'pl'), []);
+  assert.deepEqual(suggest(q, 'pla'), []);
+  assert.equal(suggest(q, 'plaz').length, 2);
+});
+
+test('autocorrect: solo con el nombre completo, no con un comienzo', async () => {
+  const { autocorrect } = await import('../src/completo/game');
+  const q = {
+    id: 'x',
+    grupo: 'g',
+    texto: '',
+    r: [
+      { n: 'Plaza de Armas', t: 0 as const, a: [] },
+      { n: 'Plaza de Maipú', t: 1 as const, a: [] },
+      { n: 'Baquedano', t: 0 as const, a: [] },
+    ],
+  };
+  assert.equal(autocorrect(q, 'plaza de aramdawd')?.n, 'Plaza de Armas');
+  assert.equal(autocorrect(q, 'plaza de armaz')?.n, 'Plaza de Armas');
+  assert.equal(autocorrect(q, 'plaza d'), null);
+  assert.equal(autocorrect(q, 'plaza de'), null);
+  assert.equal(autocorrect(q, 'baquedanno')?.n, 'Baquedano');
+  assert.equal(autocorrect(q, 'xyzzy qwerty'), null);
 });

@@ -172,7 +172,7 @@ export function buildCompletoShare(opts: { number: number; played: Played[]; par
  */
 export function suggest(q: Question, input: string, limit = 4): Answer[] {
   const f = fold(input).replace(/^(el|la|los|las)\s+/, '');
-  if (f.length < 3) return [];
+  if (f.length < 4) return [];
   const scored: { ans: Answer; d: number }[] = [];
   for (const ans of q.r) {
     let best = Infinity;
@@ -197,4 +197,26 @@ export function suggest(q: Question, input: string, limit = 4): Answer[] {
   }
   scored.sort((a, b) => a.d - b.d);
   return scored.slice(0, limit).map((s) => s.ans);
+}
+
+/**
+ * Corrección al responder: solo si lo escrito se parece al nombre COMPLETO
+ * ("plaza de aramdawd" → Plaza de Armas), nunca a un comienzo ("plaza d").
+ */
+export function autocorrect(q: Question, input: string): Answer | null {
+  const f = fold(input).replace(/^(el|la|los|las)\s+/, '');
+  if (f.length < 6) return null;
+  let best: Answer | null = null;
+  let bestD = Infinity;
+  for (const ans of q.r) {
+    for (const raw of [fold(ans.n), ...ans.a]) {
+      const form = raw.replace(/^(el|la|los|las)\s+/, '');
+      const d = lev(f, form, 99) / Math.max(f.length, form.length);
+      if (d < bestD) {
+        bestD = d;
+        best = ans;
+      }
+    }
+  }
+  return bestD <= 0.4 ? best : null;
 }

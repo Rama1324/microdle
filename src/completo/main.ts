@@ -11,6 +11,7 @@ import {
   lastStop,
   match,
   suggest,
+  autocorrect,
   type Answer,
   ROUNDS,
   SECONDS,
@@ -261,7 +262,7 @@ async function submit() {
   const raw = input.value.trim();
   if (!raw) return;
   // Si no calza exacto, se queda con la sugerencia más parecida ("plaza de aramdawd" → Plaza de Armas)
-  const ans = match(q, raw) ?? (sugs.length && raw.length >= 6 ? sugs[Math.max(0, sugSel)] : null) ?? null;
+  const ans = (sugSel >= 0 ? sugs[sugSel] : null) ?? match(q, raw) ?? autocorrect(q, raw);
   showSugs([]);
   if (!ans) {
     $('msg').innerHTML = '<strong>Esa no vale.</strong> Revisa cómo se escribe o prueba otra.';
