@@ -10,7 +10,7 @@ import { DAILY_ROUNDS } from '../caro/types';
 import { loadCachaiDaily } from '../cachai/state';
 import { loadAndenDaily } from '../anden/state';
 import { loadCompletoDaily } from '../completo/state';
-import { fmtKm, totalKm } from '../completo/game';
+import { GOAL_KM, fmtKm, totalKm } from '../completo/game';
 
 // ---------- tarjetas ----------
 /** Estado del día; si algo falla al leer, la tarjeta igual se muestra (sin estado). */
@@ -29,9 +29,9 @@ function microCard(): string {
   const n = puzzleNumber(day);
   const d = safe(() => loadDaily(day), null);
   let status = `#${n} · por jugar`;
-  if (d?.status === 'won') status = `✓ #${n} · resuelto en ${d.guesses.length}/6`;
+  if (d?.status === 'won') status = `✓ #${n} · resuelto&nbsp;·&nbsp;${d.guesses.length}/6`;
   else if (d?.status === 'lost') status = `✓ #${n} · jugado`;
-  else if (d?.guesses.length) status = `#${n} · en curso ${d.guesses.length}/6`;
+  else if (d?.guesses.length) status = `#${n} · en curso&nbsp;${d.guesses.length}/6`;
   return `
     <li class="card card-micro">
       <a class="card-link" href="${g.path}/">
@@ -57,14 +57,16 @@ function caroCard(): string {
   const score = d ? d.results.filter(Boolean).length : 0;
   const done = d?.status === 'done';
   const playing = !done && (d?.results.length ?? 0) > 0;
-  const status = done ? `✓ #${n} · ${score}/${DAILY_ROUNDS}` : playing ? `#${n} · en curso ${d!.results.length}/${DAILY_ROUNDS}` : `#${n} · por jugar`;
+  const status = done ? `✓ #${n} · aciertos` : playing ? `#${n} · en curso&nbsp;${d!.results.length}/${DAILY_ROUNDS}` : `#${n} · por jugar`;
+  // Terminada, la cifra grande es el puntaje; antes, el precio por descubrir
+  const amt = done ? `${score}/${DAILY_ROUNDS}` : '$ ???';
   return `
     <li class="card card-caro">
       <a class="card-link receipt" href="${g.path}/">
         <span class="receipt-top label"><span>${g.title}</span><span>N° ${String(n).padStart(4, '0')}</span></span>
         <span class="receipt-row"><span>Completo italiano</span><span>$ ?</span></span>
         <span class="receipt-row"><span>¿O el bus a Valparaíso?</span><span>$ ?</span></span>
-        <span class="receipt-total"><span class="card-status label">${status}</span><span class="receipt-amt">$ ???</span></span>
+        <span class="receipt-total"><span class="card-status label">${status}</span><span class="receipt-amt">${amt}</span></span>
       </a>
     </li>`;
 }
@@ -75,9 +77,9 @@ function cachaiCard(): string {
   const n = puzzleNumber(day);
   const d = safe(() => loadCachaiDaily(day), null);
   let status = `#${n} · por jugar`;
-  if (d?.status === 'won') status = `✓ #${n} · adivinada en ${d.guesses.length}/6`;
+  if (d?.status === 'won') status = `✓ #${n} · resuelto&nbsp;·&nbsp;${d.guesses.length}/6`;
   else if (d?.status === 'lost') status = `✓ #${n} · jugada`;
-  else if (d?.guesses.length) status = `#${n} · en curso ${d.guesses.length}/6`;
+  else if (d?.guesses.length) status = `#${n} · en curso&nbsp;${d.guesses.length}/6`;
   return `
     <li class="card card-cachai">
       <a class="card-link" href="${g.path}/">
@@ -97,9 +99,9 @@ function andenCard(): string {
   const n = puzzleNumber(day);
   const d = safe(() => loadAndenDaily(day), null);
   let status = `#${n} · por jugar`;
-  if (d?.status === 'won') status = `✓ #${n} · adivinada en ${d.guesses.length}/6`;
+  if (d?.status === 'won') status = `✓ #${n} · resuelto&nbsp;·&nbsp;${d.guesses.length}/6`;
   else if (d?.status === 'lost') status = `✓ #${n} · jugada`;
-  else if (d?.guesses.length) status = `#${n} · en curso ${d.guesses.length}/6`;
+  else if (d?.guesses.length) status = `#${n} · en curso&nbsp;${d.guesses.length}/6`;
   return `
     <li class="card card-anden">
       <a class="card-link" href="${g.path}/">
@@ -125,27 +127,43 @@ function completoCard(): string {
   return `
     <li class="card card-completo">
       <a class="card-link" href="${g.path}/">
-        <span class="mini-map" aria-hidden="true">${miniRuta()}</span>
         <span class="card-body">
           <span class="card-title">${g.title}</span>
           <span class="card-tag">${g.tagline}</span>
           <span class="card-status label">${status}</span>
         </span>
+        <span class="road" aria-hidden="true">${carretera()}</span>
       </a>
     </li>`;
 }
 
-/** Miniatura: franja de Chile con la ruta, la micro a medio camino y las Torres abajo. */
-function miniRuta(): string {
-  return `<svg viewBox="0 0 80 120" width="80" height="120" preserveAspectRatio="xMidYMid slice">
-    <rect width="80" height="120" fill="#2d6c9c"/>
-    <path d="M22 0 Q16 30 24 60 Q30 90 30 120 L80 120 L80 0 Z" fill="#8fbf6a"/>
-    <path d="M30 120 Q32 100 34 92 L80 92 L80 120 Z" fill="#cbbf8f"/>
-    <path d="M62 10 l8 -10 l8 10 z M60 40 l9 -12 l9 12 z M62 70 l8 -11 l8 11 z" fill="#8c86ad"/>
-    <path d="M46 0 Q38 30 46 60 Q54 90 46 106" fill="none" stroke="#3b3b3f" stroke-width="7" stroke-linecap="round"/>
-    <path d="M46 0 Q38 30 46 60 Q54 90 46 106" fill="none" stroke="#f2c230" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <g transform="translate(37 34)"><rect width="14" height="26" rx="3" fill="#f2c230" stroke="#2a211b" stroke-width="1.5"/><rect x="2" y="20" width="10" height="4" rx="1" fill="#3d5a73"/></g>
-    <path d="M34 120 L37 100 L40 120 Z M41 120 L44 96 L47 120 Z M48 120 L51 102 L54 120 Z" fill="#d8c8b0" stroke="#6f5f4c" stroke-width="1"/>
+/**
+ * Ilustración horizontal: la micro por la Ruta 5 pasando junto a un letrero
+ * verde de carretera. Pocas formas planas, un solo trazo de tinta; las Torres
+ * aparecen una vez, al fondo, como destino.
+ */
+function carretera(): string {
+  const INK = '#17191b';
+  return `<svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMax slice">
+    <rect width="480" height="150" fill="#cfe3ec"/>
+    <path d="M300 104 L322 52 L330 64 L338 40 L348 62 L356 46 L380 104 Z" fill="#8c86ad"/>
+    <path d="M330 64 L338 40 L346 58 L341 54 L336 62 Z M348 62 L356 46 L362 58 L357 56 Z" fill="#f4f1ea"/>
+    <rect y="100" width="480" height="50" fill="#a9c47f"/>
+    <rect y="112" width="480" height="26" fill="#3b3b3f"/>
+    <path d="M0 125 H480" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="18 14"/>
+    <g transform="translate(378 34)">
+      <rect x="20" y="40" width="5" height="40" fill="${INK}"/><rect x="58" y="40" width="5" height="40" fill="${INK}"/>
+      <rect width="84" height="48" rx="4" fill="#1f6b3e" stroke="#fff" stroke-width="2"/>
+      <text x="42" y="19" text-anchor="middle" font-family="Chivo, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">T. del Paine</text>
+      <text x="42" y="37" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="13" font-weight="700" fill="#fff">${fmtKm(GOAL_KM)} km</text>
+    </g>
+    <g transform="translate(150 78)">
+      <rect x="0" y="0" width="120" height="42" rx="6" fill="#f2c230" stroke="${INK}" stroke-width="3"/>
+      <rect x="10" y="7" width="20" height="14" rx="2" fill="#3d5a73"/><rect x="36" y="7" width="20" height="14" rx="2" fill="#3d5a73"/>
+      <rect x="62" y="7" width="20" height="14" rx="2" fill="#3d5a73"/><rect x="88" y="7" width="24" height="22" rx="2" fill="#3d5a73"/>
+      <circle cx="26" cy="42" r="8" fill="${INK}"/><circle cx="96" cy="42" r="8" fill="${INK}"/>
+      <circle cx="26" cy="42" r="3" fill="#bbb"/><circle cx="96" cy="42" r="3" fill="#bbb"/>
+    </g>
   </svg>`;
 }
 

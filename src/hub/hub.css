@@ -1,10 +1,28 @@
 /* =====================================================================
    Home de La Once · solo usa variables de src/shared/tokens.css
    ===================================================================== */
+/* Un solo ancho para todo el contenido de la portada: la cabecera, la franja (que
+   sigue de lado a lado) y las tarjetas comparten los mismos márgenes. */
+body[data-game='hub'] {
+  --hub-max: 960px;
+  --hub-pad: max(var(--s-4), calc((100% - var(--hub-max)) / 2 + var(--s-4)));
+}
+body[data-game='hub'] .top,
+body[data-game='hub'] .strip {
+  padding-inline: var(--hub-pad);
+}
+body[data-game='hub'] .top-side.right {
+  margin-right: calc(-1 * var(--s-2)); /* el ícono queda alineado por su dibujo, no por su caja */
+}
+.brand-mark {
+  width: 40px;
+  height: 28px;
+  flex: none;
+}
 .hub {
   flex: 1;
   width: 100%;
-  max-width: 720px;
+  max-width: var(--hub-max);
   margin: 0 auto;
   padding: var(--s-5) var(--s-4) var(--s-6);
   display: flex;
@@ -38,6 +56,10 @@
   .hub-cards {
     grid-template-columns: 1fr 1fr;
     align-items: stretch;
+  }
+  /* Paine ocupa la última fila completa: es el único juego con un paisaje que mostrar */
+  .card-completo {
+    grid-column: 1 / -1;
   }
 }
 .card-link {
@@ -220,22 +242,38 @@
   font-weight: var(--w-strong);
 }
 
-/* Rumbo al Paine: franja de Chile con la micro */
+/* Rumbo al Paine: fila completa; texto a la izquierda, la carretera a la derecha */
 .card-completo {
   --accent-ink: var(--tomato-ink);
 }
-.mini-map {
-  flex: none;
-  min-width: 104px;
-  display: grid;
-  place-items: center;
-  background: #2d6c9c;
-  border-right: var(--rule) solid var(--ink);
+.card-completo .card-link {
+  flex-direction: column-reverse;
+}
+.road {
+  display: block;
+  height: 112px;
+  border-bottom: var(--rule) solid var(--ink);
   overflow: hidden;
 }
-.mini-map svg {
+.road svg {
   display: block;
-  width: 104px;
+  width: 100%;
   height: 100%;
-  min-height: 120px;
+}
+@media (min-width: 640px) {
+  .card-completo .card-link {
+    flex-direction: row;
+  }
+  .card-completo .card-body {
+    flex: 0 0 38%;
+    padding: var(--s-4) var(--s-5);
+    justify-content: center;
+  }
+  .road {
+    flex: 1;
+    height: auto;
+    min-height: 150px;
+    border-bottom: 0;
+    border-left: var(--rule) solid var(--ink);
+  }
 }

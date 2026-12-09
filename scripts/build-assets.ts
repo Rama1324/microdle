@@ -13,22 +13,14 @@ import { GAMES, HUB } from '../src/shared/config';
 
 const PUB = resolve('public');
 
-// ---------- Ícono: micro estilizada de frente ----------
+// ---------- Ícono de La Once: marraqueta vista desde arriba (tres trazos negros) ----------
+const MARRAQUETA = `<path d="M32 19 C41 12 58 15 60 26 C61 29.5 59.5 31 58.5 32 C60 33.5 61 36 60 39 C57 49 41 51 32 45.5 C23 51 7 49 4 39 C3 36 4 33.5 5.5 32 C4.5 31 3 29.5 4 26 C6 15 23 12 32 19 Z" fill="#E3A63F" stroke="#17191B" stroke-width="3.6" stroke-linejoin="round"/><path d="M9 32.5 C22 29.5 42 29.5 55 32.5" fill="none" stroke="#17191B" stroke-width="3.6" stroke-linecap="round"/><path d="M32 21.5 C30.8 27 30.8 37 32 43" fill="none" stroke="#17191B" stroke-width="3.6" stroke-linecap="round"/>`;
 const icon = (opts: { padded?: boolean } = {}) => {
-  // padded = versión "maskable": el contenido vive en el 80% central
-  const s = opts.padded ? 0.72 : 1;
-  const o = (64 - 64 * s) / 2;
+  // padded = versión "maskable" / apple-touch: fondo papel y la marraqueta en el 70% central
+  if (!opts.padded) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${MARRAQUETA}</svg>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  ${opts.padded ? '<rect width="64" height="64" fill="#6AAA64"/>' : '<rect x="2" y="2" width="60" height="60" rx="14" fill="#6AAA64"/>'}
-  <g transform="translate(${o} ${o}) scale(${s})">
-    <rect x="14" y="11" width="36" height="38" rx="8" fill="#fff"/>
-    <rect x="18" y="15" width="28" height="4" rx="2" fill="#C9B458"/>
-    <rect x="18" y="22" width="28" height="13" rx="3" fill="#1d2b2a"/>
-    <circle cx="22" cy="42" r="3" fill="#C9B458"/>
-    <circle cx="42" cy="42" r="3" fill="#C9B458"/>
-    <rect x="17" y="49" width="7" height="6" rx="2" fill="#1d2b2a"/>
-    <rect x="40" y="49" width="7" height="6" rx="2" fill="#1d2b2a"/>
-  </g>
+  <rect width="64" height="64" fill="#F4F1EA"/>
+  <g transform="translate(9.6 9.6) scale(0.7)">${MARRAQUETA}</g>
 </svg>`;
 };
 
