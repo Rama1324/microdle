@@ -11,6 +11,17 @@ export interface CaroItem {
   fechaPrecio: string;
   /** Concepto de la foto de fondo (public/caro/img/<imagen>.webp) o '' */
   imagen: string;
+  /** Precios anteriores: los días ya programados guardan el precio de entonces y muestran su fecha y fuente */
+  historial?: PrecioAnterior[];
+  /** Ya no se vende: se publica solo para los días ya programados; no entra en partidas nuevas */
+  retirado?: boolean;
+}
+
+export interface PrecioAnterior {
+  precio: number;
+  fecha: string;
+  fuente: string;
+  fuenteUrl: string;
 }
 
 export interface ImageCredit {

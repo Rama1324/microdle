@@ -122,6 +122,7 @@ function pickDirected(pool: PricedRef[], last: PricedRef, used: Set<string>, rng
 /** Pool ordenado por id (el schedule es determinístico). */
 export function pricedPool(items: CaroItem[]): PricedRef[] {
   return items
+    .filter((i) => !i.retirado) // lo que ya no se vende no entra en partidas nuevas
     .map((i) => ({ id: i.id, precio: i.precio, cat: i.categoria }))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }

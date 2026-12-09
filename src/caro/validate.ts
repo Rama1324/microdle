@@ -90,6 +90,16 @@ export function validateCaro(source: unknown, today: string): ValidationResult {
       fuenteUrl: raw.fuenteUrl,
       fechaPrecio: raw.fechaPrecio,
       imagen: typeof raw.imagen === 'string' ? raw.imagen : '',
+      ...(Array.isArray(raw.historial) && raw.historial.length
+        ? {
+            historial: raw.historial.filter((h) => {
+              const ok = Number.isInteger(h?.precio) && h.precio > 0 && validDate(h.fecha) && typeof h.fuente === 'string' && validUrl(h.fuenteUrl);
+              if (!ok) errors.push(`${where}: entrada de historial incompleta`);
+              return ok;
+            }),
+          }
+        : {}),
+      ...(raw.retirado === true ? { retirado: true } : {}),
     });
   });
 

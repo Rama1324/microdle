@@ -231,3 +231,19 @@ test('validador: data/caro.json real pasa y publica exactamente items.json', () 
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.published, items.items);
 });
+
+test('caro: lo retirado no entra en partidas nuevas y el historial se publica', async () => {
+  const { pricedPool } = await import('../src/caro/game');
+  const { validateCaro } = await import('../src/caro/validate');
+  const base = { unidad: 'CLP', categoria: 'X', fuente: 'Tienda', fuenteUrl: 'https://ejemplo.cl/p', fechaPrecio: '2026-12-01', imagen: '', verificado: true };
+  const { errors, published } = validateCaro(
+    [
+      { ...base, id: 'a', item: 'A', precio: 100, historial: [{ precio: 90, fecha: '2026-11-01', fuente: 'Tienda', fuenteUrl: 'https://ejemplo.cl/s' }] },
+      { ...base, id: 'b', item: 'B', precio: 200, retirado: true },
+    ],
+    '2026-12-09',
+  );
+  assert.deepEqual(errors, []);
+  assert.equal(published.find((x) => x.id === 'a')?.historial?.[0].precio, 90);
+  assert.deepEqual(pricedPool(published).map((r) => r.id), ['a']);
+});

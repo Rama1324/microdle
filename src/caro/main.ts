@@ -79,7 +79,13 @@ hapt.addEventListener('change', () => setHapticsEnabled(hapt.checked));
 // ---------- helpers ----------
 /** Ref con su categoría (la del pool), para preferir pares de la misma categoría. */
 const poolRef = (r: PricedRef): PricedRef => pool.find((p) => p.id === r.id) ?? r;
-const item = (r: PricedRef): CaroItem => ({ ...byId.get(r.id)!, precio: r.precio });
+/** Ítem con el precio congelado de ese día; si es un precio anterior, con su fecha y fuente de entonces. */
+const item = (r: PricedRef): CaroItem => {
+  const base = byId.get(r.id)!;
+  if (base.precio === r.precio) return base;
+  const h = base.historial?.find((x) => x.precio === r.precio);
+  return h ? { ...base, precio: h.precio, fechaPrecio: h.fecha, fuente: h.fuente, fuenteUrl: h.fuenteUrl } : { ...base, precio: r.precio };
+};
 
 /** Par actual (A con precio visible, B oculto). */
 function currentPair(): { a: PricedRef; b: PricedRef } | null {
