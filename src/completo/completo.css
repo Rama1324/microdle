@@ -819,3 +819,10 @@ body.is-locked .scene {
   margin-right: 8px;
   color: var(--ink-2);
 }
+
+.msg .tramo {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-1);
+}

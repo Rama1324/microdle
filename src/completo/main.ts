@@ -141,8 +141,42 @@ function bubble(html: string | null) {
   b.classList.add('pop');
 }
 
+/** Nombre de la categoría que se muestra antes de partir (sin revelar la pregunta). */
+const CATEGORIA: Record<string, string> = {
+  metro: 'Metro de Santiago',
+  comuna: 'Comunas',
+  region: 'Regiones',
+  ciudades: 'Ciudades',
+  historia: 'Historia',
+  naturaleza: 'Naturaleza',
+  parques: 'Parques',
+  comida: 'Comida',
+  futbol: 'Fútbol',
+  cultura: 'Cultura',
+};
+
+/** "Pasaste Rancagua · faltan 122 km para Talca" */
+function tramo(km: number): string {
+  if (!paradas.length || km <= 0) return '';
+  if (km >= GOAL_KM) return '<span class="tramo">¡Llegaste a Torres del Paine!</span>';
+  const past = lastStop(paradas, km);
+  const nxt = paradas.find((p) => p.km > km);
+  const a = past.km > 0 ? `Pasaste ${esc(past.nombre)}` : 'Saliste de Santiago';
+  return `<span class="tramo">${a}${nxt ? ` · faltan ${fmtKm(nxt.km - km)} km para ${esc(nxt.nombre)}` : ''}</span>`;
+}
+
 // ---------- reloj de cada pregunta ----------
-const remaining = () => (daily.startedAt == null ? SECONDS : Math.max(0, SECONDS - (Date.now() - daily.startedAt) / 1000));
+/** Segundos que quedaban al responder (o 0 si se acabó): el reloj queda congelado hasta la pregunta siguiente. */
+let frozenLeft: number | null = null;
+const remaining = () => {
+  if (daily.startedAt != null) return Math.max(0, SECONDS - (Date.now() - daily.startedAt) / 1000);
+  if (view() === 'result') {
+    const last = daily.played.at(-1);
+    if (last && 'timeout' in last) return 0;
+    return frozenLeft ?? 0;
+  }
+  return SECONDS;
+};
 
 function paintTime() {
   const s = remaining();
@@ -184,14 +218,15 @@ function render() {
   const km = totalKm(daily.played);
   const cells = Array.from({ length: ROUNDS }, (_, i) => {
     const p = daily.played[i];
-    const cls = p ? ('timeout' in p ? 'c-timeout' : `c-t${p.t}`) : i === daily.played.length && v !== 'done' ? 'c-now' : '';
+    const cls = p ? ('timeout' in p ? 'c-timeout' : `c-t${p.t}`) : i === daily.played.length && (v === 'ask' || v === 'start') ? 'c-now' : '';
     return `<span class="cell ${cls}"></span>`;
   }).join('');
   $('hud-top').innerHTML = `
     <span class="label hud-n">Pregunta ${Math.min(n, ROUNDS)} de ${ROUNDS}</span>
     <span class="cells">${cells}</span>
     <span class="hud-km"><strong class="num">${fmtKm(km)} km</strong> recorridos · faltan ${fmtKm(Math.max(0, GOAL_KM - km))}</span>`;
-  $('question').textContent = v === 'done' ? '¡Fin del viaje!' : (q?.texto ?? '');
+  $('question').textContent =
+    v === 'done' ? '¡Fin del viaje!' : v === 'start' ? `Primera categoría: ${CATEGORIA[q?.grupo ?? ''] ?? 'Chile'}` : (q?.texto ?? '');
   $('answer-form').hidden = v !== 'ask';
   $('btn-start').hidden = v !== 'start';
   $('btn-next').hidden = v !== 'result';
@@ -210,6 +245,7 @@ function render() {
       'timeout' in last
         ? '<strong>Se acabó el tiempo.</strong> La micro no avanza en este tramo.'
         : `<strong class="tier t${last.t}">${TIER_LABEL[last.t]} +${fmtKm(TIER_KM[last.t])} km</strong> ${esc(last.ans)}`;
+    $('msg').innerHTML += tramo(km);
     $('btn-next').textContent = daily.played.length >= ROUNDS ? 'Ver el boleto →' : 'Siguiente pregunta →';
   } else if (v !== 'ask') $('msg').textContent = '';
   if (v === 'done') {
@@ -261,6 +297,7 @@ async function submit() {
   if (remaining() <= 0) return timeOut();
   const raw = input.value.trim();
   if (!raw) return;
+  const leftNow = remaining();
   // Si no calza exacto, se queda con la sugerencia más parecida ("plaza de aramdawd" → Plaza de Armas)
   const ans = (sugSel >= 0 ? sugs[sugSel] : null) ?? match(q, raw) ?? autocorrect(q, raw);
   showSugs([]);
@@ -276,6 +313,7 @@ async function submit() {
   }
   const before = totalKm(daily.played);
   // Se guarda antes de animar: recargar a mitad del viaje no permite repetir
+  frozenLeft = leftNow;
   daily = { ...daily, played: [...daily.played, { q: q.id, ans: ans.n, t: ans.t }], startedAt: null };
   save();
   input.blur();
@@ -292,6 +330,7 @@ function timeOut() {
   showSugs([]);
   const q = currentQ();
   if (!q || daily.startedAt == null) return;
+  frozenLeft = 0;
   daily = { ...daily, played: [...daily.played, { q: q.id, timeout: true } as Played], startedAt: null };
   save();
   input.blur();
@@ -318,6 +357,7 @@ function next() {
     $('final').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     return;
   }
+  frozenLeft = null;
   daily = { ...daily, startedAt: Date.now() };
   save();
   $('msg').textContent = '';

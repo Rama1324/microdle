@@ -7,7 +7,19 @@ export function toast(msg: string, ms = 1800) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(timer);
-  timer = window.setTimeout(() => t.classList.remove('show'), ms);
+  // Al esconderse también se borra el texto, para que no quede en el árbol de accesibilidad
+  timer = window.setTimeout(() => {
+    t.classList.remove('show');
+    timer = window.setTimeout(() => (t.textContent = ''), 400); // después del fundido
+  }, ms);
+}
+
+export function clearToast() {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  clearTimeout(timer);
+  t.classList.remove('show');
+  t.textContent = '';
 }
 
 /** Anuncio solo para lectores de pantalla; requiere <div id="sr-live" aria-live="polite">. */

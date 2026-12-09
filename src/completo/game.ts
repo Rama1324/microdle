@@ -23,7 +23,7 @@ export const GOAL_KM = 1948;
 /** 0 muy común · 1 común · 2 poco común · 3 rarísima · 4 la menos vista de todas */
 export type Tier = 0 | 1 | 2 | 3 | 4;
 export const TIER_KM: Record<Tier, number> = { 0: 100, 1: 180, 2: 260, 3: 340, 4: 420 };
-export const TIER_LABEL: Record<Tier, string> = { 0: 'Muy común', 1: 'Común', 2: '¡Poco común!', 3: '¡Rarísima!', 4: '¡Nadie más la dice!' };
+export const TIER_LABEL: Record<Tier, string> = { 0: 'Muy común', 1: 'Común', 2: '¡Poco común!', 3: '¡Rarísima!', 4: '¡La joyita!' };
 const TIER_EMOJI: Record<Tier, string> = { 0: '🟫', 1: '🟨', 2: '🟧', 3: '🟥', 4: '🌶️' };
 
 export interface Answer {

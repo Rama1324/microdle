@@ -118,6 +118,8 @@ function renderPhoto() {
   $('photo-tag').textContent = done ? g.answer.nombre : `Zoom ${zoom.toLocaleString('es-CL')}× · intento ${g.guesses.length + 1} de ${MAX_TRIES}`;
 }
 
+const DIR_ABBR: Record<string, string> = { norte: 'N', noreste: 'NE', este: 'E', sureste: 'SE', sur: 'S', suroeste: 'SO', oeste: 'O', noroeste: 'NO' };
+
 function renderTries() {
   const g = current();
   if (!g) return;
@@ -129,9 +131,15 @@ function renderTries() {
       const lines = s.lineas.map((l) => lineChip(l, f.shared.includes(l))).join('');
       return `<li class="try${f.correct ? ' is-correct' : ''}">
         <span class="try-name">${esc(s.nombre)}</span>
-        <span class="try-lines">${lines}</span>
+        <span class="try-lines"><span class="sr-only">Líneas de tu estación:</span>${lines}<span class="try-shared">${
+          f.correct ? '' : f.shared.length ? `comparte ${f.shared.join(', ')}` : 'sin línea en común'
+        }</span></span>
         <span class="try-km num">${f.correct ? '¡Es esta!' : formatKm(f.km)}</span>
-        <span class="try-dir" aria-label="${f.correct ? 'correcta' : `hacia el ${f.dirLabel}`}">${f.arrow}</span>
+        <span class="try-dir" aria-label="${f.correct ? 'correcta' : `hacia el ${f.dirLabel}`}">${
+          f.correct
+            ? '<span class="dir-ok" aria-hidden="true">✓</span>'
+            : `<svg class="dir-arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${f.deg}deg)"><path d="M12 3 L19 12 H14.5 V21 H9.5 V12 H5 Z"/></svg><span class="dir-txt" aria-hidden="true">${DIR_ABBR[f.dirLabel] ?? ''}</span>`
+        }</span>
       </li>`;
     })
     .join('');
@@ -345,7 +353,16 @@ $('suggest').addEventListener('pointerdown', (e) => {
   const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-id]');
   if (!li) return;
   e.preventDefault(); // que el input no pierda el foco
-  submit(byId.get(li.dataset.id!) ?? null);
+  // Clic selecciona; "Probar" (o Enter) confirma. Igual que en Microdle.
+  const st = byId.get(li.dataset.id!);
+  if (!st) return;
+  input.value = st.nombre;
+  const list = $('suggest');
+  list.hidden = true;
+  input.setAttribute('aria-expanded', 'false');
+  input.removeAttribute('aria-activedescendant');
+  active = -1;
+  input.focus();
 });
 $('guess-form').addEventListener('submit', (e) => {
   e.preventDefault();

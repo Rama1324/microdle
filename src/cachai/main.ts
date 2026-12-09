@@ -29,7 +29,7 @@ import { recordDailyPlayed } from '../shared/activity';
 import { shareResult } from '../shared/share';
 import { bindThemeRadios, initTheme } from '../shared/theme';
 import { openDialog, renderStats, setupDialogs } from '../shared/ui/dialogs';
-import { announce, startCountdown, toast } from '../shared/ui/toast';
+import { announce, clearToast, startCountdown, toast } from '../shared/ui/toast';
 import { icons } from '../shared/ui/icons';
 import { haptic, HAPTIC, hapticsEnabled, reducedMotion, setHapticsEnabled } from '../shared/ui/haptics';
 
@@ -253,9 +253,15 @@ function shake(msg: string) {
 }
 
 // ---------- jugar ----------
+/** Teclas escritas mientras se revela una fila: se aplican en orden al terminar (no se pierde ninguna). */
+let queued: string[] = [];
 function press(key: string) {
   const g = current();
-  if (!g || g.status !== 'playing' || busy) return;
+  if (!g || g.status !== 'playing') return;
+  if (busy) {
+    if (queued.length < 12) queued.push(key);
+    return;
+  }
   const len = letters(g.answer).length;
   if (key === 'Enter') return void submit();
   if (key === 'Backspace') {
@@ -280,8 +286,10 @@ async function submit() {
   const known = dict.size === 0 || dict.has(guess) || catalog.some((p) => wordId(p) === guess);
   if (!known) {
     busy = false;
+    queued = [];
     return shake('Esa palabra no está en el diccionario.');
   }
+  clearToast(); // un intento válido borra el aviso anterior
   const guesses = [...g.guesses, guess];
   const won = guess === g.answer;
   const status: CachaiDaily['status'] = won ? 'won' : guesses.length >= MAX_TRIES ? 'lost' : 'playing';
@@ -305,6 +313,15 @@ async function submit() {
     $('reveal').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   }
   busy = false;
+  const pending = queued;
+  queued = [];
+  for (const k of pending) {
+    if (busy) {
+      queued.push(k);
+      continue;
+    }
+    press(k);
+  }
 }
 
 function finishDaily(won: boolean, tries: number) {

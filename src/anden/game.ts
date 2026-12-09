@@ -40,6 +40,8 @@ export interface Feedback {
   km: number;
   arrow: string;
   dirLabel: string;
+  /** Rumbo en grados (0 = norte) desde la estación intentada hacia la respuesta */
+  deg: number;
   /** Líneas de la estación intentada que también pasan por la respuesta */
   shared: string[];
   correct: boolean;
@@ -64,8 +66,9 @@ export const slugStation = (nombre: string) =>
 export function feedback(guess: Station, answer: Station): Feedback {
   const correct = guess.id === answer.id;
   const km = correct ? 0 : haversineKm([guess.lat, guess.lng], [answer.lat, answer.lng]);
-  const { arrow, label } = correct ? { arrow: '✓', label: 'es esta' } : arrowFor(bearing([guess.lat, guess.lng], [answer.lat, answer.lng]));
-  return { km, arrow, dirLabel: label, shared: guess.lineas.filter((l) => answer.lineas.includes(l)), correct };
+  const deg = correct ? 0 : bearing([guess.lat, guess.lng], [answer.lat, answer.lng]);
+  const { arrow, label } = correct ? { arrow: '✓', label: 'es esta' } : arrowFor(deg);
+  return { km, arrow, dirLabel: label, deg: correct ? 0 : Math.round(deg / 45) * 45, shared: guess.lineas.filter((l) => answer.lineas.includes(l)), correct };
 }
 
 /** Busca estaciones por texto (sin tildes, por inicio de palabra primero). */

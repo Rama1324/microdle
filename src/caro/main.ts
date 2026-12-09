@@ -115,7 +115,7 @@ function fillSide(side: 'a' | 'b', it: CaroItem, revealPrice: boolean) {
   const url = imageUrl(it);
   el.style.backgroundImage = url ? `url("${url}")` : '';
   el.classList.toggle('is-logo', logos.has(it.imagen));
-  el.classList.remove('is-ok', 'is-bad');
+  el.classList.remove('is-ok', 'is-bad', 'is-win');
   $(`verdict-${side}`).hidden = true;
   $(`cat-${side}`).innerHTML = `<span class="ico" aria-hidden="true">${categoryIcon(it.categoria)}</span>${it.categoria}`;
   $(`name-${side}`).textContent = it.item;
@@ -135,16 +135,17 @@ function setButtons(enabled: boolean) {
 }
 
 // ---------- render ----------
-function renderProgress() {
+/** `answered`: el duelo en pantalla ya se respondió (el número no avanza hasta que llega el par nuevo). */
+function renderProgress(answered = false) {
   const p = $('progress');
   if (mode === 'daily') {
     const ticks = Array.from({ length: DAILY_ROUNDS }, (_, i) => {
       const r = daily.results[i];
-      const cls = r === true ? 'ok' : r === false ? 'bad' : i === daily.results.length && daily.status !== 'done' ? 'now' : '';
+      const cls = r === true ? 'ok' : r === false ? 'bad' : i === daily.results.length && daily.status !== 'done' && !answered ? 'now' : '';
       return `<span class="tick ${cls}"></span>`;
     }).join('');
     const score = daily.results.filter(Boolean).length;
-    p.innerHTML = `<span>#${puzzleNumber(today)}</span><span class="ticks" aria-hidden="true">${ticks}</span><span class="sr-only">Comparación ${Math.min(daily.results.length + 1, DAILY_ROUNDS)} de ${DAILY_ROUNDS}, ${score} aciertos</span>`;
+    p.innerHTML = `<span>#${puzzleNumber(today)}</span><span class="ticks" aria-hidden="true">${ticks}</span><span class="sr-only">Comparación ${Math.min(daily.results.length + (answered ? 0 : 1), DAILY_ROUNDS)} de ${DAILY_ROUNDS}, ${score} ${score === 1 ? 'acierto' : 'aciertos'}</span>`;
   } else {
     p.innerHTML = `<span>Racha ${inf?.score ?? 0}</span><span class="muted">· Récord ${record}</span>`;
   }
@@ -284,10 +285,18 @@ async function answer(guess: Guess) {
   const verdict = $(`verdict-${picked}`);
   verdict.hidden = false;
   verdict.textContent = ok ? '✓ Bien' : '✗ No';
+  // Al fallar, se marca también la que era más cara
+  if (!ok) {
+    const other = picked === 'a' ? 'b' : 'a';
+    $(`side-${other}`).classList.add('is-win');
+    const v2 = $(`verdict-${other}`);
+    v2.hidden = false;
+    v2.textContent = a.precio === b.precio ? '= Igual' : '★ Más caro';
+  }
   $('phrase').textContent = absurdPhrase(a, b);
   haptic(ok ? HAPTIC.ok : HAPTIC.bad);
   announce(`${b.item} cuesta ${formatCLP(b.precio)}. ${ok ? 'Correcto' : 'Incorrecto'}. ${absurdPhrase(a, b)}`);
-  renderProgress();
+  renderProgress(true);
 
   if (mode === 'daily') {
     if (daily.status === 'done') {

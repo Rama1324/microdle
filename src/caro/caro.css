@@ -244,6 +244,14 @@ body[data-game='caro'] {
 .side.is-bad .verdict {
   background: var(--bad);
 }
+.side.is-win::after {
+  border-width: 6px;
+  border-color: var(--ok);
+  border-style: dashed;
+}
+.side.is-win .verdict {
+  background: var(--ok);
+}
 @keyframes stamp {
   from {
     transform: scale(1.4);
