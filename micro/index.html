@@ -74,6 +74,7 @@
         <div id="hint-detail" class="hint-detail" aria-live="polite"></div>
 
         <div class="grid" id="grid"></div>
+        <p class="grid-summary" id="grid-summary" hidden></p>
 
         <form class="guess" id="guess-form" autocomplete="off" novalidate>
           <div class="combo">
@@ -134,13 +135,13 @@
           <div class="cell s-some"><span class="cell-main">42%</span><span class="cell-mark">≈</span></div>
           <div class="cell s-some"><span class="cell-main">↗</span><span class="cell-sub">3.2km</span><span class="cell-mark">≈</span></div>
           <div class="cell s-some"><span class="cell-main">2</span><span class="cell-mark">≈</span></div>
-          <div class="cell s-none"><span class="cell-main">No</span><span class="cell-mark">✗</span></div>
+          <div class="cell s-none"><span class="cell-main">Otra</span><span class="cell-mark">✗</span></div>
         </div>
         <ul class="help-list">
-          <li><strong>Traza:</strong> % del trazado que se superpone con el real. <span class="key s-all">✓</span> ≥70% · <span class="key s-some">≈</span> ≥30% · <span class="key s-none">✗</span> menos.</li>
+          <li><strong>Coincide:</strong> % del trazado de tu micro que pasa por las mismas calles que la buscada. <span class="key s-all">✓</span> ≥70% · <span class="key s-some">≈</span> ≥30% · <span class="key s-none">✗</span> menos.</li>
           <li><strong>Distancia:</strong> km entre los centros de ambos recorridos y la flecha hacia dónde está la respuesta.</li>
           <li><strong>Comunas:</strong> cuántas comunas tienen en común. <span class="key s-all">✓</span> todas · <span class="key s-some">≈</span> algunas · <span class="key s-none">✗</span> ninguna.</li>
-          <li><strong>Zona:</strong> si comparten letra (alimentadores B, C, D…) o centena (troncales 1xx, 2xx…).</li>
+          <li><strong>Zona:</strong> «Misma» u «Otra»: si comparten letra (alimentadores B, C, D…) o centena (troncales 1xx, 2xx…).</li>
         </ul>
         <p class="muted">Los servicios cortos, expresos, nocturnos y variantes (506e, B12c…) valen como intento, pero nunca son la respuesta.</p>
         <p class="muted">Sale una micro nueva cada día a medianoche, hora de Chile. En <strong>Práctica</strong> juegas sin límite y sin tocar tus rachas.</p>

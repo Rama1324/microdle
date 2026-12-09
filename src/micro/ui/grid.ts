@@ -14,7 +14,7 @@ interface Cell {
 /** Símbolo además del color (accesibilidad para daltónicos). */
 const MARK: Record<CellState, string> = { all: '✓', some: '≈', none: '✗', neutral: '' };
 
-export const COLUMNS = ['Micro', 'Traza', 'Distancia', 'Comunas', 'Zona'];
+export const COLUMNS = ['Micro', 'Coincide', 'Distancia', 'Comunas', 'Zona'];
 
 /** Duración del flip por celda y desfase entre celdas (ms). Deben calzar con --flip-ms y --flip-stagger de tokens.css. */
 export const FLIP_MS = 450;
@@ -34,7 +34,7 @@ function cellsFor(f: Feedback): Cell[] {
       state: f.correct ? 'all' : 'neutral',
       label: `Micro ${f.id}${f.correct ? ', correcta' : ''}`,
     },
-    { main: `${f.overlap}%`, state: ov, label: `Superposición del trazado ${f.overlap} por ciento` },
+    { main: `${f.overlap}%`, state: ov, label: `El trazado coincide un ${f.overlap} por ciento` },
     {
       main: f.correct ? '◎' : f.arrow,
       sub: f.correct ? '0km' : formatKm(f.distKm),
@@ -48,7 +48,7 @@ function cellsFor(f: Feedback): Cell[] {
       state: f.comunas,
       label: `Comunas: ${f.comunasShared} ${f.comunasShared === 1 ? 'comuna' : 'comunas'}, ${comunasTxt}`,
     },
-    { main: f.sameZona ? 'Sí' : 'No', state: zonaState, label: f.sameZona ? 'Misma zona' : 'Distinta zona' },
+    { main: f.sameZona ? 'Misma' : 'Otra', state: zonaState, label: f.sameZona ? 'Misma zona' : 'Otra zona' },
   ];
 }
 
@@ -101,6 +101,24 @@ export function renderGrid(root: HTMLElement, feedback: Feedback[], animateIndex
     }
     root.appendChild(row);
   }
+}
+
+/** Una frase que explica el último intento, debajo de la grilla. */
+export function summaryText(f: Feedback): string {
+  if (f.correct) return '';
+  const where =
+    f.distKm < 0.05
+      ? 'El centro de la micro buscada está en el mismo lugar que el de la tuya'
+      : `El centro de la micro buscada queda ${formatKm(f.distKm).replace('km', ' km')} al ${f.arrowLabel} del de la ${f.id}`;
+  const coincide = f.overlap > 0 ? `Sus recorridos coinciden en un ${f.overlap} %` : 'Sus recorridos no se tocan';
+  const comunas =
+    f.comunasShared === 0
+      ? 'no comparten comunas'
+      : f.comunas === 'all'
+        ? 'pasan por las mismas comunas'
+        : `comparten ${f.comunasShared} ${f.comunasShared === 1 ? 'comuna' : 'comunas'}`;
+  const zona = f.sameZona ? 'Es de la misma zona.' : 'Es de otra zona.';
+  return `${where}. ${coincide} y ${comunas}. ${zona}`;
 }
 
 /** Resumen hablado para lectores de pantalla. */

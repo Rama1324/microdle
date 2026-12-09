@@ -71,7 +71,7 @@ export class MapView {
 
   constructor(el: HTMLElement) {
     this.map = L.map(el, {
-      zoomControl: true,
+      zoomControl: false,
       attributionControl: true,
       maxBounds: RM_BOUNDS.pad(0.2),
       minZoom: 9,
@@ -79,6 +79,7 @@ export class MapView {
       zoomSnap: 0.25,
       preferCanvas: false,
     });
+    L.control.zoom({ zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(this.map);
     this.map.attributionControl.setPrefix(false);
     this.map.attributionControl.addAttribution(ATTRIBUTION);
     this.guessLayer.addTo(this.map);

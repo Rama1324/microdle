@@ -579,3 +579,27 @@ body[data-game='micro'] {
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+/* Frase bajo la grilla que explica el último intento */
+.grid-summary {
+  margin: var(--s-2) 0 0;
+  padding: var(--s-2) var(--s-3);
+  border-left: 4px solid var(--ink);
+  background: var(--surface);
+  font-size: var(--fs-2);
+  line-height: 1.35;
+}
+.grid-summary[hidden] {
+  display: none;
+}
+/* La flecha de distancia es el dato más útil: más grande */
+.grid-row .cell:nth-child(3) .cell-main {
+  font-family: system-ui, sans-serif; /* la flecha se ve más llena que en la tipografía monoespaciada */
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.grid-row .cell:nth-child(3) .cell-sub {
+  font-size: var(--fs-2);
+  font-weight: var(--w-strong);
+}

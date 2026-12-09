@@ -6,7 +6,7 @@ import { answerForDay, MICRO_EPOCH, microDayIndex, randomAnswer } from './game/d
 import { computeFeedback, zonaLabel } from './game/feedback';
 import { buildShareText } from './game/share';
 import { MapView } from './ui/map';
-import { announceText, renderGrid, rowRevealMs } from './ui/grid';
+import { announceText, renderGrid, rowRevealMs, summaryText } from './ui/grid';
 import { GuessInput, normalizeId } from './ui/input';
 import { loadDaily, loadPractice, loadSavedDaily, loadSettings, microStore, MICRO_STATS, saveSettings, type DailySave, type PracticeSave } from './state';
 import { dateForDay, formatCountdown, msUntilNextDay, puzzleNumber } from '../shared/time';
@@ -156,8 +156,12 @@ function render(opts: { animateRow?: number; animateReveal?: boolean } = {}) {
   $('map-tag').textContent = finished ? '' : level === 0 ? 'Pista 0 de 5 · Solo la forma' : `Pista ${level} de 5 · ${openHint?.name ?? ''}`;
   $('map-tag').hidden = finished;
 
-  // Grilla
+  // Grilla y, debajo, una frase que explica el último intento
   renderGrid($('grid'), fb, opts.animateRow ?? null);
+  const lastFb = fb.at(-1);
+  const sum = !finished && lastFb ? summaryText(lastFb) : '';
+  $('grid-summary').textContent = sum;
+  $('grid-summary').hidden = !sum;
 
   // Input
   guessInput.setExcluded(guesses);
